@@ -18,11 +18,6 @@ extension RoutePlannerModel {
         )
     }
 
-    /// When the route detail's times were last confirmed, by a search or a refresh.
-    var routeTimesUpdatedAt: Date? {
-        [routeRealtimeUpdatedAt, routeLastCalculatedAt].compactMap(\.self).max()
-    }
-
     /// A single user-requested refresh of the journey shown in route detail.
     ///
     /// The search session first re-checks the journey, which can also find it

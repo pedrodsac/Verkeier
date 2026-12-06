@@ -25,10 +25,6 @@ struct RouteTimelineScreen: View {
             if let selectedOption = model.selectedRouteOption {
                 RouteTimelineSummaryCard(option: selectedOption)
 
-                if let updatedAt = model.routeTimesUpdatedAt {
-                    LiveUpdatedLabel(updatedAt: updatedAt)
-                }
-
                 RouteLegList(
                     legs: selectedOption.plan.legs,
                     legAlerts: alerts.legAlerts(forRoute: selectedOption)

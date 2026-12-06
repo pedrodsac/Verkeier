@@ -169,7 +169,6 @@ struct RouteRealtimeTrackingTests {
         #expect(model.routeRealtimeUpdatedAt != nil)
         model.clearRoute()
         #expect(model.routeRealtimeUpdatedAt == nil)
-        #expect(model.routeTimesUpdatedAt == nil)
     }
 
     private func configuredModel() -> RoutePlannerModel {
