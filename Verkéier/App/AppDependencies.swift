@@ -12,6 +12,7 @@ extension EnvironmentValues {
     @Entry var liveTransitService: any LiveTransitService = UnavailableLiveTransitService()
     @Entry var tripDetailService: any TripDetailService = UnavailableTripDetailService()
     @Entry var routeService: any RouteService = MapKitRouteService()
+    @Entry var activeRouteRealtimeService: any ActiveRouteRealtimeService = UnavailableActiveRouteRealtimeService()
     @Entry var walkingRouter: any WalkingRouting = UnavailableWalkingRouter()
     @Entry var routingOptimisationService: any RoutingOptimisationService = UnavailableRoutingOptimisationService()
     /// Called by the map once its onboarding cover has finished dismissing.

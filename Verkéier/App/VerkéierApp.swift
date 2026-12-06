@@ -15,6 +15,7 @@ struct VerkéierApp: App {
     private let liveTransitService: any LiveTransitService
     private let routeService: any RouteService
     private let tripDetailService: any TripDetailService
+    private let activeRouteRealtimeService: any ActiveRouteRealtimeService
     private let walkingRouter: any WalkingRouting
     private let bundledRoutingDatasetInstaller: BundledRoutingDatasetInstaller
     private let routingOptimisationService: any RoutingOptimisationService
@@ -74,6 +75,7 @@ struct VerkéierApp: App {
         #endif
         self.routeService = routeService
         self.tripDetailService = routeService
+        self.activeRouteRealtimeService = routeService
         let optimisationEnvironment = RoutingOptimisationEnvironment.production(store: transferWalkStore)
         routingOptimisationService =
             optimisationEnvironment.mode == .off
@@ -140,6 +142,7 @@ struct VerkéierApp: App {
             .environment(\.appConfiguration, configuration)
             .environment(\.routeService, routeService)
             .environment(\.tripDetailService, tripDetailService)
+            .environment(\.activeRouteRealtimeService, activeRouteRealtimeService)
             .environment(\.walkingRouter, walkingRouter)
             .environment(\.routingOptimisationService, routingOptimisationService)
             .environment(\.gtfsService, gtfsService)

@@ -6,13 +6,16 @@ struct RouteTimelineScreen: View {
     @Environment(RoutePlannerModel.self) private var model
     @Environment(AlertsModel.self) private var alerts
     @Environment(\.routeService) private var routeService
+    @Environment(\.activeRouteRealtimeService) private var runRefresher
 
     var body: some View {
         ScrollView {
             content
                 .safeAreaPadding(.horizontal, 16)
         }
-        .refreshable { await model.refreshSelectedRouteRealtime(using: routeService) }
+        .refreshable {
+            await model.refreshSelectedRouteRealtime(using: routeService, runRefresher: runRefresher)
+        }
         .navigationTitle("Selected route")
         .toolbarTitleDisplayMode(.inline)
     }
@@ -21,6 +24,10 @@ struct RouteTimelineScreen: View {
         VStack(alignment: .leading, spacing: 16) {
             if let selectedOption = model.selectedRouteOption {
                 RouteTimelineSummaryCard(option: selectedOption)
+
+                if let updatedAt = model.routeTimesUpdatedAt {
+                    LiveUpdatedLabel(updatedAt: updatedAt)
+                }
 
                 RouteLegList(
                     legs: selectedOption.plan.legs,

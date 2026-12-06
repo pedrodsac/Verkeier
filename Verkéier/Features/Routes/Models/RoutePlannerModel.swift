@@ -26,6 +26,8 @@ final class RoutePlannerModel {
     var routeErrorMessage: String?
     var routeStatusMessage: String?
     var routeLastCalculatedAt: Date?
+    /// When the selected journey last took fresh live data from a detail refresh.
+    var routeRealtimeUpdatedAt: Date?
     var routeDiagnostics: RoutingDiagnostics?
 
     var isLoadingEarlierRoutes = false
@@ -275,6 +277,7 @@ extension RoutePlannerModel {
         routeSelectionWasManual = false
         routeStatusMessage = nil
         routeLastCalculatedAt = nil
+        routeRealtimeUpdatedAt = nil
         resetRoutePagingState()
     }
 

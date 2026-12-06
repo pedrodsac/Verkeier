@@ -1,5 +1,6 @@
 import Foundation
 import MobiliteitKit
+import os
 
 /// Holds the package session for this injected app service; contains no search policy.
 actor AppJourneySessionStore {
@@ -135,7 +136,12 @@ actor AppJourneySessionStore {
     ) async throws
         -> (result: JourneyPlanningResult, supplemental: [RouteOption])?
     {
-        guard let session, request?.origin == origin, request?.destination == destination else { return nil }
+        guard let session, request?.origin == origin, request?.destination == destination else {
+            routeRealtimeLog.debug(
+                "No session journey to refresh: hasSession=\(self.session != nil) sameEndpoints=\(self.request?.origin == origin && self.request?.destination == destination)"
+            )
+            return nil
+        }
         let current = generation
         let result = try await session.refreshDisplayedRealtime(
             journeyID: .init(optionID),
