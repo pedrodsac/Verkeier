@@ -21,6 +21,8 @@ final class SheetRouter {
     /// Set while a trip detail is open (see `SheetRouter+TripDetail.swift`).
     @ObservationIgnored var tripDetailReturn: TripDetailReturn?
     @ObservationIgnored var tripDetailMapDidFit = false
+    /// The sheet height to restore when the expanded active route collapses.
+    @ObservationIgnored var activeRouteReturnDetent: SheetDetent?
 
     @ObservationIgnored let models: FeatureModels
     @ObservationIgnored let locationService: LocationService
@@ -114,7 +116,7 @@ extension SheetRouter {
         }
     }
 
-    private func animate(_ changes: () -> Void) {
+    func animate(_ changes: () -> Void) {
         if let animation = Animation.respectingReduceMotion(
             .snappy(duration: 0.28),
             UIAccessibility.isReduceMotionEnabled

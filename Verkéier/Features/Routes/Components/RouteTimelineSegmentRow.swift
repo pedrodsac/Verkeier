@@ -7,6 +7,9 @@ struct RouteTimelineSegmentRow: View {
     let node: SegmentNode
     var alerts: [AlertMessage] = []
 
+    @Environment(\.opensTripDetailInSheet) private var opensTripDetailInSheet
+    @Environment(SheetRouter.self) private var router: SheetRouter?
+
     /// Matches ``RouteTimelinePlaceRow``'s gutter (same base + trait) so the rail stays
     /// aligned as Dynamic Type scales.
     @ScaledMetric(relativeTo: .subheadline) private var timeColumnWidth = RouteTimelineLayout.timeColumnWidth
@@ -37,18 +40,33 @@ struct RouteTimelineSegmentRow: View {
         .accessibilityLabel(accessibilityLabel)
     }
 
+    /// Pushes the trip in the sheet's stack, or asks the router to open it when
+    /// this timeline sits outside the sheet.
+    @ViewBuilder
+    private func tripLink(_ selection: TripDetailSelection) -> some View {
+        if opensTripDetailInSheet, let router {
+            Button {
+                router.openTripFromActiveRoute(selection)
+            } label: {
+                transitBadge
+            }
+        } else {
+            NavigationLink(value: SheetRoute.tripDetail(selection)) {
+                transitBadge
+            }
+        }
+    }
+
     @ViewBuilder
     private var content: some View {
         switch node.kind {
         case .transit:
             VStack(alignment: .leading, spacing: RouteTimelineLayout.blockLineSpacing) {
                 if let selection = node.tripSelection {
-                    NavigationLink(value: SheetRoute.tripDetail(selection)) {
-                        transitBadge
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(accessibilityLabel)
-                    .accessibilityHint("Shows every stop and its live status")
+                    tripLink(selection)
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(accessibilityLabel)
+                        .accessibilityHint("Shows every stop and its live status")
                 } else {
                     transitBadge
                 }
@@ -178,4 +196,10 @@ struct RouteTimelineSegmentRow: View {
             return s
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Set where a route timeline is shown outside the sheet's navigation stack,
+    /// such as the expanded active route, so its rides open in the sheet.
+    @Entry var opensTripDetailInSheet = false
 }
