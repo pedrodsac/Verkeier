@@ -58,6 +58,7 @@ Screen → Feature Model → Service Protocol → API Client/Storage → Decoder
 - `Verkéier/Models/` — typed domain models (`Stop`, `Departure`, `RoutePlan`, `AlertMessage`, etc.).
 - `Verkéier/Storage/` — SwiftData persistence (e.g. favourites).
 - `VerkéierShared/` + `VerkéierWidgets/` — shared widget/Live Activity types and the WidgetKit extension (separate `VerkeierWidgets` scheme/target).
+- `Packages/ValhallaMobile/` — local copy of `valhalla-mobile` without its multi-hundred-MB `src/valhalla` submodule, which SwiftPM would otherwise clone on every fresh resolve; see its README before updating.
 - `VerkéierTests/` — Swift Testing suites, named after the unit under test (for example, `StopDeduplicationTests`).
 
 ### Data sources & external assumptions

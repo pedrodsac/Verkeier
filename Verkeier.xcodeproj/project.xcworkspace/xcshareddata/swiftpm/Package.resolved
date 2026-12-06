@@ -1,5 +1,4 @@
 {
-  "originHash" : "189390414fa512b7d12937da52c94f23abcf1a0a5331f701ec0ae3a156954bab",
   "pins" : [
     {
       "identity" : "anycodable",
@@ -53,15 +52,6 @@
       "state" : {
         "revision" : "52b656c820cdb26e40a261bb2e79e60f847410de",
         "version" : "2.0.5"
-      }
-    },
-    {
-      "identity" : "valhalla-mobile",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Rallista/valhalla-mobile.git",
-      "state" : {
-        "revision" : "b47ad5a9aa5d907df329bd2a0bfcc9080220c9d8",
-        "version" : "0.6.3"
       }
     },
     {

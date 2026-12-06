@@ -268,7 +268,7 @@
 			packageReferences = (
 				62FE86412FEE000000000202 /* XCRemoteSwiftPackageReference "swift-async-algorithms" */,
 				62FE86412FEE000000000204 /* XCRemoteSwiftPackageReference "UIOnboarding" */,
-				E8D57E30304F173F00F569AC /* XCRemoteSwiftPackageReference "valhalla-mobile" */,
+				E8D57E30304F173F00F569AC /* XCLocalSwiftPackageReference "Packages/ValhallaMobile" */,
 				E8456D74306913BE00EC1050 /* XCRemoteSwiftPackageReference "MobiliteitKit" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -727,6 +727,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		E8D57E30304F173F00F569AC /* XCLocalSwiftPackageReference "Packages/ValhallaMobile" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ValhallaMobile;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		62FE86412FEE000000000202 /* XCRemoteSwiftPackageReference "swift-async-algorithms" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -750,14 +757,6 @@
 			requirement = {
 				branch = main;
 				kind = branch;
-			};
-		};
-		E8D57E30304F173F00F569AC /* XCRemoteSwiftPackageReference "valhalla-mobile" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Rallista/valhalla-mobile.git";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.6.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -785,7 +784,7 @@
 		};
 		E8D57E31304F173F00F569AC /* Valhalla */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E8D57E30304F173F00F569AC /* XCRemoteSwiftPackageReference "valhalla-mobile" */;
+			package = E8D57E30304F173F00F569AC /* XCLocalSwiftPackageReference "Packages/ValhallaMobile" */;
 			productName = Valhalla;
 		};
 /* End XCSwiftPackageProductDependency section */
