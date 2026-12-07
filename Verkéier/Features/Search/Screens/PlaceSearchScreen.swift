@@ -127,9 +127,16 @@ struct PlaceSearchScreen: View {
             )
         } else {
             List {
-                Section {
-                    ForEach(results) { place in
-                        placeButton(place)
+                let stops = results.filter(\.isStop)
+                let places = results.filter { !$0.isStop }
+                if !stops.isEmpty {
+                    Section("Stops") {
+                        ForEach(stops) { placeButton($0) }
+                    }
+                }
+                if !places.isEmpty {
+                    Section("Places & Addresses") {
+                        ForEach(places) { placeButton($0) }
                     }
                 }
             }

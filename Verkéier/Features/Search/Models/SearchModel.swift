@@ -7,7 +7,11 @@ import Observation
 @MainActor @Observable
 final class SearchModel {
     var searchQuery = ""
+    /// Public-transport stops matching the query.
     var searchResults: [Stop] = []
+    /// Addresses and other places matching the query. They have no departures,
+    /// so they are kept apart from the stops.
+    var placeResults: [RoutePlace] = []
     var recentStops: [Stop] = []
 
     @ObservationIgnored private var typedQueries: AsyncStream<String>.Continuation?
@@ -37,11 +41,28 @@ final class SearchModel {
         searchResults = (staticStops + mapStops).deduplicatedByExactName()
     }
 
+    /// Searches stops and places, showing the stops without waiting for the
+    /// slower place lookup.
+    func search(using gtfsService: any GTFSService, places placeSearchService: any PlaceSearchService) async {
+        let query = searchQuery
+        async let placeLookup = placeSearchService.searchPlaces(query: query, near: nil)
+        let stops = await gtfsService.searchStops(query: query)
+
+        // A newer keystroke may have superseded this query meanwhile.
+        guard query == searchQuery else { return }
+        searchResults = stops.deduplicatedByExactName()
+
+        let places = await placeLookup
+        guard query == searchQuery else { return }
+        var seenIDs = Set<String>()
+        placeResults = places.filter { seenIDs.insert($0.id).inserted }
+    }
+
     /// Searches for the new query: at once when it was cleared, otherwise once
-    /// typing pauses (see ``searchTypedQueries(using:)``).
-    func queryDidChange(using gtfsService: any GTFSService) {
+    /// typing pauses (see ``searchTypedQueries(using:places:)``).
+    func queryDidChange(using gtfsService: any GTFSService, places placeSearchService: any PlaceSearchService) {
         guard !searchQuery.isEmpty else {
-            Task { await searchStops(using: gtfsService) }
+            Task { await search(using: gtfsService, places: placeSearchService) }
             return
         }
         typedQueries?.yield(searchQuery)
@@ -49,7 +70,10 @@ final class SearchModel {
 
     /// Runs the searches for typed queries, 250 ms after the last keystroke,
     /// for as long as the calling task lives.
-    func searchTypedQueries(using gtfsService: any GTFSService) async {
+    func searchTypedQueries(
+        using gtfsService: any GTFSService,
+        places placeSearchService: any PlaceSearchService
+    ) async {
         let (queries, continuation) = AsyncStream<String>.makeStream()
         typedQueries = continuation
         defer { typedQueries = nil }
@@ -57,7 +81,7 @@ final class SearchModel {
         for await query in queries.debounce(for: .milliseconds(250)) {
             guard !Task.isCancelled else { return }
             guard query == searchQuery else { continue }
-            await searchStops(using: gtfsService)
+            await search(using: gtfsService, places: placeSearchService)
         }
     }
 

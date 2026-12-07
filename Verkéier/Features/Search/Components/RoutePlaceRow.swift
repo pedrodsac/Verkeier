@@ -6,6 +6,8 @@ struct RoutePlaceRow: View {
     let subtitle: String?
     let systemImage: String
     let tint: Color
+    /// Stops have round icons; addresses and other places have square ones.
+    var isStop = true
 
     var body: some View {
         HStack(spacing: 10) {
@@ -13,7 +15,7 @@ struct RoutePlaceRow: View {
                 .font(.subheadline)
                 .foregroundStyle(.white)
                 .frame(width: 32, height: 32)
-                .background(tint.gradient, in: Circle())
+                .background(tint.gradient, in: iconShape)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 1) {
@@ -37,6 +39,10 @@ struct RoutePlaceRow: View {
         .accessibilityLabel(accessibilityLabel)
     }
 
+    private var iconShape: AnyShape {
+        isStop ? AnyShape(Circle()) : AnyShape(RoundedRectangle(cornerRadius: 8))
+    }
+
     private var accessibilityLabel: String {
         guard let subtitle, !subtitle.isEmpty else { return title }
         return "\(title), \(subtitle)"
@@ -49,14 +55,15 @@ extension RoutePlaceRow {
             title: place.displayTitle,
             subtitle: place.subtitle,
             systemImage: place.searchSystemImage,
-            tint: place.searchIconTint
+            tint: place.searchIconTint,
+            isStop: place.isStop
         )
     }
 }
 
 private extension RoutePlace {
     var searchSystemImage: String {
-        guard stopId != nil else { return "mappin.circle.fill" }
+        guard isStop else { return "mappin" }
         if modes.contains(.train) { return "train.side.front.car" }
         if modes.contains(.bus) { return "bus.fill" }
         if modes.contains(.tram) { return "tram.fill" }
@@ -64,7 +71,7 @@ private extension RoutePlace {
     }
 
     var searchIconTint: Color {
-        guard stopId != nil else { return .red }
+        guard isStop else { return .gray }
         if modes.contains(.train) { return .red }
         if modes.contains(.bus) { return .blue }
         if modes.contains(.tram) { return .orange }

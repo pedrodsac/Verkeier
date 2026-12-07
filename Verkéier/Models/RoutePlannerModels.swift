@@ -94,6 +94,12 @@ nonisolated struct RoutePlace: Codable, Hashable, Identifiable {
         self.source = source
     }
 
+    /// Whether this is a public-transport stop rather than an address or other
+    /// place. Live-only stops have no GTFS stop ID but do have modes.
+    var isStop: Bool {
+        stopId != nil || !modes.isEmpty
+    }
+
     /// Rider-facing title; preserve the stored title for search and route matching.
     var displayTitle: String {
         title.stationDisplayName(hidingLocality: modes.contains(.tram))

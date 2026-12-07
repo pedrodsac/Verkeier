@@ -14,11 +14,11 @@ struct RouteEndpointRow: View {
     var body: some View {
         Button(action: select) {
             HStack(spacing: 10) {
-                Image(systemName: isCurrentLocation ? "location.fill" : mode.symbolName)
+                Image(systemName: badgeSymbol)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(width: badgeSize, height: badgeSize)
-                    .background((isCurrentLocation || mode == .unknown ? Color.blue : mode.tint).gradient, in: .circle)
+                    .background(badgeTint.gradient, in: badgeShape)
                     .accessibilityHidden(true)
 
                 Text(title)
@@ -44,6 +44,27 @@ struct RouteEndpointRow: View {
 
     private var isCurrentLocation: Bool {
         place?.source == .currentLocation || (endpoint == .origin && place == nil)
+    }
+
+    /// Addresses and other places get a grey squircle with a pin, as in search.
+    private var isAddress: Bool {
+        guard let place, !isCurrentLocation else { return false }
+        return !place.isStop
+    }
+
+    private var badgeSymbol: String {
+        if isCurrentLocation { return "location.fill" }
+        return isAddress ? "mappin" : mode.symbolName
+    }
+
+    private var badgeShape: AnyShape {
+        isAddress ? AnyShape(.rect(cornerRadius: badgeSize / 4)) : AnyShape(.circle)
+    }
+
+    private var badgeTint: Color {
+        if isCurrentLocation { return .blue }
+        if isAddress { return .gray }
+        return mode == .unknown ? .blue : mode.tint
     }
 
     private var mode: TransportMode { place?.modes.primaryMode ?? .unknown }

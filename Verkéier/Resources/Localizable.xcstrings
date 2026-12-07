@@ -3905,6 +3905,34 @@
         }
       }
     },
+    "Places & Addresses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orte und Adressen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieux et adresses"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plazen an Adressen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locais e moradas"
+          }
+        }
+      }
+    },
     "Plan" : {
       "comment" : "Transit journey-planner tab title; use an imperative or noun appropriate for planning a trip.",
       "localizations" : {
@@ -4070,6 +4098,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planear para esta paragem"
+          }
+        }
+      }
+    },
+    "Plans a route here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant eine Route hierher"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un itinéraire vers ce lieu"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plangt eng Streck heihinner"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeia um percurso até aqui"
           }
         }
       }
@@ -5706,6 +5762,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parar acompanhamento da partida"
+          }
+        }
+      }
+    },
+    "Stops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêts"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêten"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragens"
           }
         }
       }

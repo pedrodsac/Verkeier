@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// Stop search results, or nearby and recent stops before the rider types.
+/// Stops and places matching the search, or nearby and recent stops before the rider types.
 struct SearchScreen: View {
     @Environment(SearchModel.self) private var search
     @Environment(MapModel.self) private var map
+    @Environment(SheetRouter.self) private var router
     @Environment(\.gtfsService) private var gtfsService
+    @Environment(\.placeSearchService) private var placeSearchService
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -16,11 +18,11 @@ struct SearchScreen: View {
                     isLoadingNearbyStops: map.isLoadingNearbyStops
                 )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
-            } else if search.searchResults.isEmpty {
+            } else if search.searchResults.isEmpty, search.placeResults.isEmpty {
                 ContentUnavailableView(
                     "No matches",
                     systemImage: "magnifyingglass",
-                    description: Text("Try another stop name.")
+                    description: Text("Try another stop, address, or place name.")
                 )
                 .transition(.opacity)
             } else {
@@ -35,23 +37,49 @@ struct SearchScreen: View {
         )
         .animation(
             Animation.respectingReduceMotion(.snappy(duration: 0.24), reduceMotion),
-            value: search.searchResults.count
+            value: search.searchResults.count + search.placeResults.count
         )
         .onAppear {
-            Task { await search.searchStops(using: gtfsService) }
+            Task { await search.search(using: gtfsService, places: placeSearchService) }
         }
     }
 
     private var resultsList: some View {
         nativeStopList {
-            Section {
-                ForEach(search.searchResults) { stop in
-                    NavigationLink(value: SheetRoute.stopDetail(stop)) {
-                        StopRow(stop: stop)
+            if !search.searchResults.isEmpty {
+                Section("Stops") {
+                    ForEach(search.searchResults) { stop in
+                        NavigationLink(value: SheetRoute.stopDetail(stop)) {
+                            StopRow(stop: stop)
+                        }
+                    }
+                }
+            }
+
+            if !search.placeResults.isEmpty {
+                Section("Places & Addresses") {
+                    ForEach(search.placeResults) { place in
+                        placeButton(place)
                     }
                 }
             }
         }
+    }
+
+    /// Places have no departures, so they open the planner instead.
+    private func placeButton(_ place: RoutePlace) -> some View {
+        Button {
+            router.planRoute(to: place)
+        } label: {
+            HStack {
+                RoutePlaceRow(place: place)
+                Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Plans a route here")
     }
 
     private func nativeStopList<Content: View>(

@@ -30,7 +30,9 @@ struct LivePlaceSearchService: PlaceSearchService {
 
         guard let response = try? await MKLocalSearch(request: request).start() else { return [] }
 
-        return response.mapItems.prefix(8).map { item in
+        // Stops come from GTFS; Apple's copies of them have no departures.
+        let places = response.mapItems.filter { $0.pointOfInterestCategory != .publicTransport }
+        return places.prefix(8).map { item in
             let coordinate = item.location.coordinate
             let name = item.name ?? trimmed
             return RoutePlace(

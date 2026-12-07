@@ -224,6 +224,12 @@ extension SheetRouter {
         showPlanTab()
     }
 
+    /// Puts a place, such as an address, in the planner as the destination.
+    func planRoute(to place: RoutePlace) {
+        selectRouteDestination(place)
+        showPlanTab()
+    }
+
     func planRoute(from stop: Stop) {
         selectRouteOrigin(RoutePlace(stop: stop, source: .favourite))
         showPlanTab()

@@ -7,6 +7,7 @@ struct MainSheet: View {
     @Environment(SheetRouter.self) private var router
     @Environment(SearchModel.self) private var search
     @Environment(\.gtfsService) private var gtfsService
+    @Environment(\.placeSearchService) private var placeSearchService
 
     @State private var isSearchActive = false
     @State private var focusSearch = false
@@ -28,14 +29,14 @@ struct MainSheet: View {
                 router.pathDidChange(from: oldPath, to: newPath)
             }
             .onChange(of: search.searchQuery) {
-                search.queryDidChange(using: gtfsService)
+                search.queryDidChange(using: gtfsService, places: placeSearchService)
             }
             .onAppear {
                 isSearchActive = isSearchRoute
                 focusSearch = isSearchRoute
             }
             .task {
-                await search.searchTypedQueries(using: gtfsService)
+                await search.searchTypedQueries(using: gtfsService, places: placeSearchService)
             }
     }
 

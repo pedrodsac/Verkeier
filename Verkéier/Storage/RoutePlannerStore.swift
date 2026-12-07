@@ -77,7 +77,9 @@ struct RoutePlannerStore {
     }
 
     func recentStops() -> [Stop] {
-        deduplicatedRecentStops(load([Stop].self, forKey: recentStopsKey) ?? [])
+        // Earlier versions recorded addresses opened from search as stops.
+        let stops = (load([Stop].self, forKey: recentStopsKey) ?? []).filter { $0.dataSource != .mapKit }
+        return deduplicatedRecentStops(stops)
     }
 
     func saveRecentStops(_ stops: [Stop]) {
@@ -85,7 +87,7 @@ struct RoutePlannerStore {
     }
 
     func recordRecentStop(_ stop: Stop, limit: Int = 8) -> [Stop] {
-        guard stop.dataSource != .mock else {
+        guard stop.dataSource != .mock, stop.dataSource != .mapKit else {
             return recentStops()
         }
 
