@@ -7,6 +7,8 @@ enum SheetRoute: Hashable {
     case stopDetail(Stop)
     case directionsForPreset(String)
     case routePlaceSearch(RouteEndpoint)
+    /// Nearby stops to pick a route destination from.
+    case nearbyDestinations
     case routeTimeline(String)
     case departureTrip(Departure, Stop)
     case tripDetail(TripDetailSelection)
@@ -15,7 +17,7 @@ enum SheetRoute: Hashable {
 
     var defaultDetent: SheetDetent {
         switch self {
-        case .search, .routePlaceSearch, .routeTimeline, .lineDetail, .alerts:
+        case .search, .routePlaceSearch, .nearbyDestinations, .routeTimeline, .lineDetail, .alerts:
             .expanded
         case .stopGroup, .stopDetail, .directionsForPreset, .tripDetail, .departureTrip:
             .medium
@@ -34,6 +36,8 @@ enum SheetRoute: Hashable {
             "Directions"
         case let .routePlaceSearch(endpoint):
             endpoint.searchTitle
+        case .nearbyDestinations:
+            "Nearby Stops"
         case .routeTimeline:
             "Selected route"
         case let .departureTrip(departure, _):

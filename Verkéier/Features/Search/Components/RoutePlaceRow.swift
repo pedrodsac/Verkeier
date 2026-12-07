@@ -42,3 +42,32 @@ struct RoutePlaceRow: View {
         return "\(title), \(subtitle)"
     }
 }
+
+extension RoutePlaceRow {
+    init(place: RoutePlace) {
+        self.init(
+            title: place.displayTitle,
+            subtitle: place.subtitle,
+            systemImage: place.searchSystemImage,
+            tint: place.searchIconTint
+        )
+    }
+}
+
+private extension RoutePlace {
+    var searchSystemImage: String {
+        guard stopId != nil else { return "mappin.circle.fill" }
+        if modes.contains(.train) { return "train.side.front.car" }
+        if modes.contains(.bus) { return "bus.fill" }
+        if modes.contains(.tram) { return "tram.fill" }
+        return "train.side.front.car"
+    }
+
+    var searchIconTint: Color {
+        guard stopId != nil else { return .red }
+        if modes.contains(.train) { return .red }
+        if modes.contains(.bus) { return .blue }
+        if modes.contains(.tram) { return .orange }
+        return .red
+    }
+}

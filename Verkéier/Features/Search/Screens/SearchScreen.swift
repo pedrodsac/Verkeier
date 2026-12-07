@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Stop search results, or recent and nearby stops before the rider types.
+/// Stop search results, or nearby and recent stops before the rider types.
 struct SearchScreen: View {
     @Environment(SearchModel.self) private var search
     @Environment(MapModel.self) private var map
@@ -10,16 +10,11 @@ struct SearchScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if search.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Group {
-                    if search.distinctRecentStops.isEmpty {
-                        NearbySearchSuggestions(
-                            stops: map.distinctNearbyStops,
-                            isLoading: map.isLoadingNearbyStops
-                        )
-                    } else {
-                        RecentSearchStops(stops: search.distinctRecentStops)
-                    }
-                }
+                SearchSuggestions(
+                    nearbyStops: map.distinctNearbyStops,
+                    recentStops: search.distinctRecentStops,
+                    isLoadingNearbyStops: map.isLoadingNearbyStops
+                )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if search.searchResults.isEmpty {
                 ContentUnavailableView(
@@ -70,51 +65,48 @@ struct SearchScreen: View {
     }
 }
 
-private struct RecentSearchStops: View {
-    let stops: [Stop]
+/// Nearby stops, then recent ones.
+private struct SearchSuggestions: View {
+    let nearbyStops: [Stop]
+    let recentStops: [Stop]
+    let isLoadingNearbyStops: Bool
 
     var body: some View {
-        List {
-            Section("Recent Stops") {
-                ForEach(stops.prefix(8)) { stop in
-                    NavigationLink(value: SheetRoute.stopDetail(stop)) {
-                        StopRow(stop: stop)
-                    }
-                }
-            }
-        }
-        .listStyle(.insetGrouped)
-        .contentMargins(.top, 75, for: .scrollContent)
-    }
-}
-
-private struct NearbySearchSuggestions: View {
-    let stops: [Stop]
-    let isLoading: Bool
-
-    var body: some View {
-        VStack(spacing: 12) {
-            if isLoading, stops.isEmpty {
+        if nearbyStops.isEmpty, recentStops.isEmpty {
+            if isLoadingNearbyStops {
                 ProgressView("Finding nearby stops")
                     .frame(maxWidth: .infinity, alignment: .leading)
-            } else if stops.isEmpty {
+            } else {
                 ContentUnavailableView(
                     "Search stops",
                     systemImage: "tram",
                     description: Text("Start typing to search places and addresses.")
                 )
-            } else {
-                List {
-                    Section("Nearby Suggestions") {
-                        ForEach(stops.prefix(6)) { stop in
-                            NavigationLink(value: SheetRoute.stopDetail(stop)) {
-                                StopRow(stop: stop, markerColor: .teal)
-                            }
-                        }
+            }
+        } else {
+            List {
+                if !nearbyStops.isEmpty {
+                    Section("Nearby") {
+                        // Fewer when there are recents, so they stay in reach.
+                        rows(nearbyStops.prefix(recentStops.isEmpty ? 6 : 4))
                     }
                 }
-                .listStyle(.insetGrouped)
-                .contentMargins(.top, 75, for: .scrollContent)
+
+                if !recentStops.isEmpty {
+                    Section("Recent Stops") {
+                        rows(recentStops.prefix(8))
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .contentMargins(.top, 75, for: .scrollContent)
+        }
+    }
+
+    private func rows(_ stops: ArraySlice<Stop>) -> some View {
+        ForEach(stops) { stop in
+            NavigationLink(value: SheetRoute.stopDetail(stop)) {
+                StopRow(stop: stop)
             }
         }
     }

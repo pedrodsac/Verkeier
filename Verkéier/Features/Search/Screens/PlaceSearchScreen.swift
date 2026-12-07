@@ -1,9 +1,11 @@
 import SwiftUI
 
 /// Search destination pushed from a Plan endpoint. The endpoint's current
-/// value and the device location stay above the reusable recent places list.
+/// value and the device location stay above the recent places. Nearby stops are
+/// listed for an origin, and one tap away for a destination.
 struct PlaceSearchScreen: View {
     @Environment(RoutePlannerModel.self) private var model
+    @Environment(MapModel.self) private var map
     @Environment(SheetRouter.self) private var router
     @Environment(LocationService.self) private var locationService
     @Environment(\.dismiss) private var dismiss
@@ -28,6 +30,13 @@ struct PlaceSearchScreen: View {
 
     private var currentLocation: RoutePlace? {
         locationService.currentRoutePlace
+    }
+
+    /// Nearby stops, without the one already selected above them.
+    private var nearbyPlaces: [RoutePlace] {
+        map.distinctNearbyStops
+            .map { RoutePlace(stop: $0, source: .search) }
+            .filter { $0.id != selectedPlace?.id }
     }
 
     var body: some View {
@@ -74,9 +83,30 @@ struct PlaceSearchScreen: View {
                     {
                         placeButton(selectedPlace)
                     }
+
+                    // Riders seldom travel to a stop they are already near.
+                    if endpoint == .destination, !nearbyPlaces.isEmpty {
+                        NavigationLink(value: SheetRoute.nearbyDestinations) {
+                            RoutePlaceRow(
+                                title: String(localized: "Nearby Stops"),
+                                subtitle: nil,
+                                systemImage: "mappin.and.ellipse",
+                                tint: .blue
+                            )
+                        }
+                    }
                 }
 
                 let recents = model.recentPlaces(excludingPinnedFor: endpoint, currentLocation: currentLocation)
+                if endpoint == .origin, !nearbyPlaces.isEmpty {
+                    Section("Nearby") {
+                        // Fewer when there are recents, so they stay in reach.
+                        ForEach(nearbyPlaces.prefix(recents.isEmpty ? 6 : 4)) { place in
+                            placeButton(place)
+                        }
+                    }
+                }
+
                 if !recents.isEmpty {
                     Section("Recent") {
                         ForEach(recents) { place in
@@ -125,12 +155,7 @@ struct PlaceSearchScreen: View {
             select(place)
             dismiss()
         } label: {
-            RoutePlaceRow(
-                title: place.displayTitle,
-                subtitle: place.subtitle,
-                systemImage: place.searchSystemImage,
-                tint: place.searchIconTint
-            )
+            RoutePlaceRow(place: place)
         }
         .buttonStyle(.plain)
     }
@@ -194,23 +219,5 @@ struct PlaceSearchScreen: View {
             .filter { seenIDs.insert($0.id).inserted }
             .prefix(40)
             .map { $0 }
-    }
-}
-
-private extension RoutePlace {
-    var searchSystemImage: String {
-        guard stopId != nil else { return "mappin.circle.fill" }
-        if modes.contains(.train) { return "train.side.front.car" }
-        if modes.contains(.bus) { return "bus.fill" }
-        if modes.contains(.tram) { return "tram.fill" }
-        return "train.side.front.car"
-    }
-
-    var searchIconTint: Color {
-        guard stopId != nil else { return .red }
-        if modes.contains(.train) { return .red }
-        if modes.contains(.bus) { return .blue }
-        if modes.contains(.tram) { return .orange }
-        return .red
     }
 }

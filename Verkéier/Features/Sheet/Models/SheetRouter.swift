@@ -100,6 +100,15 @@ extension SheetRouter {
         }
     }
 
+    /// Goes back to the screen the place search was opened from.
+    func closeRoutePlaceSearch() {
+        planPath = Array(
+            planPath.prefix { route in
+                if case .routePlaceSearch = route { return false }
+                return true
+            })
+    }
+
     func expand() {
         animate {
             detent = .expanded
@@ -141,7 +150,7 @@ extension SheetRouter {
         guard !isBackNavigation, let route = path.last else { return }
 
         switch route {
-        case .search, .stopGroup, .routePlaceSearch, .alerts, .tripDetail, .departureTrip:
+        case .search, .stopGroup, .routePlaceSearch, .nearbyDestinations, .alerts, .tripDetail, .departureTrip:
             break
 
         case let .stopDetail(stop):

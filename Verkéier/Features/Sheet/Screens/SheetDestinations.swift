@@ -20,6 +20,8 @@ struct SheetDestinations: View {
             RoutePlannerScreen(context: .commute)
         case let .routePlaceSearch(endpoint):
             PlaceSearchScreen(endpoint: endpoint)
+        case .nearbyDestinations:
+            NearbyDestinationsScreen()
         case .routeTimeline:
             RouteTimelineScreen()
         case let .departureTrip(departure, stop):
