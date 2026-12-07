@@ -6,10 +6,18 @@ struct AlertsScreen: View {
     @Environment(\.avlClient) private var avlClient
     @Environment(\.disruptionAlertService) private var disruptionAlertService
 
+    @State private var expandedAlertIDs: Set<AlertMessage.ID> = []
+
     var body: some View {
-        ScrollView {
-            content
-                .padding(.horizontal, 16)
+        List(model.alerts) { alert in
+            AlertRow(alert: alert, isExpanded: isExpanded(alert))
+        }
+        .listStyle(.insetGrouped)
+        .contentMargins(.top, 8, for: .scrollContent)
+        .overlay {
+            if model.alerts.isEmpty {
+                emptyState
+            }
         }
         .navigationTitle("Service Alerts")
         .toolbarTitleDisplayMode(.inline)
@@ -27,32 +35,33 @@ struct AlertsScreen: View {
 // MARK: - Subviews
 
 private extension AlertsScreen {
-    var content: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if model.isLoadingAlerts, model.alerts.isEmpty {
-                DepartureLoadingCard(title: "Loading alerts")
-            } else if let errorMessage = model.alertsErrorMessage {
-                CompactUnavailableCard(
-                    title: "Alerts unavailable",
-                    message: errorMessage,
-                    systemImage: "wifi.exclamationmark"
-                )
-            } else if model.alerts.isEmpty {
-                CompactUnavailableCard(
-                    title: "No current alerts",
-                    message: "No AVL messages are available.",
-                    systemImage: "checkmark.circle"
-                )
+    @ViewBuilder
+    var emptyState: some View {
+        if model.isLoadingAlerts {
+            ProgressView("Loading alerts")
+        } else if let errorMessage = model.alertsErrorMessage {
+            ContentUnavailableView(
+                "Alerts unavailable",
+                systemImage: "wifi.exclamationmark",
+                description: Text(errorMessage)
+            )
+        } else {
+            ContentUnavailableView(
+                "No current alerts",
+                systemImage: "checkmark.circle",
+                description: Text("No AVL messages are available.")
+            )
+        }
+    }
+
+    func isExpanded(_ alert: AlertMessage) -> Binding<Bool> {
+        Binding {
+            expandedAlertIDs.contains(alert.id)
+        } set: { expanded in
+            if expanded {
+                expandedAlertIDs.insert(alert.id)
             } else {
-                ScrollView {
-                    LazyVStack(spacing: 12) {
-                        ForEach(model.alerts) { alert in
-                            AlertCard(alert: alert)
-                        }
-                    }
-                    .padding(.bottom, 72)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
+                expandedAlertIDs.remove(alert.id)
             }
         }
     }
@@ -74,7 +83,7 @@ private extension AlertsScreen {
                 "Due to roadworks on Avenue de la Gare, buses are diverting via Rue du Fort Rheinsheim until further notice.",
             severity: .warning,
             affectedStopIds: ["stop-1", "stop-2"],
-            affectedRouteIds: ["16"],
+            affectedRouteIds: ["2", "4", "10", "14", "16", "18", "21", "22", "29", "30"],
             startsAt: .now,
             endsAt: nil,
             dataSource: .mock
