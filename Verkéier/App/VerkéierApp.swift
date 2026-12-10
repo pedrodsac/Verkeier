@@ -106,7 +106,8 @@ struct VerkéierApp: App {
                     coverage: TimetableTransitCoverage(gtfsService: gtfsService),
                     store: .shared
                 ),
-                routeService: routeService
+                routeService: routeService,
+                scheduler: BackgroundTaskCommuteRefreshScheduler()
             )
         )
         AppNotificationResponder.shared.register()
@@ -173,6 +174,10 @@ struct VerkéierApp: App {
             .environment(locationService)
             .modelContainer(modelContainer)
             .preferredColorScheme(preferences.appearance.colorScheme)
+        }
+        .backgroundTask(.appRefresh(BackgroundTaskCommuteRefreshScheduler.identifier)) {
+            [commuteReminderService, preferences] in
+            await commuteReminderService.refreshInBackground(preferences: preferences)
         }
     }
 }

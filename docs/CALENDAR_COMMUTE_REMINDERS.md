@@ -4,8 +4,8 @@ Design for a "time to leave" notification that plans a public transport route
 to the location of the user's next calendar event. It uses Verkéier's live data,
 which iOS Calendar's own Time to Leave does not use.
 
-Status: **phase 1 implemented** (refresh only while the app runs), 2026-12-10.
-Phases 2 and 3 are proposed. The code is the source of truth where it differs
+Status: **phases 1 and 2 implemented** (refresh while the app runs, plus
+background app refresh), 2026-12-10. Phase 3 is proposed. The code is the source of truth where it differs
 from this document.
 
 ## 1. Goal
@@ -203,6 +203,25 @@ Measure the background path with `xctrace` before shipping. If on-device
 planning is too slow for a location wake, re-check only the departures of the
 already chosen option's first leg (`LiveTransitService`) and keep the planned
 route.
+
+As built in phase 2:
+
+- `.backgroundTask(.appRefresh(...))` on the app's scene runs
+  `CommuteReminderService.refreshInBackground(preferences:)`. It uses the last
+  foreground origin and an 8 s live-data limit, after which it plans again from
+  the timetable (`liveDataTimeout`).
+- Every refresh, and going to the background, asks for the next run through
+  `CommuteRefreshScheduling` (`BackgroundTaskCommuteRefreshScheduler` in
+  production). `CommuteBackgroundSchedule.nextRefresh` picks 20 min before the
+  reminder fires, at least 5 min away, or hourly when nothing is planned.
+  Turning reminders off cancels the request.
+- The app's own `init` (watch sync, intents, services) runs on a background
+  launch too. The scene's launch-time route preparation should not, because
+  no UI is shown, but this is unmeasured.
+- Not yet verified: the simulator refuses `BGTaskScheduler` requests, so the
+  background run has only been tested through the service with fakes. Check
+  on a device with `_simulateLaunchForTaskWithIdentifier:` from the debugger,
+  then profile it with `xctrace`.
 
 ## 6. Code layout
 

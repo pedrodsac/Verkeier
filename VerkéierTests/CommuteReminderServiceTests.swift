@@ -16,6 +16,7 @@ struct CommuteReminderServiceTests {
         let center: FakeCommuteNotificationCenter
         let routes: CountingRouteService
         let store: CommuteReminderStore
+        let scheduler: FakeCommuteRefreshScheduler
     }
 
     private func harness(
@@ -23,7 +24,8 @@ struct CommuteReminderServiceTests {
         result: Result<RouteCalculation, RoutingError>? = nil,
         calendarAccess: CalendarAccess = .granted,
         covered: Bool = true,
-        enabled: Bool = true
+        enabled: Bool = true,
+        liveDelay: Duration? = nil
     ) -> Harness {
         let store = CommuteFixtures.temporaryStore()
         var settings = CommuteFixtures.settings()
@@ -36,8 +38,10 @@ struct CommuteReminderServiceTests {
                     options: [CommuteFixtures.option("bus", leave: 20, arrive: 50)],
                     selectedOptionID: "bus"
                 )
-            )
+            ),
+            liveDelay: liveDelay
         )
+        let scheduler = FakeCommuteRefreshScheduler()
         let service = CommuteReminderService(
             calendarService: FixtureCalendarEventService(accessState: calendarAccess, eventList: events ?? [event]),
             resolver: EventDestinationResolver(
@@ -47,11 +51,12 @@ struct CommuteReminderServiceTests {
             ),
             routeService: routes,
             notificationCenter: center,
+            scheduler: scheduler,
             store: store,
             content: CommuteFixtures.content,
             now: { CommuteFixtures.now }
         )
-        return Harness(service: service, center: center, routes: routes, store: store)
+        return Harness(service: service, center: center, routes: routes, store: store, scheduler: scheduler)
     }
 
     @Test func schedulesTheLeaveReminderArrivingBeforeTheEvent() async {
@@ -222,5 +227,62 @@ struct CommuteReminderNotificationTests {
         )
         let data = try JSONEncoder().encode(handoff)
         #expect(try JSONDecoder().decode(TransitIntentHandoff.self, from: data) == handoff)
+    }
+}
+
+// MARK: - Background refresh
+
+extension CommuteReminderServiceTests {
+    @Test func everyRefreshAsksForTheNextBackgroundRun() async {
+        let h = harness()
+
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+
+        // The reminder fires at 08:10, too soon for a run 20 min before it.
+        #expect(h.scheduler.requests == [CommuteFixtures.minutes(5)])
+    }
+
+    @Test func withNoEventItChecksAgainInAnHour() async {
+        let h = harness(events: [])
+
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+
+        #expect(h.scheduler.requests == [CommuteFixtures.minutes(60)])
+    }
+
+    @Test func turningOffCancelsTheBackgroundRun() async {
+        let h = harness()
+
+        h.service.disable()
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+        h.service.scheduleBackgroundRefresh()
+
+        #expect(h.scheduler.cancelCount == 1)
+        #expect(h.scheduler.requests.isEmpty)
+    }
+
+    @Test func slowLiveDataFallsBackToTheTimetable() async {
+        let h = harness(liveDelay: .seconds(30))
+
+        await h.service.refresh(
+            origin: here,
+            filters: RoutePlannerFilters(),
+            liveDataTimeout: .milliseconds(50)
+        )
+
+        #expect(h.routes.policies == [.forceRefresh, .scheduleOnly])
+        #expect(h.service.status == .scheduled(eventTitle: "Dentist", leaveBy: CommuteFixtures.minutes(20)))
+    }
+
+    @Test func fastLiveDataIsUsedAsIs() async {
+        let h = harness()
+
+        await h.service.refresh(
+            origin: here,
+            filters: RoutePlannerFilters(),
+            liveDataTimeout: .seconds(5)
+        )
+
+        #expect(h.routes.policies == [.forceRefresh])
     }
 }

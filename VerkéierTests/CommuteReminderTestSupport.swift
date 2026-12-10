@@ -175,23 +175,34 @@ nonisolated final class FakeCommuteNotificationCenter: CommuteNotificationCenter
 nonisolated final class CountingRouteService: RouteService, @unchecked Sendable {
     private let lock = NSLock()
     private var _calls: [RoutePlanningTime] = []
+    private var _policies: [RouteRealtimeRefreshPolicy] = []
     var result: Result<RouteCalculation, RoutingError>
+    /// How long a request with live data takes; the timetable answers at once.
+    let liveDelay: Duration?
 
-    init(_ result: Result<RouteCalculation, RoutingError>) {
+    init(_ result: Result<RouteCalculation, RoutingError>, liveDelay: Duration? = nil) {
         self.result = result
+        self.liveDelay = liveDelay
     }
 
     var calls: [RoutePlanningTime] { lock.withLock { _calls } }
+    var policies: [RouteRealtimeRefreshPolicy] { lock.withLock { _policies } }
 
     func calculateRoute(
         from _: LocationPoint,
         to _: LocationPoint,
         time: RoutePlanningTime,
         filters _: RoutePlannerFilters,
-        realtimeRefreshPolicy _: RouteRealtimeRefreshPolicy,
+        realtimeRefreshPolicy: RouteRealtimeRefreshPolicy,
         page _: RouteSearchPage
     ) async throws -> RouteCalculation {
-        lock.withLock { _calls.append(time) }
+        lock.withLock {
+            _calls.append(time)
+            _policies.append(realtimeRefreshPolicy)
+        }
+        if let liveDelay, realtimeRefreshPolicy != .scheduleOnly {
+            try await Task.sleep(for: liveDelay)
+        }
         return try result.get()
     }
 
@@ -213,6 +224,15 @@ nonisolated final class FakeGeocoder: PlaceGeocoding, @unchecked Sendable {
         lock.withLock { _queries.append(text) }
         return result
     }
+}
+
+/// Records the background refresh requests the service makes.
+final class FakeCommuteRefreshScheduler: CommuteRefreshScheduling {
+    private(set) var requests: [Date] = []
+    private(set) var cancelCount = 0
+
+    func schedule(earliestBegin date: Date) { requests.append(date) }
+    func cancel() { cancelCount += 1 }
 }
 
 nonisolated struct FixedCoverage: TransitCoverage {

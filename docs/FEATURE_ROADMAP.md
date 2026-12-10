@@ -101,7 +101,7 @@ The biggest gap. The app can show departures from a single stop, but cannot answ
 - [x] **P1** Dynamic Island persistent tracking with compact view showing countdown, delay badge, and line chip
 - [x] **P2** "Journey mode": once a trip starts, switch Live Activity to show the next stop, ETA at destination, and connection status at transfers <!-- ponytail: depends on stubbed vehicle-position signal for next-stop -->
 - [x] **P2** Platform assignment push: notify if platform changes after the user has already set off <!-- ponytail: depends on stubbed platform-change signal -->
-- [ ] **P1** Calendar commute reminder: "leave by" notification for the next calendar event with a location, planned with live data (design: `CALENDAR_COMMUTE_REMINDERS.md`) <!-- phase 1 done: refreshes while the app runs; background refresh is phase 2 -->
+- [ ] **P1** Calendar commute reminder: "leave by" notification for the next calendar event with a location, planned with live data (design: `CALENDAR_COMMUTE_REMINDERS.md`) <!-- phases 1–2 done: foreground and background app refresh; not yet checked on a device -->
 - [x] **P3** Weekly travel summary notification: lines used, on-time rate, estimated time saved vs driving <!-- ponytail: no usage-history collection (analytics out of scope) -->
 
 ---

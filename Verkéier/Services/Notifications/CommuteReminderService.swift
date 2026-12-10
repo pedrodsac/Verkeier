@@ -21,7 +21,8 @@ extension UNUserNotificationCenter: CommuteNotificationCenter {
 ///
 /// Each ``refresh(origin:filters:realtimeRefreshPolicy:force:)`` reads the
 /// calendar, plans a journey that arrives in time and replaces the pending
-/// notifications. Phase 1 refreshes only while the app runs; see
+/// notifications. It runs while the app is open and, when iOS allows, from a
+/// background app refresh task that every refresh reschedules; see
 /// `docs/CALENDAR_COMMUTE_REMINDERS.md`.
 @Observable
 @MainActor
@@ -36,6 +37,7 @@ final class CommuteReminderService {
     @ObservationIgnored private let resolver: EventDestinationResolver
     @ObservationIgnored private let routeService: any RouteService
     @ObservationIgnored private let notificationCenter: any CommuteNotificationCenter
+    @ObservationIgnored private let scheduler: any CommuteRefreshScheduling
     @ObservationIgnored private let store: CommuteReminderStore
     @ObservationIgnored private let content: CommuteReminderContent
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -50,6 +52,7 @@ final class CommuteReminderService {
         resolver: EventDestinationResolver,
         routeService: any RouteService,
         notificationCenter: any CommuteNotificationCenter = UNUserNotificationCenter.current(),
+        scheduler: any CommuteRefreshScheduling = UnavailableCommuteRefreshScheduler(),
         store: CommuteReminderStore = .shared,
         content: CommuteReminderContent = CommuteReminderContent(),
         now: @escaping @Sendable () -> Date = Date.init
@@ -58,6 +61,7 @@ final class CommuteReminderService {
         self.resolver = resolver
         self.routeService = routeService
         self.notificationCenter = notificationCenter
+        self.scheduler = scheduler
         self.store = store
         self.content = content
         self.now = now
@@ -87,6 +91,7 @@ final class CommuteReminderService {
         updated.isEnabled = false
         save(updated)
         clearScheduled()
+        scheduler.cancel()
         status = .off
     }
 
@@ -111,6 +116,12 @@ final class CommuteReminderService {
         }
     }
 
+    /// Makes sure iOS has a background refresh request while reminders are on.
+    func scheduleBackgroundRefresh() {
+        guard settings.isEnabled else { return }
+        scheduler.schedule(earliestBegin: CommuteBackgroundSchedule.nextRefresh(record: store.record, now: now()))
+    }
+
     /// Stops reminders for one occurrence the rider is not going to.
     func skipEvent(withKey eventKey: String) {
         store.suppress(eventKey: eventKey)
@@ -120,16 +131,24 @@ final class CommuteReminderService {
         lastRefresh = nil
     }
 
+    /// Replans the reminder for the next event.
+    ///
+    /// - Parameter liveDataTimeout: When set, a route that waits longer than
+    ///   this for live data is planned again from the timetable. Background
+    ///   runs pass one because iOS gives them about 30 seconds.
     func refresh(
         origin: CLLocation?,
         filters: RoutePlannerFilters,
         realtimeRefreshPolicy: RouteRealtimeRefreshPolicy = .forceRefresh,
+        liveDataTimeout: Duration? = nil,
         force: Bool = false
     ) async {
         guard settings.isEnabled else {
             status = .off
             return
         }
+        // Every run, whatever its outcome, asks for the next background run.
+        defer { scheduleBackgroundRefresh() }
         guard !isRefreshing else { return }
         let startedAt = now()
         if !force, let lastRefresh, startedAt.timeIntervalSince(lastRefresh) < Self.minimumRefreshInterval {
@@ -187,13 +206,13 @@ final class CommuteReminderService {
         let arriveBy = next.event.start.addingTimeInterval(-TimeInterval(settings.arriveEarlyMinutes) * 60)
         let options: [RouteOption]
         do {
-            let calculation = try await routeService.calculateRoute(
+            let calculation = try await calculateRoute(
                 from: originPoint,
                 to: next.destination.locationPoint,
-                time: .arriveBy(arriveBy),
+                arrivingBy: arriveBy,
                 filters: filters,
                 realtimeRefreshPolicy: realtimeRefreshPolicy,
-                page: .initial
+                liveDataTimeout: liveDataTimeout
             )
             options = (calculation.options + calculation.supplementalOptions)
                 .filter { !calculation.invalidatedOptionIDs.contains($0.id) }
@@ -223,6 +242,43 @@ final class CommuteReminderService {
             status = .noRoute(eventTitle: next.event.displayTitle)
         }
         lastRefresh = startedAt
+    }
+
+    /// Plans with live data, falling back to the timetable when live data is
+    /// slower than `liveDataTimeout`.
+    private func calculateRoute(
+        from origin: LocationPoint,
+        to destination: LocationPoint,
+        arrivingBy arriveBy: Date,
+        filters: RoutePlannerFilters,
+        realtimeRefreshPolicy: RouteRealtimeRefreshPolicy,
+        liveDataTimeout: Duration?
+    ) async throws -> RouteCalculation {
+        let routeService = routeService
+        let calculate: @Sendable (RouteRealtimeRefreshPolicy) async throws -> RouteCalculation = { policy in
+            try await routeService.calculateRoute(
+                from: origin,
+                to: destination,
+                time: .arriveBy(arriveBy),
+                filters: filters,
+                realtimeRefreshPolicy: policy,
+                page: .initial
+            )
+        }
+        guard let liveDataTimeout, realtimeRefreshPolicy != .scheduleOnly else {
+            return try await calculate(realtimeRefreshPolicy)
+        }
+        let live: RouteCalculation? = try await withThrowingTaskGroup(of: RouteCalculation?.self) { group in
+            group.addTask { try await calculate(realtimeRefreshPolicy) }
+            group.addTask {
+                try await Task.sleep(for: liveDataTimeout)
+                return nil
+            }
+            defer { group.cancelAll() }
+            return try await group.next() ?? nil
+        }
+        if let live { return live }
+        return try await calculate(.scheduleOnly)
     }
 
     private func apply(_ decision: CommuteReminderPlanner.Decision) async {

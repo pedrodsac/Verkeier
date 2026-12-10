@@ -3,8 +3,9 @@ import SwiftUI
 
 /// Refreshes the calendar commute reminder whenever the app has a reason to.
 ///
-/// Phase 1 of `docs/CALENDAR_COMMUTE_REMINDERS.md`: on becoming active, on the
-/// first location fix, and on calendar changes while the app runs.
+/// See `docs/CALENDAR_COMMUTE_REMINDERS.md`: on becoming active, on the first
+/// location fix, and on calendar changes while the app runs. Going to the
+/// background makes sure a background refresh is requested.
 private struct CommuteReminderRefreshModifier: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.commuteReminderService) private var commuteReminderService
@@ -14,8 +15,11 @@ private struct CommuteReminderRefreshModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .task(id: scenePhase) {
-                guard scenePhase == .active else { return }
-                await refresh(force: false)
+                switch scenePhase {
+                case .active: await refresh(force: false)
+                case .background: commuteReminderService.scheduleBackgroundRefresh()
+                default: break
+                }
             }
             .onChange(of: locationService.currentLocation == nil) { _, hasNoLocation in
                 guard !hasNoLocation, scenePhase == .active else { return }
@@ -30,9 +34,29 @@ private struct CommuteReminderRefreshModifier: ViewModifier {
         await commuteReminderService.refresh(
             origin: locationService.currentLocation,
             filters: preferences.defaultRouteFilters,
-            realtimeRefreshPolicy: preferences.offlineMode ? .scheduleOnly : .forceRefresh,
+            realtimeRefreshPolicy: preferences.realtimeRefreshPolicy,
             force: force
         )
+    }
+}
+
+extension CommuteReminderService {
+    /// The work of the background app refresh task. iOS allows about 30
+    /// seconds, so live data that takes longer than 8 is replaced by the
+    /// timetable, and the origin is the last one seen in the foreground.
+    func refreshInBackground(preferences: AppPreferences) async {
+        await refresh(
+            origin: nil,
+            filters: preferences.defaultRouteFilters,
+            realtimeRefreshPolicy: preferences.realtimeRefreshPolicy,
+            liveDataTimeout: .seconds(8)
+        )
+    }
+}
+
+extension AppPreferences {
+    fileprivate var realtimeRefreshPolicy: RouteRealtimeRefreshPolicy {
+        offlineMode ? .scheduleOnly : .forceRefresh
     }
 }
 
