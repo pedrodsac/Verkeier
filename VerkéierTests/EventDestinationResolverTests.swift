@@ -49,6 +49,23 @@ struct EventDestinationResolverTests {
         #expect(geocoder.queries.count == 1)
     }
 
+    @Test func withoutLookupsOnlyKnownPlacesResolve() async {
+        let geocoder = FakeGeocoder(geocoded)
+        let resolver = resolver(geocoder: geocoder)
+        let event = CommuteFixtures.event()
+
+        #expect(await resolver.resolve(event, allowLookup: false) == .needsLookup)
+        #expect(geocoder.queries.isEmpty)
+
+        _ = await resolver.destination(for: event)
+        let cached = await resolver.resolve(event, allowLookup: false)
+        #expect(cached == .place(CommuteDestination(name: "Dentist Kirchberg", latitude: 49.63, longitude: 6.16)))
+        #expect(geocoder.queries.count == 1)
+
+        let online = CommuteFixtures.event(locationText: "Zoom")
+        #expect(await resolver.resolve(online, allowLookup: false) == .noPlace)
+    }
+
     @Test func onlineMeetingsAreNotPlaces() {
         #expect(!EventDestinationResolver.looksLikePlace("Zoom"))
         #expect(!EventDestinationResolver.looksLikePlace("Microsoft Teams Meeting"))

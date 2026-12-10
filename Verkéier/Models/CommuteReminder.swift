@@ -70,10 +70,31 @@ nonisolated struct CommuteReminderSettings: Codable, Hashable, Sendable {
     var lookAheadHours = 4
     /// Calendars the user turned off. New calendars are included.
     var excludedCalendarIDs: Set<String> = []
+    /// Replan when the rider moves, using Always location (phase 3).
+    var updatesWhenMoving = false
 
     static let leadTimeOptions = [5, 10, 15, 20]
     static let arriveEarlyOptions = [0, 5, 10, 15]
     static let lookAheadOptions = [2, 4, 8]
+}
+
+extension CommuteReminderSettings {
+    // Settings saved by an older version lack newer keys: keep their defaults.
+    nonisolated init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        let defaults = self
+        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? defaults.isEnabled
+        leadTimeMinutes = try container.decodeIfPresent(Int.self, forKey: .leadTimeMinutes) ?? defaults.leadTimeMinutes
+        arriveEarlyMinutes =
+            try container.decodeIfPresent(Int.self, forKey: .arriveEarlyMinutes) ?? defaults.arriveEarlyMinutes
+        lookAheadHours = try container.decodeIfPresent(Int.self, forKey: .lookAheadHours) ?? defaults.lookAheadHours
+        excludedCalendarIDs =
+            try container.decodeIfPresent(Set<String>.self, forKey: .excludedCalendarIDs)
+            ?? defaults.excludedCalendarIDs
+        updatesWhenMoving =
+            try container.decodeIfPresent(Bool.self, forKey: .updatesWhenMoving) ?? defaults.updatesWhenMoving
+    }
 }
 
 /// What the reminder knows about the occurrence it last planned for.

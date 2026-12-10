@@ -4,8 +4,9 @@ Design for a "time to leave" notification that plans a public transport route
 to the location of the user's next calendar event. It uses Verkéier's live data,
 which iOS Calendar's own Time to Leave does not use.
 
-Status: **phases 1 and 2 implemented** (refresh while the app runs, plus
-background app refresh), 2026-12-10. Phase 3 is proposed. The code is the source of truth where it differs
+Status: **all three phases implemented** (refresh while the app runs,
+background app refresh, and opt-in location wakes), 2026-12-10. Background
+behaviour is not yet verified on a device. The code is the source of truth where it differs
 from this document.
 
 ## 1. Goal
@@ -223,6 +224,29 @@ As built in phase 2:
   on a device with `_simulateLaunchForTaskWithIdentifier:` from the debugger,
   then profile it with `xctrace`.
 
+As built in phase 3 (location wakes):
+
+- Settings → Calendar Events → **Update When You Move** (off by default,
+  `CommuteReminderSettings.updatesWhenMoving`) asks for Always location.
+  Settings saved before the key existed still decode.
+- `SignificantChangeLocationWakes` (`Services/Location/`) uses
+  significant-change monitoring (about 500 m). It needs Always location but
+  not the `location` background mode, and relaunches the app if it was not
+  running, so the app creates it in `init` and restarts monitoring there.
+- `CommuteLocationWakePolicy` monitors only while the leave time of a planned
+  reminder is ahead, with reminders on, the opt-in on and Always granted.
+  Every refresh, settings change, turning off and authorization change
+  re-applies it.
+- A wake runs `refreshAfterMove(to:preferences:)` inside a UIKit background
+  task: the new location is the origin, live data gets 5 s, and places are
+  never looked up (`EventDestinationResolver.resolve(_:allowLookup:)`). An
+  event that would need a lookup keeps what is scheduled.
+- The phase-gating note above ("ship only if phase 2 data shows reminders go
+  out stale") was overridden: it was built on request. It stays opt-in.
+- Not yet verified on a device: real wakes, battery use, and whether a full
+  route plan fits the wake's time. If not, fall back to re-checking only the
+  first leg's departures.
+
 ## 6. Code layout
 
 Follows `Screen → Feature Model → Service Protocol → … → Domain Model`.
@@ -280,7 +304,7 @@ so there is no separate settings model.
 | Request | `EKEventStore.requestFullAccessToEvents()` (write-only access can't read events) |
 | Notifications | Existing `.alert, .sound, .badge` + Time Sensitive Notifications capability |
 | Background | `UIBackgroundModes: fetch`, `BGTaskSchedulerPermittedIdentifiers: [dev.pedrocordeiro.Verkeier.commuteRefresh]` |
-| Location (phase 3 only) | `NSLocationAlwaysAndWhenInUseUsageDescription`, requested only from the opt-in toggle |
+| Location (phase 3) | `NSLocationAlwaysAndWhenInUseUsageDescription`, requested only from the **Update When You Move** toggle. Significant-change monitoring needs no `location` background mode |
 | App Review notes | Explain why the app needs full calendar access and that nothing leaves the device besides route coordinates |
 
 ## 8. States and edge cases

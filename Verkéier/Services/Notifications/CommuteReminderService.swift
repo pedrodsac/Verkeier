@@ -19,7 +19,7 @@ extension UNUserNotificationCenter: CommuteNotificationCenter {
 
 /// Tells the rider when to leave for their next calendar event, using live data.
 ///
-/// Each ``refresh(origin:filters:realtimeRefreshPolicy:force:)`` reads the
+/// Each ``refresh(origin:filters:realtimeRefreshPolicy:liveDataTimeout:allowPlaceLookup:force:)`` reads the
 /// calendar, plans a journey that arrives in time and replaces the pending
 /// notifications. It runs while the app is open and, when iOS allows, from a
 /// background app refresh task that every refresh reschedules; see
@@ -38,6 +38,7 @@ final class CommuteReminderService {
     @ObservationIgnored private let routeService: any RouteService
     @ObservationIgnored private let notificationCenter: any CommuteNotificationCenter
     @ObservationIgnored private let scheduler: any CommuteRefreshScheduling
+    @ObservationIgnored private let locationWakes: any CommuteLocationWaking
     @ObservationIgnored private let store: CommuteReminderStore
     @ObservationIgnored private let content: CommuteReminderContent
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -53,6 +54,7 @@ final class CommuteReminderService {
         routeService: any RouteService,
         notificationCenter: any CommuteNotificationCenter = UNUserNotificationCenter.current(),
         scheduler: any CommuteRefreshScheduling = UnavailableCommuteRefreshScheduler(),
+        locationWakes: any CommuteLocationWaking = UnavailableCommuteLocationWakes(),
         store: CommuteReminderStore = .shared,
         content: CommuteReminderContent = CommuteReminderContent(),
         now: @escaping @Sendable () -> Date = Date.init
@@ -62,6 +64,7 @@ final class CommuteReminderService {
         self.routeService = routeService
         self.notificationCenter = notificationCenter
         self.scheduler = scheduler
+        self.locationWakes = locationWakes
         self.store = store
         self.content = content
         self.now = now
@@ -92,6 +95,7 @@ final class CommuteReminderService {
         save(updated)
         clearScheduled()
         scheduler.cancel()
+        updateLocationWakes()
         status = .off
     }
 
@@ -100,6 +104,10 @@ final class CommuteReminderService {
         guard newSettings != settings else { return }
         save(newSettings)
         lastRefresh = nil
+        if newSettings.updatesWhenMoving, !locationWakes.isAuthorizedAlways {
+            locationWakes.requestAlwaysAuthorization()
+        }
+        updateLocationWakes()
     }
 
     /// Reads calendars and permission state for the settings screen.
@@ -122,6 +130,19 @@ final class CommuteReminderService {
         scheduler.schedule(earliestBegin: CommuteBackgroundSchedule.nextRefresh(record: store.record, now: now()))
     }
 
+    /// Starts or stops waking on moves to match the settings and the plan.
+    /// Call at launch too: monitoring must restart for a relaunch to deliver.
+    func updateLocationWakes() {
+        let wanted =
+            locationWakes.isAuthorizedAlways
+            && CommuteLocationWakePolicy.shouldMonitor(settings: settings, record: store.record, now: now())
+        if wanted, !locationWakes.isMonitoring {
+            locationWakes.startMonitoring()
+        } else if !wanted, locationWakes.isMonitoring {
+            locationWakes.stopMonitoring()
+        }
+    }
+
     /// Stops reminders for one occurrence the rider is not going to.
     func skipEvent(withKey eventKey: String) {
         store.suppress(eventKey: eventKey)
@@ -141,14 +162,19 @@ final class CommuteReminderService {
         filters: RoutePlannerFilters,
         realtimeRefreshPolicy: RouteRealtimeRefreshPolicy = .forceRefresh,
         liveDataTimeout: Duration? = nil,
+        allowPlaceLookup: Bool = true,
         force: Bool = false
     ) async {
         guard settings.isEnabled else {
             status = .off
+            updateLocationWakes()
             return
         }
         // Every run, whatever its outcome, asks for the next background run.
-        defer { scheduleBackgroundRefresh() }
+        defer {
+            scheduleBackgroundRefresh()
+            updateLocationWakes()
+        }
         guard !isRefreshing else { return }
         let startedAt = now()
         if !force, let lastRefresh, startedAt.timeIntervalSince(lastRefresh) < Self.minimumRefreshInterval {
@@ -190,10 +216,17 @@ final class CommuteReminderService {
         )
 
         var next: (event: CalendarEventSnapshot, destination: CommuteDestination)?
-        for event in candidates {
-            if let destination = await resolver.destination(for: event) {
+        candidateLoop: for event in candidates {
+            switch await resolver.resolve(event, allowLookup: allowPlaceLookup) {
+            case .place(let destination):
                 next = (event, destination)
-                break
+                break candidateLoop
+            case .noPlace:
+                continue
+            case .needsLookup:
+                // A new event that only a lookup can place: keep what is
+                // scheduled until a run that may look it up.
+                return
             }
         }
         guard let next, distance(from: originPoint, to: next.destination) >= Self.alreadyThereMeters else {

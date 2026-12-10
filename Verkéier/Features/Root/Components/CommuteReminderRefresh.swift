@@ -1,3 +1,4 @@
+import CoreLocation
 import EventKit
 import SwiftUI
 
@@ -50,6 +51,20 @@ extension CommuteReminderService {
             filters: preferences.defaultRouteFilters,
             realtimeRefreshPolicy: preferences.realtimeRefreshPolicy,
             liveDataTimeout: .seconds(8)
+        )
+    }
+}
+
+extension CommuteReminderService {
+    /// The work of a location wake. It has only a few seconds, so live data
+    /// gets 5 and places are never looked up.
+    func refreshAfterMove(to location: CLLocation, preferences: AppPreferences) async {
+        await refresh(
+            origin: location,
+            filters: preferences.defaultRouteFilters,
+            realtimeRefreshPolicy: preferences.realtimeRefreshPolicy,
+            liveDataTimeout: .seconds(5),
+            allowPlaceLookup: false
         )
     }
 }

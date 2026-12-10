@@ -235,6 +235,21 @@ final class FakeCommuteRefreshScheduler: CommuteRefreshScheduling {
     func cancel() { cancelCount += 1 }
 }
 
+/// A location monitor whose Always permission the test decides.
+final class FakeCommuteLocationWakes: CommuteLocationWaking {
+    var isAuthorizedAlways: Bool
+    private(set) var isMonitoring = false
+    private(set) var authorizationRequests = 0
+
+    init(alwaysAllowed: Bool) {
+        isAuthorizedAlways = alwaysAllowed
+    }
+
+    func requestAlwaysAuthorization() { authorizationRequests += 1 }
+    func startMonitoring() { isMonitoring = true }
+    func stopMonitoring() { isMonitoring = false }
+}
+
 nonisolated struct FixedCoverage: TransitCoverage {
     let covered: Bool
     func covers(_: LocationPoint) async -> Bool { covered }

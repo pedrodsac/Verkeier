@@ -17,6 +17,8 @@ struct CommuteReminderServiceTests {
         let routes: CountingRouteService
         let store: CommuteReminderStore
         let scheduler: FakeCommuteRefreshScheduler
+        let locationWakes: FakeCommuteLocationWakes
+        let geocoder: FakeGeocoder
     }
 
     private func harness(
@@ -25,38 +27,53 @@ struct CommuteReminderServiceTests {
         calendarAccess: CalendarAccess = .granted,
         covered: Bool = true,
         enabled: Bool = true,
-        liveDelay: Duration? = nil
+        liveDelay: Duration? = nil,
+        updatesWhenMoving: Bool = false,
+        alwaysLocation: Bool = true
     ) -> Harness {
         let store = CommuteFixtures.temporaryStore()
         var settings = CommuteFixtures.settings()
         settings.isEnabled = enabled
+        settings.updatesWhenMoving = updatesWhenMoving
         store.settings = settings
         let center = FakeCommuteNotificationCenter()
         let routes = CountingRouteService(
-            result ?? .success(
-                RouteCalculation(
-                    options: [CommuteFixtures.option("bus", leave: 20, arrive: 50)],
-                    selectedOptionID: "bus"
-                )
-            ),
+            result
+                ?? .success(
+                    RouteCalculation(
+                        options: [CommuteFixtures.option("bus", leave: 20, arrive: 50)],
+                        selectedOptionID: "bus"
+                    )
+                ),
             liveDelay: liveDelay
         )
         let scheduler = FakeCommuteRefreshScheduler()
+        let locationWakes = FakeCommuteLocationWakes(alwaysAllowed: alwaysLocation)
+        let geocoder = FakeGeocoder(CommuteFixtures.destination.locationPoint)
         let service = CommuteReminderService(
             calendarService: FixtureCalendarEventService(accessState: calendarAccess, eventList: events ?? [event]),
             resolver: EventDestinationResolver(
-                geocoder: FakeGeocoder(CommuteFixtures.destination.locationPoint),
+                geocoder: geocoder,
                 coverage: FixedCoverage(covered: covered),
                 store: store
             ),
             routeService: routes,
             notificationCenter: center,
             scheduler: scheduler,
+            locationWakes: locationWakes,
             store: store,
             content: CommuteFixtures.content,
             now: { CommuteFixtures.now }
         )
-        return Harness(service: service, center: center, routes: routes, store: store, scheduler: scheduler)
+        return Harness(
+            service: service,
+            center: center,
+            routes: routes,
+            store: store,
+            scheduler: scheduler,
+            locationWakes: locationWakes,
+            geocoder: geocoder
+        )
     }
 
     @Test func schedulesTheLeaveReminderArrivingBeforeTheEvent() async {
@@ -284,5 +301,79 @@ extension CommuteReminderServiceTests {
         )
 
         #expect(h.routes.policies == [.forceRefresh])
+    }
+}
+
+// MARK: - Location wakes
+
+extension CommuteReminderServiceTests {
+    @Test func aPendingReminderWakesOnMovesWhenOptedIn() async {
+        let h = harness(updatesWhenMoving: true)
+
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+
+        #expect(h.locationWakes.isMonitoring)
+    }
+
+    @Test func movesAreIgnoredWithoutTheOptInOrAlwaysLocation() async {
+        let notOptedIn = harness()
+        await notOptedIn.service.refresh(origin: here, filters: RoutePlannerFilters())
+        #expect(!notOptedIn.locationWakes.isMonitoring)
+
+        let whenInUseOnly = harness(updatesWhenMoving: true, alwaysLocation: false)
+        await whenInUseOnly.service.refresh(origin: here, filters: RoutePlannerFilters())
+        #expect(!whenInUseOnly.locationWakes.isMonitoring)
+    }
+
+    @Test func nothingPlannedOrTurnedOffStopsWaking() async {
+        let h = harness(updatesWhenMoving: true)
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+        #expect(h.locationWakes.isMonitoring)
+
+        h.service.disable()
+
+        #expect(!h.locationWakes.isMonitoring)
+    }
+
+    @Test func optingInAsksForAlwaysLocation() async {
+        let h = harness(alwaysLocation: false)
+        var settings = h.service.settings
+        settings.updatesWhenMoving = true
+
+        h.service.update(settings)
+
+        #expect(h.locationWakes.authorizationRequests == 1)
+    }
+
+    @Test func aWakeNeverLooksUpANewPlace() async {
+        let h = harness(updatesWhenMoving: true)
+
+        await h.service.refresh(
+            origin: here,
+            filters: RoutePlannerFilters(),
+            liveDataTimeout: .seconds(5),
+            allowPlaceLookup: false
+        )
+
+        #expect(h.geocoder.queries.isEmpty)
+        #expect(h.routes.calls.isEmpty)
+        #expect(h.center.removed.isEmpty)
+    }
+
+    @Test func aWakeReplansFromWhereTheRiderIs() async {
+        let h = harness(updatesWhenMoving: true)
+        await h.service.refresh(origin: here, filters: RoutePlannerFilters())
+        let moved = CLLocation(latitude: 49.6100, longitude: 6.1300)
+
+        await h.service.refresh(
+            origin: moved,
+            filters: RoutePlannerFilters(),
+            allowPlaceLookup: false,
+            force: true
+        )
+
+        #expect(h.routes.calls.count == 2)
+        #expect(h.geocoder.queries.count == 1)
+        #expect(h.store.lastOrigin?.latitude == 49.6100)
     }
 }

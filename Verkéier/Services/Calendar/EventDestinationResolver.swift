@@ -60,7 +60,24 @@ nonisolated struct EventDestinationResolver: Sendable {
     let coverage: any TransitCoverage
     let store: CommuteReminderStore
 
+    nonisolated enum Resolution: Equatable, Sendable {
+        case place(CommuteDestination)
+        /// Online, abroad, or not a place public transport serves.
+        case noPlace
+        /// Only a geocoding lookup could tell, and it was not allowed.
+        case needsLookup
+    }
+
     func destination(for event: CalendarEventSnapshot) async -> CommuteDestination? {
+        if case .place(let destination) = await resolve(event, allowLookup: true) {
+            return destination
+        }
+        return nil
+    }
+
+    /// - Parameter allowLookup: `false` on a location wake, which has only a
+    ///   few seconds: then only the event's coordinate and cached lookups count.
+    func resolve(_ event: CalendarEventSnapshot, allowLookup: Bool) async -> Resolution {
         let name = Self.placeName(for: event)
         if let coordinate = event.coordinate {
             let destination = CommuteDestination(
@@ -68,23 +85,24 @@ nonisolated struct EventDestinationResolver: Sendable {
                 latitude: coordinate.latitude,
                 longitude: coordinate.longitude
             )
-            return await isCovered(destination) ? destination : nil
+            return await isCovered(destination) ? .place(destination) : .noPlace
         }
 
         guard let text = event.locationText?.trimmingCharacters(in: .whitespacesAndNewlines),
             Self.looksLikePlace(text)
-        else { return nil }
+        else { return .noPlace }
 
         if let cached = store.cachedDestination(for: text) {
-            return cached.destination
+            return cached.destination.map(Resolution.place) ?? .noPlace
         }
+        guard allowLookup else { return .needsLookup }
         var destination: CommuteDestination?
         if let point = await geocoder.coordinate(for: text) {
             let candidate = CommuteDestination(name: name, latitude: point.latitude, longitude: point.longitude)
             destination = await isCovered(candidate) ? candidate : nil
         }
         store.cacheDestination(destination, for: text)
-        return destination
+        return destination.map(Resolution.place) ?? .noPlace
     }
 
     private func isCovered(_ destination: CommuteDestination) async -> Bool {

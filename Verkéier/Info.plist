@@ -45,6 +45,8 @@
 	<string>public.app-category.travel</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Verkéier reads the time and place of your upcoming events to tell you when to leave by public transport. Your calendar stays on this iPhone.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>If you turn on Update When You Move for calendar reminders, Verkéier uses your location in the background while a reminder is pending, to replan your route from where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Verkéier uses your location to show nearby public transport stops on the map.</string>
 	<key>NSSupportsLiveActivities</key>

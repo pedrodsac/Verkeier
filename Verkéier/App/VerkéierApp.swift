@@ -98,18 +98,23 @@ struct VerkéierApp: App {
                 background: UIKitBackgroundActivity()
             )
         )
-        _commuteReminderService = State(
-            initialValue: CommuteReminderService(
-                calendarService: EventKitCalendarEventService(),
-                resolver: EventDestinationResolver(
-                    geocoder: MapKitPlaceGeocoder(),
-                    coverage: TimetableTransitCoverage(gtfsService: gtfsService),
-                    store: .shared
-                ),
-                routeService: routeService,
-                scheduler: BackgroundTaskCommuteRefreshScheduler()
-            )
+        let locationWakes = SignificantChangeLocationWakes()
+        let commuteReminderService = CommuteReminderService(
+            calendarService: EventKitCalendarEventService(),
+            resolver: EventDestinationResolver(
+                geocoder: MapKitPlaceGeocoder(),
+                coverage: TimetableTransitCoverage(gtfsService: gtfsService),
+                store: .shared
+            ),
+            routeService: routeService,
+            scheduler: BackgroundTaskCommuteRefreshScheduler(),
+            locationWakes: locationWakes
         )
+        locationWakes.onMove = { [weak commuteReminderService] location in
+            await commuteReminderService?.refreshAfterMove(to: location, preferences: .shared)
+        }
+        commuteReminderService.updateLocationWakes()
+        _commuteReminderService = State(initialValue: commuteReminderService)
         AppNotificationResponder.shared.register()
         modelContainer = AppModelContainer.make()
         let locationService = LocationService()

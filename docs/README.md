@@ -27,7 +27,7 @@
 | Stored transfer walks and the launch route-preparation screen | `TRANSFER_WALKS.md` |
 | UI lag, launch work and map update performance | `UI_PERFORMANCE.md` |
 | Route trace appearance, stop labels, and map shields | `MAP_TRACE_DESIGN.md` |
-| Calendar-based "time to leave" notifications with live data (phases 1–2 built) | `CALENDAR_COMMUTE_REMINDERS.md` |
+| Calendar-based "time to leave" notifications with live data (phases 1–3 built) | `CALENDAR_COMMUTE_REMINDERS.md` |
 
 ## Two-read orientation
 

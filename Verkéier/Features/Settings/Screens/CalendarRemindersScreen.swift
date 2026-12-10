@@ -39,7 +39,22 @@ struct CalendarRemindersScreen: View {
                         }
                     }
                 } footer: {
-                    Text("Reminders are updated whenever you open Verkéier, so they show the latest delays.")
+                    Text(
+                        "Reminders are updated when you open Verkéier and, when iOS allows, in the background, so they show the latest delays."
+                    )
+                }
+
+                Section {
+                    Toggle("Update When You Move", isOn: movingBinding)
+                    if service.settings.updatesWhenMoving, locationService.authorizationStatus != .authorizedAlways {
+                        settingsRow(
+                            "Choose “Always” for Location in Settings so Verkéier can update reminders when you move."
+                        )
+                    }
+                } footer: {
+                    Text(
+                        "While a reminder is waiting, Verkéier replans from where you are each time you move about 500 m, even when the app is closed. This needs Always location."
+                    )
                 }
 
                 if !service.calendars.isEmpty {
@@ -53,7 +68,15 @@ struct CalendarRemindersScreen: View {
         }
         .navigationTitle("Calendar Events")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await service.loadStatus() }
+        .task {
+            await service.loadStatus()
+            // Works out what is planned; skipped when a refresh just ran.
+            await refresh(force: false)
+        }
+        .onChange(of: locationService.authorizationStatus) {
+            service.updateLocationWakes()
+            Task { await refresh() }
+        }
     }
 
     @ViewBuilder
@@ -66,13 +89,19 @@ struct CalendarRemindersScreen: View {
         case .needsNotificationAccess:
             settingsRow("Allow notifications in Settings to get reminders.")
         case .needsLocation:
-            if locationService.authorizationStatus == .notDetermined {
+            switch locationService.authorizationStatus {
+            case .notDetermined:
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Verkéier needs your location to know where you leave from.", systemImage: "location.slash")
                         .foregroundStyle(.secondary)
                     Button("Allow Location Access") { locationService.requestWhenInUseAuthorization() }
                 }
-            } else {
+            case .authorizedWhenInUse, .authorizedAlways:
+                // Allowed, but no position found yet.
+                Label("Finding your location to plan from where you are.", systemImage: "location")
+                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
+            default:
                 settingsRow("Allow location access in Settings so Verkéier knows where you leave from.")
             }
         case .noUpcomingEvent:
@@ -124,6 +153,17 @@ struct CalendarRemindersScreen: View {
         )
     }
 
+    private var movingBinding: Binding<Bool> {
+        Binding(
+            get: { service.settings.updatesWhenMoving },
+            set: { isOn in
+                var settings = service.settings
+                settings.updatesWhenMoving = isOn
+                apply(settings)
+            }
+        )
+    }
+
     private func binding(_ keyPath: WritableKeyPath<CommuteReminderSettings, Int>) -> Binding<Int> {
         Binding(
             get: { service.settings[keyPath: keyPath] },
@@ -155,12 +195,12 @@ struct CalendarRemindersScreen: View {
         Task { await refresh() }
     }
 
-    private func refresh() async {
+    private func refresh(force: Bool = true) async {
         await service.refresh(
             origin: locationService.currentLocation,
             filters: preferences.defaultRouteFilters,
             realtimeRefreshPolicy: preferences.offlineMode ? .scheduleOnly : .forceRefresh,
-            force: true
+            force: force
         )
     }
 }
