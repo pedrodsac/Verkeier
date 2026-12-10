@@ -29,6 +29,8 @@ nonisolated enum TransitIntentHandoff: Codable, Equatable, Sendable {
     case openFavouriteStop(stopId: String)
     case trackNextDeparture(stopId: String)
     case planRoute(destinationName: String)
+    /// A calendar commute reminder: plan to the event's place, arriving in time.
+    case planRouteArrivingBy(name: String, latitude: Double, longitude: Double, arriveBy: Date)
 
     nonisolated private static let defaultsKey = "TransitIntentHandoff"
 

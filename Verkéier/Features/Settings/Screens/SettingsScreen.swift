@@ -80,6 +80,11 @@ struct SettingsScreen: View {
                         Text("\(minutes) min before").tag(minutes)
                     }
                 }
+                NavigationLink {
+                    CalendarRemindersScreen()
+                } label: {
+                    Label("Calendar Events", systemImage: "calendar.badge.clock")
+                }
             }
 
             Section {

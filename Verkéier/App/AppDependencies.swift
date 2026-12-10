@@ -4,6 +4,15 @@ private enum EnvironmentDependencyDefaults {
     static let liveActivityManager = LiveActivityManager()
     static let departureReminderService = DepartureReminderService()
     static let disruptionAlertService = DisruptionAlertService()
+    static let commuteReminderService = CommuteReminderService(
+        calendarService: UnavailableCalendarEventService(),
+        resolver: EventDestinationResolver(
+            geocoder: MapKitPlaceGeocoder(),
+            coverage: TimetableTransitCoverage(gtfsService: UnavailableGTFSService()),
+            store: .shared
+        ),
+        routeService: MapKitRouteService()
+    )
 }
 
 extension EnvironmentValues {
@@ -24,6 +33,7 @@ extension EnvironmentValues {
     @Entry var departureReminderService: DepartureReminderService = EnvironmentDependencyDefaults
         .departureReminderService
     @Entry var disruptionAlertService: DisruptionAlertService = EnvironmentDependencyDefaults.disruptionAlertService
+    @Entry var commuteReminderService: CommuteReminderService = EnvironmentDependencyDefaults.commuteReminderService
     // ponytail: stubbed — wire when the respective feed/dataset is confirmed.
     @Entry var routeReliabilityService: any RouteReliabilityService = UnavailableRouteReliabilityService()
     @Entry var parkAndRideService: any ParkAndRideService = UnavailableParkAndRideService()

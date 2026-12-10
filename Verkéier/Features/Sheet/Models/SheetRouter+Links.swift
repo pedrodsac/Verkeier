@@ -24,6 +24,11 @@ extension SheetRouter {
             }
         case let .planRoute(destinationName):
             planRoute(toPlaceNamed: destinationName)
+        case let .planRouteArrivingBy(name, latitude, longitude, arriveBy):
+            planRoute(
+                to: LocationPoint(name: name, latitude: latitude, longitude: longitude),
+                arrivingBy: arriveBy
+            )
         }
     }
 
@@ -37,6 +42,15 @@ extension SheetRouter {
         selectStop(stop)
         show([.stopDetail(stop)], detent: .expanded)
         return stop
+    }
+
+    /// Plans to a calendar event's place, arriving in time when that is still possible.
+    private func planRoute(to location: LocationPoint, arrivingBy arriveBy: Date) {
+        let title = location.name ?? "Event"
+        selectRouteOrigin(nil)
+        selectRouteDestination(RoutePlace(title: title, location: location, source: .search))
+        models.routePlanner.setRoutePlanningTime(arriveBy > Date() ? .arriveBy(arriveBy) : .leaveNow)
+        showDirections()
     }
 
     /// Plans a route to the stop a spoken place name clearly refers to, or

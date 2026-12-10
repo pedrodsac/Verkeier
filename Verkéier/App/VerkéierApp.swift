@@ -24,6 +24,7 @@ struct VerkéierApp: App {
     @State private var liveActivityManager = LiveActivityManager()
     @State private var departureReminderService = DepartureReminderService()
     @State private var disruptionAlertService = DisruptionAlertService()
+    @State private var commuteReminderService: CommuteReminderService
 
     init() {
         let configuration = AppConfiguration.current
@@ -97,6 +98,18 @@ struct VerkéierApp: App {
                 background: UIKitBackgroundActivity()
             )
         )
+        _commuteReminderService = State(
+            initialValue: CommuteReminderService(
+                calendarService: EventKitCalendarEventService(),
+                resolver: EventDestinationResolver(
+                    geocoder: MapKitPlaceGeocoder(),
+                    coverage: TimetableTransitCoverage(gtfsService: gtfsService),
+                    store: .shared
+                ),
+                routeService: routeService
+            )
+        )
+        AppNotificationResponder.shared.register()
         modelContainer = AppModelContainer.make()
         let locationService = LocationService()
         let featureModels = FeatureModels()
@@ -152,6 +165,8 @@ struct VerkéierApp: App {
             .environment(\.liveActivityManager, liveActivityManager)
             .environment(\.departureReminderService, departureReminderService)
             .environment(\.disruptionAlertService, disruptionAlertService)
+            .environment(\.commuteReminderService, commuteReminderService)
+            .commuteReminderRefresh()
             .environment(preferences)
             .featureModels(featureModels)
             .environment(router)
