@@ -4,7 +4,7 @@ import SwiftUI
 /// and while stored transfer walks are prepared.
 struct RoutePreparationScreen: View {
     enum State: Equatable {
-        case downloadingTimetable
+        case downloadingTimetable(GTFSRefreshProgress)
         case timetableFailed
         case working(RoutingOptimisationProgress)
         case failed
@@ -30,7 +30,7 @@ struct RoutePreparationScreen: View {
             Image(systemName: symbol)
                 .font(.system(size: 56))
                 .symbolRenderingMode(.hierarchical)
-                .symbolEffect(.pulse, isActive: !isFailure && !reduceMotion)
+                .modifier(SymbolActivity(state: state, reduceMotion: reduceMotion))
                 .foregroundStyle(isFailure ? Color.orange : Color.accentColor)
                 .accessibilityHidden(true)
             Text(title)
@@ -40,7 +40,7 @@ struct RoutePreparationScreen: View {
             // The progress sits directly under the title so it stays on screen at
             // the largest accessibility text sizes, where the text below scrolls.
             switch state {
-            case .downloadingTimetable: downloadProgressView
+            case .downloadingTimetable(let progress): downloadProgressView(progress)
             case .working(let progress): progressView(progress)
             case .timetableFailed, .failed: EmptyView()
             }
@@ -76,14 +76,34 @@ struct RoutePreparationScreen: View {
         }
     }
 
-    /// The feed download reports no byte progress, so the bar is indeterminate.
-    private var downloadProgressView: some View {
-        ProgressView {
-            Text("Downloading timetables…")
+    /// A bar while the archive's size is known; a spinner otherwise, because an
+    /// indeterminate linear bar draws as an empty, static track on iOS.
+    @ViewBuilder private func downloadProgressView(_ progress: GTFSRefreshProgress) -> some View {
+        switch progress {
+        case .downloading(let fraction?):
+            ProgressView(value: fraction) {
+                Text("Downloading…")
+            } currentValueLabel: {
+                Text(fraction, format: .percent.precision(.fractionLength(0)))
+            }
+            .progressViewStyle(.linear)
+            .animation(reduceMotion ? nil : .linear(duration: 0.2), value: fraction)
+            .accessibilityLabel("Timetable download progress")
+            .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+            .accessibilityAddTraits(.updatesFrequently)
+        case .checking: spinner("Finding the latest timetables…")
+        case .downloading(nil): spinner("Downloading…")
+        case .installing: spinner("Installing…")
         }
-        .progressViewStyle(.linear)
-        .accessibilityLabel("Downloading timetables")
-        .accessibilityAddTraits(.updatesFrequently)
+    }
+
+    private func spinner(_ label: LocalizedStringKey) -> some View {
+        HStack(spacing: 10) {
+            ProgressView()
+            Text(label)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func progressView(_ progress: RoutingOptimisationProgress) -> some View {
@@ -118,7 +138,7 @@ struct RoutePreparationScreen: View {
 
     private var title: LocalizedStringKey {
         switch state {
-        case .downloadingTimetable: "Downloading timetables"
+        case .downloadingTimetable: "Getting timetables ready"
         case .timetableFailed: "Timetables couldn't be downloaded"
         case .working: "Getting routes ready"
         case .failed: "Route preparation didn't finish"
@@ -142,7 +162,11 @@ struct RoutePreparationScreen: View {
 }
 
 #Preview("Downloading timetables") {
-    RoutePreparationScreen(state: .downloadingTimetable)
+    RoutePreparationScreen(state: .downloadingTimetable(.downloading(fraction: 0.37)))
+}
+
+#Preview("Installing timetables") {
+    RoutePreparationScreen(state: .downloadingTimetable(.installing))
 }
 
 #Preview("Timetable download failed") {
@@ -165,4 +189,26 @@ struct RoutePreparationScreen: View {
 
 #Preview("Failed") {
     RoutePreparationScreen(state: .failed)
+}
+
+/// A download arrow that bounces down now and then, and a walking figure that
+/// pulses while walks are measured. Failures stay still.
+private struct SymbolActivity: ViewModifier {
+    let state: RoutePreparationScreen.State
+    let reduceMotion: Bool
+
+    func body(content: Content) -> some View {
+        switch state {
+        case .downloadingTimetable:
+            if #available(iOS 18, *) {
+                content.symbolEffect(.bounce.down, options: .repeat(.periodic(delay: 1.2)), isActive: !reduceMotion)
+            } else {
+                content
+            }
+        case .working:
+            content.symbolEffect(.pulse, isActive: !reduceMotion)
+        case .timetableFailed, .failed:
+            content
+        }
+    }
 }

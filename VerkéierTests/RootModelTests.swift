@@ -190,10 +190,10 @@ struct RootModelTests {
         let timetable = ScriptedTimetable()
         let service = ScriptedService()
         let model = model(.waitingForTimetable, needsTimetable: true)
-        #expect(model.presentation() == .timetableDownload)
+        #expect(model.presentation() == .timetableDownload(.checking))
         let running = Task { await model.run(using: service, timetable: timetable) }
         try await timetable.waitUntilRequested()
-        #expect(model.presentation() == .timetableDownload)
+        #expect(model.presentation() == .timetableDownload(.checking))
         timetable.respond(.init(phase: .ready))
         try await service.waitUntilWaiting()
         service.timetableArrives()
@@ -213,7 +213,26 @@ struct RootModelTests {
         try await timetable.waitUntilRequested()
         #expect(model.presentation() == .map)
         model.onboardingDidFinish()
-        #expect(model.presentation() == .timetableDownload)
+        #expect(model.presentation() == .timetableDownload(.checking))
+        timetable.respond(.init(phase: .ready))
+        await running.value
+        #expect(model.presentation() == .map)
+    }
+
+    @Test("Download progress reaches the screen and never steps backwards")
+    func timetableProgress() async throws {
+        let timetable = ScriptedTimetable()
+        let model = model(.notNeeded, needsTimetable: true)
+        let running = Task { await model.run(using: UnavailableRoutingOptimisationService(), timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        timetable.emit(.downloading(fraction: 0.4))
+        try await settle { model.presentation() == .timetableDownload(.downloading(fraction: 0.4)) }
+        timetable.emit(.downloading(fraction: 0.2))
+        timetable.emit(.checking)
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(model.presentation() == .timetableDownload(.downloading(fraction: 0.4)))
+        timetable.emit(.installing)
+        try await settle { model.presentation() == .timetableDownload(.installing) }
         timetable.respond(.init(phase: .ready))
         await running.value
         #expect(model.presentation() == .map)
@@ -229,7 +248,7 @@ struct RootModelTests {
         try await settle { model.presentation() == .timetableFailure }
         model.retryTimetableDownload()
         try await timetable.waitUntilRequested(count: 2)
-        #expect(model.presentation() == .timetableDownload)
+        #expect(model.presentation() == .timetableDownload(.checking))
         timetable.respond(.init(phase: .ready))
         await running.value
         #expect(model.presentation() == .map)
@@ -333,13 +352,23 @@ private final class ScriptedService: RoutingOptimisationService, @unchecked Send
 private final class ScriptedTimetable: GTFSService, @unchecked Sendable {
     private let lock = NSLock()
     private var pending: CheckedContinuation<GTFSFeedStatus, Never>?
+    private var progress: (@Sendable (GTFSRefreshProgress) -> Void)?
     private var requests = 0
 
-    func refreshIfNeeded(force _: Bool) async -> GTFSFeedStatus {
+    func refreshIfNeeded(force: Bool) async -> GTFSFeedStatus {
+        await refreshIfNeeded(force: force) { _ in }
+    }
+
+    func refreshIfNeeded(
+        force _: Bool,
+        progress: @escaping @Sendable (GTFSRefreshProgress) -> Void
+    ) async -> GTFSFeedStatus {
         await withCheckedContinuation { continuation in
-            lock.withLock { pending = continuation; requests += 1 }
+            lock.withLock { pending = continuation; self.progress = progress; requests += 1 }
         }
     }
+
+    func emit(_ value: GTFSRefreshProgress) { lock.withLock { progress }?(value) }
 
     func respond(_ status: GTFSFeedStatus) {
         lock.withLock { () -> CheckedContinuation<GTFSFeedStatus, Never>? in defer { pending = nil }; return pending }?

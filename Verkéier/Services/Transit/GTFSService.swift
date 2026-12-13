@@ -5,6 +5,12 @@ import Foundation
 /// domain values so views never depend on a feed schema.
 protocol GTFSService: Sendable {
     func refreshIfNeeded(force: Bool) async -> GTFSFeedStatus
+    /// As `refreshIfNeeded(force:)`, reporting each step of a download that runs
+    /// meanwhile, including one another caller started.
+    func refreshIfNeeded(
+        force: Bool,
+        progress: @escaping @Sendable (GTFSRefreshProgress) -> Void
+    ) async -> GTFSFeedStatus
     func feedStatus() async -> GTFSFeedStatus
     func searchStops(query: String) async -> [Stop]
     func nearbyStops(to location: LocationPoint, radiusMeters: Double, limit: Int) async -> [Stop]
@@ -26,6 +32,13 @@ protocol GTFSService: Sendable {
 }
 
 extension GTFSService {
+    func refreshIfNeeded(
+        force: Bool,
+        progress _: @escaping @Sendable (GTFSRefreshProgress) -> Void
+    ) async -> GTFSFeedStatus {
+        await refreshIfNeeded(force: force)
+    }
+
     func routeShapes(for tripIDs: [String]) async -> [String: [RouteMapCoordinate]] {
         var shapes: [String: [RouteMapCoordinate]] = [:]
         for tripID in Set(tripIDs) {
@@ -34,6 +47,14 @@ extension GTFSService {
         }
         return shapes
     }
+}
+
+/// A step of a timetable refresh, for progress shown while the app waits on it.
+nonisolated enum GTFSRefreshProgress: Equatable, Sendable {
+    case checking
+    /// 0...1, or nil while the archive's size is unknown.
+    case downloading(fraction: Double?)
+    case installing
 }
 
 nonisolated enum GTFSFeedPhase: String, Codable, Sendable {

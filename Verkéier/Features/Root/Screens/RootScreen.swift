@@ -16,8 +16,8 @@ struct RootScreen: View {
             case .map:
                 MapScreen()
                     .environment(model)
-            case .timetableDownload:
-                RoutePreparationScreen(state: .downloadingTimetable).handlingLinks(model)
+            case .timetableDownload(let progress):
+                RoutePreparationScreen(state: .downloadingTimetable(progress)).handlingLinks(model)
             case .timetableFailure:
                 RoutePreparationScreen(
                     state: .timetableFailed,

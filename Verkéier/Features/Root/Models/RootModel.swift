@@ -22,7 +22,7 @@ final class RootModel {
     enum Phase: Equatable {
         case idle
         /// No usable timetable is installed yet; the app can't show stops or plan journeys until it is.
-        case downloadingTimetable
+        case downloadingTimetable(GTFSRefreshProgress)
         /// The timetable download failed; waits for the rider to retry or continue without it.
         case timetableFailed
         /// The very first optimisation, before a timetable exists. The map stays usable.
@@ -35,7 +35,7 @@ final class RootModel {
         /// Matches the launch screen, so a run that is over almost at once never flashes.
         case placeholder
         case map
-        case timetableDownload
+        case timetableDownload(GTFSRefreshProgress)
         case timetableFailure
         case optimisation(RoutingOptimisationProgress)
         case failure
@@ -75,7 +75,7 @@ final class RootModel {
         self.needsTimetable = needsTimetable
         isLaunchRun = initialRequirement.needsWork
         switch initialRequirement {
-        case _ where needsTimetable: phase = .downloadingTimetable
+        case _ where needsTimetable: phase = .downloadingTimetable(.checking)
         case .notNeeded: phase = .idle
         case .waitingForTimetable: phase = .waitingForTimetable
         case .needsFull, .needsIncremental: phase = .optimising(.start)
@@ -89,8 +89,8 @@ final class RootModel {
         switch phase {
         case .idle, .waitingForTimetable:
             return .map
-        case .downloadingTimetable:
-            return onboardingDismissed ? .timetableDownload : .map
+        case .downloadingTimetable(let progress):
+            return onboardingDismissed ? .timetableDownload(progress) : .map
         case .timetableFailed:
             return onboardingDismissed ? .timetableFailure : .map
         case .optimising(let progress):
@@ -141,14 +141,33 @@ final class RootModel {
     /// Returns false when they continue without one.
     private func installTimetable(using timetable: any GTFSService) async -> Bool {
         while !Task.isCancelled {
-            phase = .downloadingTimetable
+            phase = .downloadingTimetable(.checking)
             // Joins a refresh another surface has already started.
-            if await timetable.refreshIfNeeded(force: false).isReady { return true }
+            let status = await timetable.refreshIfNeeded(force: false) { [weak self] progress in
+                Task { @MainActor [weak self] in self?.applyTimetable(progress) }
+            }
+            if status.isReady { return true }
             guard !Task.isCancelled else { return false }
             phase = .timetableFailed
             guard await nextTimetableChoice() == .retry else { return false }
         }
         return false
+    }
+
+    private func applyTimetable(_ progress: GTFSRefreshProgress) {
+        // Callbacks hop threads; a late one must never step backwards.
+        guard case .downloadingTimetable(let current) = phase, Self.order(progress) >= Self.order(current) else {
+            return
+        }
+        phase = .downloadingTimetable(progress)
+    }
+
+    private static func order(_ progress: GTFSRefreshProgress) -> Double {
+        switch progress {
+        case .checking: 0
+        case .downloading(let fraction): 1 + (fraction ?? 0)
+        case .installing: 3
+        }
     }
 
     private func nextTimetableChoice() async -> TimetableChoice {

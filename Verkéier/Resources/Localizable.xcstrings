@@ -2582,12 +2582,6 @@
         }
       }
     },
-    "Downloading timetables" : {
-
-    },
-    "Downloading timetables…" : {
-
-    },
     "Downloading timetable…" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2616,6 +2610,9 @@
           }
         }
       }
+    },
+    "Downloading…" : {
+
     },
     "Drag to reorder. Tap a favourite to change its stop." : {
 
@@ -2960,6 +2957,9 @@
           }
         }
       }
+    },
+    "Finding the latest timetables…" : {
+
     },
     "Finding your location to plan from where you are." : {
 
@@ -3312,6 +3312,9 @@
         }
       }
     },
+    "Getting timetables ready" : {
+
+    },
     "Hamilius, Amélie, Monterey" : {
       "shouldTranslate" : false
     },
@@ -3441,6 +3444,9 @@
           }
         }
       }
+    },
+    "Installing…" : {
+
     },
     "Intermediate stop" : {
       "localizations" : {
@@ -8698,6 +8704,9 @@
           }
         }
       }
+    },
+    "Timetable download progress" : {
+
     },
     "Timetable only" : {
       "extractionState" : "stale",

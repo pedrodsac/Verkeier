@@ -24,6 +24,9 @@ actor MobiliteitGTFSService: GTFSService {
     private var metadata: GTFSLocalMetadata?
     private var currentStatus: GTFSFeedStatus
     private var didLoadInstalledFeed = false
+    /// Callers following a refresh, including ones that joined a refresh already in flight.
+    private var progressObservers: [UUID: @Sendable (GTFSRefreshProgress) -> Void] = [:]
+    private var latestProgress: GTFSRefreshProgress?
 
     nonisolated static var installedDatabaseURL: URL {
         defaultDirectory().appendingPathComponent("gtfs.sqlite")
@@ -129,6 +132,17 @@ actor MobiliteitGTFSService: GTFSService {
         return hasUsableStore ? databaseURL : nil
     }
 
+    func refreshIfNeeded(
+        force: Bool,
+        progress: @escaping @Sendable (GTFSRefreshProgress) -> Void
+    ) async -> GTFSFeedStatus {
+        let id = UUID()
+        progressObservers[id] = progress
+        if let latestProgress { progress(latestProgress) }
+        defer { progressObservers[id] = nil }
+        return await refreshIfNeeded(force: force)
+    }
+
     func refreshIfNeeded(force: Bool) async -> GTFSFeedStatus {
         loadInstalledFeedIfNeeded()
         Self.debugLog("Refresh requested (force: \(force)). Current phase: \(currentStatus.phase.rawValue).")
@@ -155,6 +169,8 @@ actor MobiliteitGTFSService: GTFSService {
         }
 
         currentStatus.phase = .checking
+        reportProgress(.checking)
+        defer { latestProgress = nil }
         currentStatus.errorMessage = nil
         do {
             Self.debugLog("Fetching the official GTFS catalogue.")
@@ -183,11 +199,17 @@ actor MobiliteitGTFSService: GTFSService {
             let generation = (metadata?.generation ?? 0) + 1
             let installedDatabaseURL = nextGenerationDatabaseURL(generation: generation)
             Self.debugLog("Downloading and importing generation \(generation).")
-            let info = try await GTFSArchiveInstaller.downloadAndInstall(
-                from: remote.url,
+            reportProgress(.downloading(fraction: nil))
+            let archiveURL = try await GTFSArchiveDownloader.download(from: remote.url, session: session) {
+                fraction in
+                Task { await self.reportProgress(.downloading(fraction: fraction)) }
+            }
+            defer { try? FileManager.default.removeItem(at: archiveURL) }
+            reportProgress(.installing)
+            let info = try await GTFSArchiveInstaller.install(
+                archiveAt: archiveURL,
                 databaseAt: installedDatabaseURL,
-                generation: generation,
-                session: session
+                generation: generation
             )
             let installedStore = try GTFSStore(databaseAt: installedDatabaseURL)
             databaseURL = installedDatabaseURL
@@ -227,6 +249,17 @@ actor MobiliteitGTFSService: GTFSService {
             Self.debugLog("Refresh failed: \(String(describing: error)). Status: \(currentStatus.phase.rawValue).")
         }
         return currentStatus
+    }
+
+    private func reportProgress(_ progress: GTFSRefreshProgress) {
+        // Download reports hop here through separate tasks: a late one must not
+        // move the bar backwards, reopen a finished refresh, or undo `.installing`.
+        if case .downloading(let fraction) = progress {
+            guard currentStatus.phase == .downloading, latestProgress != .installing else { return }
+            if case .downloading(let current?) = latestProgress, (fraction ?? 0) < current { return }
+        }
+        latestProgress = progress
+        for observer in progressObservers.values { observer(progress) }
     }
 
     func searchStops(query: String) async -> [Stop] {
