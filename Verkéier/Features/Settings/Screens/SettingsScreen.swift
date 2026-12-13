@@ -89,6 +89,14 @@ struct SettingsScreen: View {
             }
 
             Section {
+                NavigationLink {
+                    NetworkMapsScreen()
+                } label: {
+                    Label("Network maps", systemImage: "map")
+                }
+            }
+
+            Section {
                 ShortcutsLink()
                     .shortcutsLinkStyle(.automatic)
                     .frame(maxWidth: .infinity)

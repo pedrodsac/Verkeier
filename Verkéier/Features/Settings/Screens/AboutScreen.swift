@@ -38,21 +38,6 @@ struct AboutScreen: View {
                 .foregroundStyle(.primary)
             }
 
-            Section("Network maps") {
-                ForEach(PublicTransportMapLink.all) { map in
-                    Link(destination: map.url) {
-                        HStack {
-                            Text(map.language)
-                            Spacer()
-                            Image(systemName: "arrow.up.right")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
-                    .foregroundStyle(.primary)
-                }
-            }
-
             Section("Privacy") {
                 Text("Location is used on device. Saved places and trips stay on this device. No account or ads.")
                     .foregroundStyle(.secondary)
@@ -101,31 +86,6 @@ struct AboutScreen: View {
         FavouriteStopMirror.clearAll()
         IntentDonations.deleteAll()
     }
-}
-
-/// A language-specific map published by mobiliteit.lu.
-struct PublicTransportMapLink: Identifiable, Hashable, Sendable {
-    let id: String
-    let language: String
-    let url: URL
-
-    static let all: [Self] = [
-        Self(
-            id: "english",
-            language: "English",
-            url: URL(string: "https://www.mobiliteit.lu/en/maps/")!
-        ),
-        Self(
-            id: "french",
-            language: "Français",
-            url: URL(string: "https://www.mobiliteit.lu/fr/plans-detailles/")!
-        ),
-        Self(
-            id: "german",
-            language: "Deutsch",
-            url: URL(string: "https://www.mobiliteit.lu/de/ubersichtsplane/")!
-        ),
-    ]
 }
 
 #Preview {

@@ -974,6 +974,34 @@
         }
       }
     },
+    "All maps on mobiliteit.lu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Pläne auf mobiliteit.lu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les plans sur mobiliteit.lu"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All d'Pläng op mobiliteit.lu"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os mapas em mobiliteit.lu"
+          }
+        }
+      }
+    },
     "Allow Location Access" : {
 
     },
@@ -1251,6 +1279,37 @@
         }
       }
     },
+    "Bettembourg" : {
+      "shouldTranslate" : false
+    },
+    "Bettembourg station" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahnhof Bettemburg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare de Bettembourg"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare Beetebuerg"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estação de Bettembourg"
+          }
+        }
+      }
+    },
     "Bike share" : {
       "localizations" : {
         "de" : {
@@ -1395,6 +1454,34 @@
         }
       }
     },
+    "Buses, trains and tram, 2027" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busse, Züge und Tram, 2027"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bus, trains et tram, 2027"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bussen, Zich an Tram, 2027"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autocarros, comboios e elétrico, 2027"
+          }
+        }
+      }
+    },
     "Calendar Events" : {
 
     },
@@ -1484,6 +1571,9 @@
           }
         }
       }
+    },
+    "Cents-Hamm" : {
+      "shouldTranslate" : false
     },
     "Change Stop" : {
 
@@ -1616,6 +1706,9 @@
     },
     "Choose “Always” for Location in Settings so Verkéier can update reminders when you move." : {
 
+    },
+    "Cloche d’Or" : {
+      "shouldTranslate" : false
     },
     "Collapsed" : {
       "extractionState" : "stale",
@@ -1851,6 +1944,34 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Continues as %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Cross-border bus network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grenzüberschreitendes Busnetz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau de bus transfrontalier"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grenziwwerschreidend Busreseau"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede de autocarros transfronteiriça"
           }
         }
       }
@@ -2487,6 +2608,12 @@
     "Drag to reorder. Tap a favourite to change its stop." : {
 
     },
+    "Echternach" : {
+      "shouldTranslate" : false
+    },
+    "Echternach Gare Centre" : {
+      "shouldTranslate" : false
+    },
     "Edit" : {
 
     },
@@ -2583,6 +2710,40 @@
           }
         }
       }
+    },
+    "Esch-sur-Alzette" : {
+      "shouldTranslate" : false
+    },
+    "Esch-sur-Alzette coach station" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busbahnhof Esch-sur-Alzette"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare routière d'Esch-sur-Alzette"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busgare Esch-Uelzecht"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal rodoviário de Esch-sur-Alzette"
+          }
+        }
+      }
+    },
+    "Ettelbruck" : {
+      "shouldTranslate" : false
     },
     "Events Within" : {
 
@@ -2729,6 +2890,37 @@
         }
       }
     },
+    "Findel" : {
+      "shouldTranslate" : false
+    },
+    "Findel Airport" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flughafen Findel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aéroport du Findel"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fluchhafen Findel"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aeroporto de Findel"
+          }
+        }
+      }
+    },
     "Finding nearby stops" : {
       "localizations" : {
         "de" : {
@@ -2827,6 +3019,34 @@
     },
     "Funicular %lld min" : {
 
+    },
+    "Gare Centrale and Gare Rocade" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare Centrale und Gare Rocade"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare centrale et Gare rocade"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare Centrale a Gare Rocade"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare Centrale e Gare Rocade"
+          }
+        }
+      }
     },
     "Get Directions to Stop" : {
       "localizations" : {
@@ -3080,6 +3300,12 @@
         }
       }
     },
+    "Hamilius, Amélie, Monterey" : {
+      "shouldTranslate" : false
+    },
+    "Hesperange" : {
+      "shouldTranslate" : false
+    },
     "Hides the route timeline" : {
 
     },
@@ -3110,6 +3336,12 @@
           }
         }
       }
+    },
+    "Howald" : {
+      "shouldTranslate" : false
+    },
+    "Héienhaff" : {
+      "shouldTranslate" : false
     },
     "Icon" : {
       "localizations" : {
@@ -4028,6 +4260,146 @@
         }
       }
     },
+    "Luxembourg City" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stadt Luxemburg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ville de Luxembourg"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stad Lëtzebuerg"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cidade do Luxemburgo"
+          }
+        }
+      }
+    },
+    "Luxembourg City bus and tram network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bus- und Tramnetz der Stadt Luxemburg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau bus et tram de la Ville de Luxembourg"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bus- an Tramsreseau vun der Stad Lëtzebuerg"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede de autocarros e elétrico da Cidade do Luxemburgo"
+          }
+        }
+      }
+    },
+    "Luxembourg City, Bonnevoie" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stadt Luxemburg, Bonneweg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ville de Luxembourg, Bonnevoie"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stad Lëtzebuerg, Bouneweg"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cidade do Luxemburgo, Bonnevoie"
+          }
+        }
+      }
+    },
+    "Luxembourg City, Gasperich" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stadt Luxemburg, Gasperich"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ville de Luxembourg, Gasperich"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stad Lëtzebuerg, Gaasperech"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cidade do Luxemburgo, Gasperich"
+          }
+        }
+      }
+    },
+    "Luxembourg City, Kirchberg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stadt Luxemburg, Kirchberg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ville de Luxembourg, Kirchberg"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stad Lëtzebuerg, Kierchbierg"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cidade do Luxemburgo, Kirchberg"
+          }
+        }
+      }
+    },
     "Luxembourg transit map" : {
       "localizations" : {
         "de" : {
@@ -4055,6 +4427,12 @@
           }
         }
       }
+    },
+    "Luxexpo" : {
+      "shouldTranslate" : false
+    },
+    "Lycée Bouneweg" : {
+      "shouldTranslate" : false
     },
     "Map" : {
       "extractionState" : "stale",
@@ -4116,6 +4494,34 @@
         }
       }
     },
+    "Maps are published by mobiliteit.lu and open as PDFs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Pläne werden von mobiliteit.lu veröffentlicht und als PDF geöffnet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les plans sont publiés par mobiliteit.lu et s'ouvrent en PDF."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D'Pläng gi vu mobiliteit.lu publizéiert a ginn als PDF opgemaach."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os mapas são publicados pela mobiliteit.lu e abrem em PDF."
+          }
+        }
+      }
+    },
     "Measuring walks between stops…" : {
       "localizations" : {
         "de" : {
@@ -4140,6 +4546,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A medir os percursos a pé entre paragens…"
+          }
+        }
+      }
+    },
+    "Mersch" : {
+      "shouldTranslate" : false
+    },
+    "Mersch station" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahnhof Mersch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare de Mersch"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gare Miersch"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estação de Mersch"
           }
         }
       }
@@ -4228,6 +4665,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dê um nome a esta viagem para a poder planear novamente com um toque. Use “Casa → Trabalho” para sugestões de deslocação consoante a hora do dia."
+          }
+        }
+      }
+    },
+    "National public transport network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationales Netz des öffentlichen Verkehrs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau national des transports publics"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationale Reseau vum ëffentlechen Transport"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede nacional de transportes públicos"
+          }
+        }
+      }
+    },
+    "National rail network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationales Schienennetz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau ferroviaire national"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationale Schinnereseau"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede ferroviária nacional"
           }
         }
       }
@@ -4370,6 +4863,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapas da rede"
+          }
+        }
+      }
+    },
+    "Networks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netze"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseaux"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzer"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redes"
           }
         }
       }
@@ -4986,6 +5507,34 @@
         }
       }
     },
+    "Opens %@ in the browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet %@ im Browser"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre %@ dans le navigateur"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mécht %@ am Browser op"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre %@ no navegador"
+          }
+        }
+      }
+    },
     "Opens a screen in Verkéier." : {
       "localizations" : {
         "de" : {
@@ -5098,6 +5647,34 @@
         }
       }
     },
+    "Opens the PDF map in the browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet den PDF-Plan im Browser"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le plan PDF dans le navigateur"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mécht de PDF-Plang am Browser op"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o mapa PDF no navegador"
+          }
+        }
+      }
+    },
     "Part of your ride" : {
       "localizations" : {
         "de" : {
@@ -5125,6 +5702,9 @@
           }
         }
       }
+    },
+    "Pfaffenthal-Kirchberg" : {
+      "shouldTranslate" : false
     },
     "Pins the route above the map and keeps its times live" : {
 
@@ -6645,6 +7225,34 @@
         }
       }
     },
+    "Schematic map, February 2026" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schematischer Plan, Februar 2026"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan schématique, février 2026"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schematesche Plang, Februar 2026"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa esquemático, fevereiro de 2026"
+          }
+        }
+      }
+    },
     "Screen" : {
       "localizations" : {
         "de" : {
@@ -6846,6 +7454,9 @@
     },
     "Selected route" : {
 
+    },
+    "Senningerberg, Niederanven" : {
+      "shouldTranslate" : false
     },
     "Service Alerts" : {
       "localizations" : {
@@ -7139,6 +7750,34 @@
         }
       }
     },
+    "Southern Region bus network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busnetz der Südregion"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau de bus de la Région Sud"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busreseau vun der Südregioun"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede de autocarros da Região Sul"
+          }
+        }
+      }
+    },
     "Start route" : {
 
     },
@@ -7169,6 +7808,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comece a escrever para pesquisar locais e moradas."
+          }
+        }
+      }
+    },
+    "Stations and mobility hubs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahnhöfe und Mobilitätsknoten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gares et pôles d'échange"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gares a Pôles d'échange"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estações e polos de correspondência"
           }
         }
       }
@@ -7550,6 +8217,9 @@
         }
       }
     },
+    "Stäreplaz, Étoile" : {
+      "shouldTranslate" : false
+    },
     "Support" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7603,6 +8273,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar origem e destino"
+          }
+        }
+      }
+    },
+    "TICE, January 2026" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TICE, Januar 2026"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TICE, janvier 2026"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TICE, Januar 2026"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TICE, janeiro de 2026"
           }
         }
       }
