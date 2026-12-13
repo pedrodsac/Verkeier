@@ -24,50 +24,66 @@ extension RouteActivityWidget {
     @MainActor static var configuration: some WidgetConfiguration {
         ActivityConfiguration(for: RouteActivityAttributes.self) { context in
             RouteActivityView(context: context)
-                .activityBackgroundTint(.black)
-                .activitySystemActionForegroundColor(.accentColor)
+                .activityBackgroundTint(ActivityStyle.lockScreenBackground)
+                .activitySystemActionForegroundColor(.white)
+                .environment(\.colorScheme, .dark)
         } dynamicIsland: { context in
+            // As for departures: one short element either side of the camera,
+            // the instruction and leg progress below it.
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    RouteStepIcon(state: context.state, diameter: 44)
-                        .padding(.leading, 4)
+                    RouteStepIcon(state: context.state, diameter: 34)
+                        .padding(.leading, 6)
+                        .frame(maxHeight: .infinity, alignment: .center)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    VStack(alignment: .trailing, spacing: 3) {
-                        RouteStepCountdown(state: context.state)
-                            .font(.headline.weight(.semibold))
-                            .frame(width: 56, alignment: .trailing)
-                        RouteStatusText(state: context.state)
-                            .font(.caption.weight(.bold))
-                    }
-                    .padding(.trailing, 4)
-                }
-                DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.title)
-                        .font(.headline.weight(.bold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    RouteStepCountdown(state: context.state)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(status(context).color)
+                        .frame(maxWidth: 96, maxHeight: .infinity, alignment: .trailing)
+                        .padding(.trailing, 6)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 8) {
-                        RouteDetailLine(context: context)
-                            .font(.caption)
-                            .padding(.horizontal, 4)
-                        ActivityEndIslandButton(label: "End Route", intent: EndRouteIntent())
-                    }
+                    RouteIslandDetails(context: context)
                 }
             } compactLeading: {
                 RouteStepIcon(state: context.state, diameter: 24)
             } compactTrailing: {
                 RouteStepCountdown(state: context.state)
-                    .font(.caption.weight(.semibold))
-                    .frame(width: 44, alignment: .trailing)
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(status(context).color)
+                    .frame(maxWidth: 46, alignment: .trailing)
             } minimal: {
                 RouteStepIcon(state: context.state, diameter: 24)
             }
             .keylineTint(routeTint(context.state))
         }
+    }
+}
+
+private struct RouteIslandDetails: View {
+    let context: ActivityViewContext<RouteActivityAttributes>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(context.state.title)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                RouteSubtitle(context: context)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(Text(LocalizedStringKey(status(context).text)))
+
+            RouteLegProgress(state: context.state)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 6)
+        .padding(.top, 6)
     }
 }
 
@@ -83,6 +99,66 @@ private struct RouteActivityView: View {
     }
 }
 
+private struct RouteLockScreenView: View {
+    let context: ActivityViewContext<RouteActivityAttributes>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                RouteStepIcon(state: context.state, diameter: 52)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(context.state.title)
+                        .font(.headline)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                    RouteSubtitle(context: context)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                ActivityCountdownRow(
+                    date: context.state.stepTime,
+                    replacement: replacementSymbol(context.state),
+                    caption: caption,
+                    captionColor: captionColor,
+                    status: status(context),
+                    time: context.state.finalArrival.map {
+                        Text("Arrive \($0, format: .dateTime.hour().minute())")
+                    }
+                )
+
+                RouteLegProgress(state: context.state)
+            }
+        }
+        .padding(16)
+    }
+
+    private var captionColor: Color {
+        if context.state.isCancelled { return .red }
+        if context.state.isDisrupted, !context.isStale { return .orange }
+        return .secondary
+    }
+
+    private var caption: Text {
+        if context.state.isCancelled { return Text("This ride is cancelled") }
+        if context.isStale { return Text("Open Verkéier to refresh") }
+        if context.state.isDisrupted { return Text("Connection at risk") }
+        switch context.state.stepKind {
+        case .arrive: return Text("You have arrived")
+        case .ride: return Text("until your stop")
+        case .board: return Text("until departure")
+        case .walk: return context.state.lineName == nil ? Text("until arrival") : Text("until departure")
+        }
+    }
+}
+
+/// Apple Watch and CarPlay.
 private struct RouteSmallView: View {
     let context: ActivityViewContext<RouteActivityAttributes>
 
@@ -92,128 +168,56 @@ private struct RouteSmallView: View {
                 RouteStepIcon(state: context.state, diameter: 24)
                 Spacer(minLength: 0)
                 RouteStepCountdown(state: context.state)
-                    .font(.headline)
-                    .multilineTextAlignment(.trailing)
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(status(context).color)
             }
             Text(context.state.title)
                 .font(.headline)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-            if !context.isStale {
-                RouteStatusText(state: context.state)
-                    .font(.caption2.weight(.semibold))
-            }
         }
         .padding(10)
         .accessibilityElement(children: .combine)
     }
 }
 
-private struct RouteLockScreenView: View {
+/// The step's detail, such as "Toward Luxexpo · Platform 2".
+private struct RouteSubtitle: View {
     let context: ActivityViewContext<RouteActivityAttributes>
 
     var body: some View {
-        HStack(spacing: 12) {
-            step
-                .accessibilityElement(children: .combine)
-            ActivityEndButton(label: "End Route", intent: EndRouteIntent())
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 13)
-    }
-
-    private var step: some View {
-        HStack(alignment: .top, spacing: 12) {
-            RouteStepIcon(state: context.state, diameter: 46)
-
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(context.state.title)
-                        .font(.headline.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    Spacer(minLength: 0)
-                    RouteStepCountdown(state: context.state)
-                        .font(.headline.weight(.bold))
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 60, alignment: .trailing)
-                }
-
-                RouteDetailLine(context: context)
-                    .font(.caption)
-
-                ProgressView(value: context.state.progress)
-                    .tint(routeTint(context.state))
-                    .padding(.top, 2)
-                    .accessibilityHidden(true)
-            }
-        }
+        Text(context.state.detail ?? String(localized: "To \(context.attributes.destinationTitle)"))
     }
 }
 
-/// The step's detail and status, or a prompt to open the app once the times are stale.
-private struct RouteDetailLine: View {
-    let context: ActivityViewContext<RouteActivityAttributes>
-
-    var body: some View {
-        if context.isStale {
-            HStack(spacing: 5) {
-                Text("Open Verkéier to refresh")
-                    .foregroundStyle(.secondary)
-                Spacer(minLength: 4)
-                arrival
-            }
-            .lineLimit(1)
-        } else {
-            // When to leave matters too much to cut short, so it gets a line of
-            // its own when all three do not fit on one.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 5) {
-                    detail
-                    Spacer(minLength: 4)
-                    status
-                    arrival
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    detail
-                    HStack(spacing: 5) {
-                        status
-                        Spacer(minLength: 4)
-                        arrival
-                    }
-                }
-            }
-            .lineLimit(1)
-        }
-    }
-
-    private var detail: some View {
-        Text(context.state.detail ?? "To \(context.attributes.destinationTitle)")
-            .foregroundStyle(.secondary)
-    }
-
-    private var status: some View {
-        RouteStatusText(state: context.state)
-            .fontWeight(.semibold)
-    }
-
-    @ViewBuilder
-    private var arrival: some View {
-        if let arrival = context.state.finalArrival {
-            Text("Arrive \(arrival, format: .dateTime.hour().minute())")
-                .foregroundStyle(.secondary)
-                .fixedSize()
-        }
-    }
-}
-
-private struct RouteStatusText: View {
+/// One segment per leg: done legs filled, the current one half, the rest empty.
+private struct RouteLegProgress: View {
     let state: RouteActivityAttributes.ContentState
 
     var body: some View {
-        Text(LocalizedStringKey(state.statusText))
-            .foregroundStyle(statusColor(state))
-            .lineLimit(1)
+        Group {
+            if state.legCount > 1, state.legCount <= 8 {
+                HStack(spacing: 4) {
+                    ForEach(0..<state.legCount, id: \.self) { index in
+                        Capsule()
+                            .fill(fill(for: index))
+                            .frame(height: 4)
+                    }
+                }
+            } else if state.legCount > 8 {
+                ProgressView(value: state.progress)
+                    .tint(routeTint(state))
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text("Step \(state.legNumber) of \(state.legCount)"))
+    }
+
+    private func fill(for index: Int) -> AnyShapeStyle {
+        let current = state.legNumber - 1
+        if state.stepKind == .arrive || index < current { return AnyShapeStyle(routeTint(state)) }
+        if index == current { return AnyShapeStyle(routeTint(state).opacity(0.5)) }
+        return AnyShapeStyle(.white.opacity(0.18))
     }
 }
 
@@ -221,21 +225,14 @@ private struct RouteStepCountdown: View {
     let state: RouteActivityAttributes.ContentState
 
     var body: some View {
-        Group {
-            if state.isCancelled {
-                Image(systemName: "xmark.circle.fill")
-            } else if state.stepKind == .arrive {
-                Image(systemName: "checkmark.circle.fill")
-            } else if let time = state.stepTime {
-                Text(timerInterval: Date.now...max(time, Date.now), countsDown: true)
-            } else {
-                Text("—")
-            }
-        }
-        .monospacedDigit()
-        .foregroundStyle(state.isCancelled ? .red : (state.stepKind == .arrive ? .green : .primary))
-        .lineLimit(1)
+        ActivityCountdownText(date: state.stepTime, replacement: replacementSymbol(state))
     }
+}
+
+private func replacementSymbol(_ state: RouteActivityAttributes.ContentState) -> String? {
+    if state.isCancelled { return "xmark.circle.fill" }
+    if state.stepKind == .arrive { return "checkmark.circle.fill" }
+    return nil
 }
 
 private struct RouteStepIcon: View {
@@ -258,12 +255,7 @@ private struct RouteStepIcon: View {
         switch state.stepKind {
         case .walk: return "figure.walk"
         case .arrive: return "flag.checkered"
-        case .board, .ride:
-            switch state.lineKind {
-            case .tram: return "tram.fill"
-            case .train: return "train.side.front.car"
-            case .bus, nil: return "bus.fill"
-            }
+        case .board, .ride: return ActivityStyle.modeSymbol(state.lineKind)
         }
     }
 }
@@ -271,25 +263,17 @@ private struct RouteStepIcon: View {
 private func routeTint(_ state: RouteActivityAttributes.ContentState) -> Color {
     if state.isCancelled { return .red }
     switch state.stepKind {
-    case .walk: return state.lineKind == nil ? .gray : lineTint(state.lineKind)
+    case .walk: return .green
     case .arrive: return .green
-    case .board, .ride: return lineTint(state.lineKind)
+    case .board, .ride: return ActivityStyle.lineColor(state.lineKind)
     }
 }
 
-private func lineTint(_ kind: LineKind?) -> Color {
-    switch kind {
-    case .tram: .orange
-    case .train: .red
-    case .bus, nil: .blue
-    }
-}
-
-private func statusColor(_ state: RouteActivityAttributes.ContentState) -> Color {
-    if state.isCancelled { return .red }
-    if state.isDisrupted || (state.delayMinutes ?? 0) > 0 { return .orange }
-    if state.delayMinutes != nil { return .green }
-    return .secondary
+private func status(_ context: ActivityViewContext<RouteActivityAttributes>) -> ActivityStatus {
+    let status = context.state.status.stale(context.isStale)
+    // Arrived: the checkmark is green whatever the last ride did.
+    return context.state.stepKind == .arrive && status.tone != .cancelled
+        ? .init(text: String(localized: "Arrived"), tone: .good) : status
 }
 
 #Preview("Route · Lock Screen", as: .content, using: RouteActivityAttributes.preview,
@@ -298,6 +282,8 @@ private func statusColor(_ state: RouteActivityAttributes.ContentState) -> Color
          widget: { RouteActivityWidget() }, contentStates: { RouteActivityAttributes.boardingState; RouteActivityAttributes.walkingState })
 #Preview("Route · Compact Island", as: .dynamicIsland(.compact), using: RouteActivityAttributes.preview,
          widget: { RouteActivityWidget() }, contentStates: { RouteActivityAttributes.boardingState; RouteActivityAttributes.walkingState })
+#Preview("Route · Minimal Island", as: .dynamicIsland(.minimal), using: RouteActivityAttributes.preview,
+         widget: { RouteActivityWidget() }, contentStates: { RouteActivityAttributes.boardingState })
 
 private extension RouteActivityAttributes {
     static var preview: Self {

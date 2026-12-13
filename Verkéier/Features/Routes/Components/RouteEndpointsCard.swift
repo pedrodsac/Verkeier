@@ -17,7 +17,7 @@ struct RouteEndpointsCard: View {
 
     var body: some View {
         List {
-            ForEach(rowIDs.enumerated(), id: \.element) { index, _ in
+            ForEach(Array(rowIDs.enumerated()), id: \.element) { index, _ in
                 let endpoint: RouteEndpoint = index == 0 ? .origin : .destination
                 endpointRow(endpoint)
                     .onGeometryChange(for: CGFloat.self) { geometry in

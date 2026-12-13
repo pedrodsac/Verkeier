@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import Verkeier
 
 @Suite("Active route steps")
@@ -13,12 +14,15 @@ struct ActiveRouteTests {
         #expect(step.detail?.hasPrefix("Leave by") == true)
         #expect(step.lineName == "T1")
         #expect(step.time == at(6))
+        #expect(step.instruction == "Walk to")
+        #expect(step.leaveBy == at(1))
     }
 
     @Test func duringTheWalkTheNextRideCountsDown() {
         let step = route().currentStep(at: at(2))
         #expect(step.kind == .walk)
         #expect(step.detail?.hasPrefix("T1 departs") == true)
+        #expect(step.leaveBy == nil)
     }
 
     @Test func atTheStopTheRiderBoards() {
@@ -28,6 +32,8 @@ struct ActiveRouteTests {
         #expect(step.detail == "Toward Luxexpo · Platform 2")
         #expect(step.legIndex == 1)
         #expect(step.legCount == 3)
+        #expect(step.instruction == "Toward Luxexpo · Platform 2")
+        #expect(step.stopName == "Hamilius")
     }
 
     @Test func onTheRideTheStepIsWhereToGetOff() {
@@ -42,6 +48,7 @@ struct ActiveRouteTests {
         let step = route.currentStep(at: at(20))
         #expect(step.kind == .arrive)
         #expect(step.title == "Arrived at Luxexpo")
+        #expect(step.instruction == "You have arrived")
     }
 
     @Test func routeEndsTenMinutesAfterTheFinalArrival() {
@@ -99,7 +106,12 @@ struct ActiveRouteTests {
             routeName: "T1",
             headsign: "Luxembourg, Findel - Luxembourg Airport",
             origin: .init(id: "gare", name: "Luxembourg, Gare Centrale", latitude: 49.6, longitude: 6.13),
-            destination: .init(id: "philharmonie", name: "Luxembourg, Philharmonie / Mudam", latitude: 49.62, longitude: 6.14),
+            destination: .init(
+                id: "philharmonie",
+                name: "Luxembourg, Philharmonie / Mudam",
+                latitude: 49.62,
+                longitude: 6.14
+            ),
             departureTime: at(6),
             arrivalTime: at(14)
         )

@@ -140,7 +140,7 @@ struct SharedWidgetDeparture: Codable, Hashable, Identifiable, Sendable {
     nonisolated var displayDepartureDate: Date? { realtimeDeparture ?? scheduledDeparture }
 }
 
-struct SharedFavouriteStop: Codable, Hashable, Identifiable {
+nonisolated struct SharedFavouriteStop: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let name: String
     let locality: String?

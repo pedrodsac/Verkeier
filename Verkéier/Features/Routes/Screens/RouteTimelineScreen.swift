@@ -69,22 +69,18 @@ struct RouteTimelineScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Starts the route, or shows that it is the active one with a way to end it.
+    /// Starts the route, or ends it when it is the active one.
     @ViewBuilder
     private func routeControl(for option: RouteOption) -> some View {
         if activeRoute.isActive(optionID: option.id) {
-            HStack(spacing: 12) {
-                Label("Active route", systemImage: "location.north.circle.fill")
-                    .font(.headline)
-                    .foregroundStyle(.green)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Button("End", role: .destructive) {
-                    Task { await router.endActiveRoute(liveActivityManager: liveActivityManager) }
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .accessibilityLabel("End route")
+            Button(role: .destructive) {
+                Task { await router.endActiveRoute(liveActivityManager: liveActivityManager) }
+            } label: {
+                Label("End route", systemImage: "xmark.circle.fill")
+                    .frame(maxWidth: .infinity)
             }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
         } else if router.canStartSelectedRoute {
             Button {
                 Task { await router.startSelectedRoute(liveActivityManager: liveActivityManager) }

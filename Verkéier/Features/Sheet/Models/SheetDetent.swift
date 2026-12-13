@@ -79,8 +79,8 @@ enum ActiveRouteBannerMetrics {
     static func collapsedHeight(for size: DynamicTypeSize) -> CGFloat {
         let size = min(size, largestTypeSize)
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
-        // Two lines of text, the grabber and the padding at the default size.
-        return UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 70, compatibleWith: traits).rounded(.up)
+        // The step row, the journey bar, the grabber and the padding at the default size.
+        return UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 110, compatibleWith: traits).rounded(.up)
     }
 
     /// The space above the sheet that the collapsed route needs.

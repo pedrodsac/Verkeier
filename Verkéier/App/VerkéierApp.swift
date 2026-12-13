@@ -207,6 +207,9 @@ struct VerkéierApp: App {
             .environment(locationService)
             .modelContainer(modelContainer)
             .preferredColorScheme(preferences.appearance.colorScheme)
+            #if DEBUG && targetEnvironment(simulator)
+            .task { LiveActivityPreviewData.startIfRequested() }
+            #endif
         }
         .backgroundTask(.appRefresh(BackgroundTaskCommuteRefreshScheduler.identifier)) {
             [commuteReminderService, preferences] in

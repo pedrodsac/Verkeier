@@ -65,7 +65,7 @@ nonisolated struct ActiveRoute: Codable, Hashable, Sendable {
                 )
             }
         }
-        return ActiveRouteStep(
+        var arrival = ActiveRouteStep(
             kind: .arrive,
             legIndex: max(0, legs.count - 1),
             legCount: legs.count,
@@ -80,6 +80,8 @@ nonisolated struct ActiveRoute: Codable, Hashable, Sendable {
             isCancelled: false,
             isDisrupted: false
         )
+        arrival.instruction = "You have arrived"
+        return arrival
     }
 }
 
@@ -112,6 +114,15 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
     let isCancelled: Bool
     /// An upcoming ride is cancelled or a connection is already missed.
     let isDisrupted: Bool
+    /// The short line above the place, such as "Toward Luxexpo · Platform 2"
+    /// or "Get off at".
+    var instruction = ""
+    /// Live data predicts the counted time, so it can be shown as on time or late.
+    var hasLiveTime = false
+    /// For a walk that has not started: when to set off.
+    var leaveBy: Date?
+    /// The walk step is a ride on a shared bike.
+    var isBikeShare = false
 
     static func board(_ leg: RoutePlan.Leg, index: Int, legCount: Int, isDisrupted: Bool) -> Self {
         let line = lineLabel(for: leg)
@@ -119,7 +130,7 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
         var details: [String] = []
         if let headsign = headsignName(leg) { details.append("Toward \(headsign)") }
         if let platform = leg.platform, !platform.isEmpty { details.append("Platform \(platform)") }
-        return .init(
+        var step = Self(
             kind: .board,
             legIndex: index,
             legCount: legCount,
@@ -134,13 +145,16 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
             isCancelled: leg.liveStatus == .cancelled,
             isDisrupted: isDisrupted
         )
+        step.instruction = step.detail ?? "Board at"
+        step.hasLiveTime = leg.hasLiveDeparture
+        return step
     }
 
     static func ride(_ leg: RoutePlan.Leg, index: Int, legCount: Int, isDisrupted: Bool) -> Self {
         let line = lineLabel(for: leg)
         let headsign = headsignName(leg).map { " toward \($0)" } ?? ""
         let stop = placeName(leg.destination, hidingLocality: leg.mode == .tram, or: "your stop")
-        return .init(
+        var step = Self(
             kind: .ride,
             legIndex: index,
             legCount: legCount,
@@ -155,6 +169,9 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
             isCancelled: leg.liveStatus == .cancelled,
             isDisrupted: isDisrupted
         )
+        step.instruction = stopCount(of: leg).map { "Get off at · \($0) \($0 == 1 ? "stop" : "stops")" } ?? "Get off at"
+        step.hasLiveTime = leg.realtimeArrivalTime != nil || leg.hasLiveDeparture
+        return step
     }
 
     static func walk(
@@ -189,7 +206,7 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
             time = leg.arrivalTime
             scheduled = leg.scheduledArrivalTime
         }
-        return .init(
+        var step = Self(
             kind: .walk,
             legIndex: index,
             legCount: legCount,
@@ -204,6 +221,20 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
             isCancelled: nextTransit?.liveStatus == .cancelled,
             isDisrupted: isDisrupted
         )
+        step.instruction = verb
+        step.isBikeShare = leg.transportKind == .bikeShare
+        step.hasLiveTime = nextTransit.map(\.hasLiveDeparture) ?? false
+        step.leaveBy = hasStarted ? nil : leg.departureTime
+        return step
+    }
+
+    /// How many stops the ride travels, when the plan knows its stop sequences.
+    private static func stopCount(of leg: RoutePlan.Leg) -> Int? {
+        if let count = leg.stopCount, count > 0 { return count }
+        guard let board = leg.boardingStopSequence, let alight = leg.alightingStopSequence, alight > board else {
+            return nil
+        }
+        return alight - board
     }
 
     /// The line's public name, or the mode when the line has none.
@@ -232,5 +263,12 @@ nonisolated struct ActiveRouteStep: Hashable, Sendable {
     private static func delayMinutes(effective: Date?, scheduled: Date?) -> Int? {
         guard let effective, let scheduled else { return nil }
         return Int((effective.timeIntervalSince(scheduled) / 60).rounded())
+    }
+}
+
+extension RoutePlan.Leg {
+    /// Live data predicts this ride's departure.
+    nonisolated var hasLiveDeparture: Bool {
+        realtimeDepartureTime != nil || liveStatus == .live || liveStatus == .delayed
     }
 }

@@ -7,7 +7,7 @@ import UserNotifications
 /// Shared values and fakes for the calendar commute reminder suites.
 enum CommuteFixtures {
     /// 2027-01-15 08:00 UTC.
-    static let now = Date(timeIntervalSince1970: 1_800_000_000)
+    nonisolated static let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     static let content = CommuteReminderContent(timeText: { date in
         let formatter = DateFormatter()

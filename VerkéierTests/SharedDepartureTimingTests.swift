@@ -7,7 +7,7 @@ struct SharedDepartureTimingTests {
     private let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
 
     /// Seconds until the departure, and the minutes the countdown shows.
-    private static let cases: [(seconds: TimeInterval, minutes: Int)] = [
+    nonisolated private static let cases: [(seconds: TimeInterval, minutes: Int)] = [
         (405, 6),  // 6 min 45 s
         (360, 6),
         (359, 5),
