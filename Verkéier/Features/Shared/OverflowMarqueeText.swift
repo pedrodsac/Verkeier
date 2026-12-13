@@ -9,16 +9,26 @@ struct OverflowMarqueeText: View {
     var initialLeadingInset: CGFloat = 0
     var forceScroll = false
     var foregroundColor: Color = .primary
+    /// The semibold text style standing in for `font` before iOS 26, which
+    /// cannot turn a SwiftUI font into a UIKit one.
+    var fallbackTextStyle: UIFont.TextStyle = .body
 
-    @Environment(\.fontResolutionContext) private var fontContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var isVisible = false
 
     var body: some View {
+        if #available(iOS 26.0, *) {
+            FontResolver(font: font) { label(font: $0) }
+        } else {
+            label(font: .preferredFont(forTextStyle: fallbackTextStyle).withWeight(.semibold))
+        }
+    }
+
+    private func label(font: UIFont) -> some View {
         MarqueeLabelRepresentable(
             text: text,
-            font: font.resolve(in: fontContext).ctFont as UIFont,
+            font: font,
             color: UIColor(foregroundColor),
             leadingInset: initialLeadingInset,
             forceScroll: forceScroll,
@@ -30,6 +40,24 @@ struct OverflowMarqueeText: View {
         .accessibilityLabel(text)
         .onAppear { isVisible = true }
         .onDisappear { isVisible = false }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct FontResolver<Content: View>: View {
+    let font: Font
+    @ViewBuilder let content: (UIFont) -> Content
+    @Environment(\.fontResolutionContext) private var fontContext
+
+    var body: some View {
+        content(font.resolve(in: fontContext).ctFont as UIFont)
+    }
+}
+
+extension UIFont {
+    fileprivate func withWeight(_ weight: UIFont.Weight) -> UIFont {
+        let descriptor = fontDescriptor.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]])
+        return UIFont(descriptor: descriptor, size: 0)
     }
 }
 

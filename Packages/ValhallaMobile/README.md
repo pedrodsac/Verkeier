@@ -15,13 +15,15 @@ SwiftPM always clones submodules recursively, though, so every fresh package res
 This copy contains only what the app needs:
 
 - `Sources/Valhalla` and `Sources/ValhallaObjc`, unchanged from upstream (the DocC
-  catalog is left out).
+  catalog is left out), except that `ValhallaWrapper.mm` silences `-Wshorten-64-to-32`
+  around its import of the Valhalla headers.
 - The same binary target URL and checksum.
 - The same dependencies, minus `swift-docc-plugin`. Tests and test data are left out.
 
 ## Updating
 
 1. Pick the new upstream tag and read its `Package.swift`.
-2. Replace `Sources/` with the tag's `apple/Sources/` (leave out `Valhalla.docc`).
+2. Replace `Sources/` with the tag's `apple/Sources/` (leave out `Valhalla.docc`),
+   then reapply the pragmas in `ValhallaWrapper.mm`.
 3. Update `version`, `binaryChecksum` and the dependency requirements in `Package.swift`.
 4. Update the tag and revision in this README.

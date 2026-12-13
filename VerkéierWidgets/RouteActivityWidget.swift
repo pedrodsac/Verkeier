@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -6,8 +7,23 @@ import WidgetKit
 /// the arrival at the destination. Only the app updates it, while it runs.
 struct RouteActivityWidget: Widget {
     var body: some WidgetConfiguration {
+        Self.configuration
+    }
+
+    /// Also shown on Apple Watch and CarPlay.
+    @available(iOS 18.0, *)
+    struct Supplemental: Widget {
+        var body: some WidgetConfiguration {
+            RouteActivityWidget.configuration
+                .supplementalActivityFamilies([.small])
+        }
+    }
+}
+
+extension RouteActivityWidget {
+    @MainActor static var configuration: some WidgetConfiguration {
         ActivityConfiguration(for: RouteActivityAttributes.self) { context in
-            RouteLockScreenView(context: context)
+            RouteActivityView(context: context)
                 .activityBackgroundTint(.black)
                 .activitySystemActionForegroundColor(.accentColor)
         } dynamicIsland: { context in
@@ -34,9 +50,12 @@ struct RouteActivityWidget: Widget {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    RouteDetailLine(context: context)
-                        .font(.caption)
-                        .padding(.horizontal, 4)
+                    VStack(spacing: 8) {
+                        RouteDetailLine(context: context)
+                            .font(.caption)
+                            .padding(.horizontal, 4)
+                        ActivityEndIslandButton(label: "End Route", intent: EndRouteIntent())
+                    }
                 }
             } compactLeading: {
                 RouteStepIcon(state: context.state, diameter: 24)
@@ -52,10 +71,58 @@ struct RouteActivityWidget: Widget {
     }
 }
 
+private struct RouteActivityView: View {
+    let context: ActivityViewContext<RouteActivityAttributes>
+
+    var body: some View {
+        ActivityFamilyContent {
+            RouteSmallView(context: context)
+        } medium: {
+            RouteLockScreenView(context: context)
+        }
+    }
+}
+
+private struct RouteSmallView: View {
+    let context: ActivityViewContext<RouteActivityAttributes>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                RouteStepIcon(state: context.state, diameter: 24)
+                Spacer(minLength: 0)
+                RouteStepCountdown(state: context.state)
+                    .font(.headline)
+                    .multilineTextAlignment(.trailing)
+            }
+            Text(context.state.title)
+                .font(.headline)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+            if !context.isStale {
+                RouteStatusText(state: context.state)
+                    .font(.caption2.weight(.semibold))
+            }
+        }
+        .padding(10)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 private struct RouteLockScreenView: View {
     let context: ActivityViewContext<RouteActivityAttributes>
 
     var body: some View {
+        HStack(spacing: 12) {
+            step
+                .accessibilityElement(children: .combine)
+            ActivityEndButton(label: "End Route", intent: EndRouteIntent())
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+    }
+
+    private var step: some View {
         HStack(alignment: .top, spacing: 12) {
             RouteStepIcon(state: context.state, diameter: 46)
 
@@ -81,9 +148,6 @@ private struct RouteLockScreenView: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 13)
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -92,26 +156,54 @@ private struct RouteDetailLine: View {
     let context: ActivityViewContext<RouteActivityAttributes>
 
     var body: some View {
-        HStack(spacing: 5) {
-            if context.isStale {
+        if context.isStale {
+            HStack(spacing: 5) {
                 Text("Open Verkéier to refresh")
                     .foregroundStyle(.secondary)
-            } else {
-                Text(context.state.detail ?? "To \(context.attributes.destinationTitle)")
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
                 Spacer(minLength: 4)
-                RouteStatusText(state: context.state)
-                    .fontWeight(.semibold)
+                arrival
             }
-            if let arrival = context.state.finalArrival {
-                if context.isStale { Spacer(minLength: 4) }
-                Text("Arrive \(arrival, format: .dateTime.hour().minute())")
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
+            .lineLimit(1)
+        } else {
+            // When to leave matters too much to cut short, so it gets a line of
+            // its own when all three do not fit on one.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 5) {
+                    detail
+                    Spacer(minLength: 4)
+                    status
+                    arrival
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    detail
+                    HStack(spacing: 5) {
+                        status
+                        Spacer(minLength: 4)
+                        arrival
+                    }
+                }
             }
+            .lineLimit(1)
         }
-        .lineLimit(1)
+    }
+
+    private var detail: some View {
+        Text(context.state.detail ?? "To \(context.attributes.destinationTitle)")
+            .foregroundStyle(.secondary)
+    }
+
+    private var status: some View {
+        RouteStatusText(state: context.state)
+            .fontWeight(.semibold)
+    }
+
+    @ViewBuilder
+    private var arrival: some View {
+        if let arrival = context.state.finalArrival {
+            Text("Arrive \(arrival, format: .dateTime.hour().minute())")
+                .foregroundStyle(.secondary)
+                .fixedSize()
+        }
     }
 }
 
@@ -119,7 +211,7 @@ private struct RouteStatusText: View {
     let state: RouteActivityAttributes.ContentState
 
     var body: some View {
-        Text(state.statusText)
+        Text(LocalizedStringKey(state.statusText))
             .foregroundStyle(statusColor(state))
             .lineLimit(1)
     }

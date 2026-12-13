@@ -196,6 +196,7 @@ extension RoutePlannerModel {
         }
         commutePresets = updated
         store.saveCommutePresets(updated)
+        VerkéierShortcuts.savedNamesDidChange()
     }
 
     func swapRouteEndpoints(currentLocation: RoutePlace? = nil) {

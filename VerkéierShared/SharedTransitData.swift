@@ -5,15 +5,15 @@ nonisolated enum SharedDepartureTiming {
     /// Keep a departure visible for the full minute after its departure time.
     static let postDepartureVisibilityInterval: TimeInterval = 60
 
-    /// Matches the widget's existing countdown behaviour: departures more
-    /// than 30 seconds away round up to the next whole minute.
+    /// Whole minutes left until a departure, rounded down, so a countdown
+    /// never promises more time than there is: 6 min 45 s shows as 6. The
+    /// last minute is 0, which screens show as "Now".
     nonisolated static func countdownMinutes(
         until departureDate: Date,
         from referenceDate: Date
     ) -> Int {
         let seconds = departureDate.timeIntervalSince(referenceDate)
-        guard seconds > 30 else { return 0 }
-        return max(1, Int(ceil(seconds / 60)))
+        return max(0, Int(floor(seconds / 60)))
     }
 
     nonisolated static func isVisible(
@@ -320,11 +320,13 @@ struct SharedTrackedDepartureReminder: Codable, Hashable, Sendable {
     }
 }
 
+#if !os(watchOS)
 nonisolated enum TransitDeepLink: Equatable, Sendable {
     case showNearbyStops
     case openStop(id: String)
     case showDepartures(stopId: String)
     case planRoute(destinationName: String)
+    case openScreen(TransitScreen)
 
     static let scheme = "verkeier"
 
@@ -343,6 +345,11 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
         case "route":
             guard let destination = Self.queryValue("destination", in: url) else { return nil }
             self = .planRoute(destinationName: destination)
+        case "open":
+            guard let screen = Self.queryValue("screen", in: url).flatMap(TransitScreen.init(rawValue:)) else {
+                return nil
+            }
+            self = .openScreen(screen)
         default:
             return nil
         }
@@ -364,6 +371,9 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
         case .planRoute(let destinationName):
             components.host = "route"
             components.queryItems = [URLQueryItem(name: "destination", value: destinationName)]
+        case .openScreen(let screen):
+            components.host = "open"
+            components.queryItems = [URLQueryItem(name: "screen", value: screen.rawValue)]
         }
 
         return components.url ?? URL(string: "\(Self.scheme)://nearby")!
@@ -376,3 +386,4 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
             .value
     }
 }
+#endif

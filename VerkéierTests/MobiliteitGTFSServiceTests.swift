@@ -41,18 +41,35 @@ struct MobiliteitGTFSServiceTests {
         #expect(await service.searchStops(query: "Central") == results)
     }
 
+    @Test func searchCoversFeedsLargerThanOneStoreQuery() async throws {
+        let directory = temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let database = directory.appendingPathComponent("gtfs.sqlite")
+        // 1,600 stops 200 m apart, each with its own number.
+        let stops = (0..<1_600).map { index in
+            "s\(index),Arrêt \(1_000 + index),\(49.5 + Double(index / 40) * 0.002),\(6.0 + Double(index % 40) * 0.003)\n"
+        }
+        try await installFixture(in: directory, database: database, extraStops: stops.joined())
+        let service = MobiliteitGTFSService(directory: directory)
+        for index in stride(from: 0, to: 1_600, by: 57) {
+            #expect(await service.searchStops(query: "aret \(1_000 + index)").first?.id == "s\(index)")
+        }
+        #expect(await service.searchStops(query: "sentrall").map(\.id) == ["a"])
+    }
+
     private func temporaryDirectory() -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("GTFSService-\(UUID().uuidString)")
     }
 
-    private func installFixture(in directory: URL, database: URL) async throws {
+    private func installFixture(in directory: URL, database: URL, extraStops: String = "") async throws {
         let zip = directory.appendingPathComponent("fixture.zip")
         let archive = try Archive(url: zip, accessMode: .create)
         let files = [
             "agency.txt": "agency_id,agency_name,agency_url,agency_timezone\nop,Operator,https://example.com,Europe/Luxembourg\n",
             "calendar_dates.txt": "service_id,date,exception_type\nservice,20990101,1\n",
             "routes.txt": "route_id,agency_id,route_short_name,route_type\nr,op,1,3\n",
-            "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,Central,49.6,6.1\nb,Gare,49.61,6.1\n",
+            "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,Central,49.6,6.1\nb,Gare,49.61,6.1\n" + extraStops,
             "trips.txt": "route_id,service_id,trip_id\nr,service,trip\n",
             "stop_times.txt": "trip_id,arrival_time,departure_time,stop_id,stop_sequence\ntrip,08:00:00,08:00:00,a,1\ntrip,08:10:00,08:10:00,b,2\n"
         ]

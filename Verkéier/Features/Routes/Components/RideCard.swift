@@ -21,7 +21,8 @@ struct RideCard: View {
                         font: .subheadline.weight(.semibold),
                         initialLeadingInset: 0,
                         forceScroll: true,
-                        foregroundColor: .black
+                        foregroundColor: .black,
+                        fallbackTextStyle: .subheadline
                     )
                     .frame(maxWidth: .infinity, minHeight: 22, alignment: .leading)
                 }

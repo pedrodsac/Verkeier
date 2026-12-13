@@ -41,6 +41,15 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Verkeier</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>fair-kay-er</string>
+		</dict>
+	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.travel</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
@@ -51,6 +60,10 @@
 	<string>Verkéier uses your location to show nearby public transport stops on the map.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>dev.pedrocordeiro.Verkeier.viewStop</string>
+	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

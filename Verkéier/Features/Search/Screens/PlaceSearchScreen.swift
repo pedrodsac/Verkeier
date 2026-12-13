@@ -14,11 +14,17 @@ struct PlaceSearchScreen: View {
 
     let endpoint: RouteEndpoint
 
-    @State private var query = ""
+    @State private var query: String
     @State private var results: [RoutePlace] = []
     @State private var isSearching = false
     @State private var isSearchActive = true
     @State private var focusSearch = true
+
+    /// `query` fills in the search, as when Siri heard a name but not which place.
+    init(endpoint: RouteEndpoint, query: String = "") {
+        self.endpoint = endpoint
+        _query = State(initialValue: query)
+    }
 
     private var trimmedQuery: String {
         query.trimmingCharacters(in: .whitespacesAndNewlines)

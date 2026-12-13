@@ -12,8 +12,8 @@ struct PagedListSection<Item, Row: View>: View {
     /// for that list's own 16pt leading margin.
     private let pagePeekWidth: CGFloat = 16
 
-    @ScaledMetric(relativeTo: .body) private var standardRowHeight: CGFloat = 50
-    @ScaledMetric(relativeTo: .body) private var sectionVerticalMargins: CGFloat = 50
+    /// The height of a page with three rows.
+    @ScaledMetric(relativeTo: .body) private var fullPageHeight: CGFloat = 200
 
     let favorite: Bool
 
@@ -41,10 +41,10 @@ struct PagedListSection<Item, Row: View>: View {
         hasMultiplePages ? pagePeekWidth : 0
     }
 
-    /// Three standard dashboard rows plus the native grouped-section margins.
+    /// Fits the fullest page, so one or two items leave no empty space below.
     /// `@ScaledMetric` lets this grow alongside Dynamic Type.
     private var pageHeight: CGFloat {
-        (standardRowHeight * 3) + sectionVerticalMargins
+        fullPageHeight * CGFloat(min(items.count, 3)) / 3
     }
 
     var body: some View {
@@ -78,7 +78,7 @@ struct PagedListSection<Item, Row: View>: View {
             .scrollTargetLayout()
         }
         .frame(height: pageHeight)
-        .scrollTargetBehavior(ViewAlignedScrollTargetBehavior(limitBehavior: .alwaysByOne))
+        .viewAlignedScrollingByOne()
         .scrollIndicators(.hidden)
     }
 }

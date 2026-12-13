@@ -40,9 +40,9 @@ actor FixtureGTFSService: GTFSService {
     func feedStatus() async -> GTFSFeedStatus { status }
 
     func searchStops(query: String) async -> [Stop] {
-        let normalized = query.normalizedForSearch
-        guard !normalized.isEmpty else { return [] }
-        return stops.filter { $0.fullName.normalizedForSearch.contains(normalized) }
+        StopNameIndex(stops.map { ($0.fullName, 0) })
+            .search(query, limit: stops.count)
+            .map { stops[$0] }
     }
 
     func nearbyStops(to _: LocationPoint, radiusMeters _: Double, limit: Int) async -> [Stop] {

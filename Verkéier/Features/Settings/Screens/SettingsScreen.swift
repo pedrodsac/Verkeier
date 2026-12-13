@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 struct SettingsScreen: View {
@@ -85,6 +86,19 @@ struct SettingsScreen: View {
                 } label: {
                     Label("Calendar Events", systemImage: "calendar.badge.clock")
                 }
+            }
+
+            Section {
+                ShortcutsLink()
+                    .shortcutsLinkStyle(.automatic)
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+            } header: {
+                Text("Siri and Shortcuts")
+            } footer: {
+                Text(
+                    "Ask Siri for departures, or add Verkéier to Control Center, the Lock Screen or the Action button."
+                )
             }
 
             Section {

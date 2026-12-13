@@ -15,8 +15,8 @@ struct MapKitRouteService: RouteService {
     }
 
     @MainActor func openInAppleMaps(from: LocationPoint, to: LocationPoint) {
-        let source = mapItem(for: from)
-        let destination = mapItem(for: to)
+        let source = MKMapItem(point: from)
+        let destination = MKMapItem(point: to)
 
         MKMapItem.openMaps(
             with: [source, destination],
@@ -26,13 +26,5 @@ struct MapKitRouteService: RouteService {
         )
     }
 
-    private nonisolated func mapItem(for point: LocationPoint) -> MKMapItem {
-        let item = MKMapItem(
-            location: CLLocation(latitude: point.latitude, longitude: point.longitude),
-            address: nil
-        )
-        item.name = point.name
-        return item
-    }
 
 }

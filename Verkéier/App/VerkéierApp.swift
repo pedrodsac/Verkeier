@@ -4,6 +4,7 @@ import SwiftUI
 
 @main
 struct VerkéierApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var locationService: LocationService
     @State private var preferences = AppPreferences.shared
     @State private var featureModels: FeatureModels
@@ -21,7 +22,7 @@ struct VerkéierApp: App {
     private let routingOptimisationService: any RoutingOptimisationService
     @State private var rootModel: RootModel
     private let modelContainer: ModelContainer
-    @State private var liveActivityManager = LiveActivityManager()
+    @State private var liveActivityManager: LiveActivityManager
     @State private var departureReminderService = DepartureReminderService()
     @State private var disruptionAlertService = DisruptionAlertService()
     @State private var commuteReminderService: CommuteReminderService
@@ -29,7 +30,8 @@ struct VerkéierApp: App {
     init() {
         let configuration = AppConfiguration.current
         self.configuration = configuration
-        avlClient = LiveAVLClient(feedURL: configuration.avlMessagesURL)
+        let avlClient = LiveAVLClient(feedURL: configuration.avlMessagesURL)
+        self.avlClient = avlClient
         bikeShareService = JCDecauxBikeShareService(configuration: configuration)
         let gtfsService = MobiliteitGTFSService()
         self.gtfsService = gtfsService
@@ -116,19 +118,44 @@ struct VerkéierApp: App {
         commuteReminderService.updateLocationWakes()
         _commuteReminderService = State(initialValue: commuteReminderService)
         AppNotificationResponder.shared.register()
-        modelContainer = AppModelContainer.make()
+        let modelContainer = AppModelContainer.make()
+        self.modelContainer = modelContainer
         let locationService = LocationService()
         let featureModels = FeatureModels()
         _locationService = State(initialValue: locationService)
         _featureModels = State(initialValue: featureModels)
-        _router = State(
-            initialValue: SheetRouter(
-                models: featureModels,
-                locationService: locationService,
-                routeService: routeService,
-                gtfsService: gtfsService
-            )
+        let router = SheetRouter(
+            models: featureModels,
+            locationService: locationService,
+            routeService: routeService,
+            gtfsService: gtfsService
         )
+        _router = State(initialValue: router)
+        let liveActivityManager = LiveActivityManager()
+        _liveActivityManager = State(initialValue: liveActivityManager)
+        let watchTrips = WatchTripPlanner(
+            routeService: routeService,
+            favourite: { [modelContainer] id in
+                let descriptor = FetchDescriptor<PersistedFavouriteStop>(predicate: #Predicate { $0.stopId == id })
+                return try? modelContainer.mainContext.fetch(descriptor).first?.stop
+            },
+            start: { [router, liveActivityManager] route in
+                // Launched in the background, the app has not restored its route yet.
+                router.models.activeRoute.restore()
+                await router.start(route, liveActivityManager: liveActivityManager)
+                PhoneWatchSync.shared.update(route: route)
+            }
+        )
+        PhoneWatchSync.shared.tripHandler = { await watchTrips.reply(to: $0) }
+        PhoneWatchSync.shared.activate()
+        TransitIntentService(
+            liveTransitService: liveTransitService,
+            gtfsService: gtfsService,
+            avlClient: avlClient,
+            modelContainer: modelContainer,
+            liveActivityManager: liveActivityManager
+        )
+        .register(router: router)
     }
 
     var body: some Scene {

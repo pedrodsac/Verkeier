@@ -115,7 +115,7 @@ actor TransferWalkOptimisationService: RoutingOptimisationService {
         let watchdog = Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: timeout / 4)
-                if await self.hasStalled() { work.cancel(); return }
+                if self.hasStalled() { work.cancel(); return }
             }
         }
         defer { watchdog.cancel() }

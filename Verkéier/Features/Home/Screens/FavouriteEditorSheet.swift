@@ -113,7 +113,7 @@ struct FavouriteEditorSheet: View {
             .padding(.vertical, 22)
             .frame(maxWidth: .infinity)
         }
-        .listSectionMargins(.top, 0)
+        .listSectionMarginsIfAvailable(.top, 0)
     }
 
     private var colorPicker: some View {

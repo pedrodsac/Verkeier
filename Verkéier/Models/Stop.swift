@@ -7,7 +7,7 @@ import Foundation
 /// index (``DataSource/gtfs``) or the ATP nearby-stops feed
 /// (``DataSource/atpOpenAPI``) and are mapped into this value type before they
 /// reach any view.
-struct Stop: Codable, Hashable, Identifiable {
+nonisolated struct Stop: Codable, Hashable, Identifiable {
     /// Stable identifier for the stop, used for `Identifiable` and as the
     /// lookup key in GTFS and ATP requests.
     let id: String

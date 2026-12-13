@@ -30,10 +30,7 @@ struct ActiveRouteExpandedCard: View {
         }
         // Always bounce, so a short timeline can still be pulled to refresh.
         .scrollBounceBehavior(.always)
-        .safeAreaBar(edge: .top, spacing: 0) {
-            Color.clear.frame(height: Self.topInset)
-        }
-        .scrollEdgeEffectStyle(.soft, for: .vertical)
+        .softTopScrollInset(Self.topInset)
         .refreshable {
             await router.refreshActiveRoute(using: realtimeService, liveActivityManager: liveActivityManager)
         }

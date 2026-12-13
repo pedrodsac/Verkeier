@@ -38,6 +38,34 @@ extension LiveTransitService {
         }
     }
 
+    /// Adds the ATP station identifier to a timetable stop that has none,
+    /// so its board uses the same live identity as stops picked on the map.
+    /// Keeps the stop's own identifiers. Returns `stop` unchanged when it
+    /// already has one, or when no single nearby ATP stop matches its name.
+    func liveMatchedStop(for stop: Stop) async -> Stop {
+        guard stop.hafasStationIDs.isEmpty, isConfigured else { return stop }
+        guard let candidates = try? await nearbyStops(to: stop.location, radiusMeters: 100, limit: 12) else {
+            return stop
+        }
+        let names: Set = [stop.name.normalizedForSearch, stop.fullName.normalizedForSearch]
+        let named = candidates.filter {
+            names.contains($0.name.stationDisplayName.normalizedForSearch)
+                && Self.distanceMeters(from: stop.location, to: $0.location) <= 75
+        }
+        guard named.count == 1 else { return stop }
+        return Stop(
+            id: stop.id,
+            name: stop.name,
+            locality: stop.locality,
+            location: stop.location,
+            modes: stop.modes.isEmpty ? named[0].modes : stop.modes,
+            dataSource: stop.dataSource,
+            platformIds: stop.platformIds,
+            gtfsStopID: stop.gtfsStopID,
+            hafasStationIDs: [named[0].stationID]
+        )
+    }
+
     private static func distanceMeters(from lhs: LocationPoint, to rhs: LocationPoint) -> Double {
         let latitudeRadians = lhs.latitude * .pi / 180
         let latitudeDelta = (rhs.latitude - lhs.latitude) * .pi / 180

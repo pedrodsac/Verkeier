@@ -81,6 +81,23 @@ struct HomeScreen: View {
     }
 }
 
+/// A favourite's row values, read when Home renders.
+private struct FavouriteRowItem {
+    let favourite: PersistedFavouriteStop
+    let stop: Stop
+    let displayLabel: String?
+    let colorHex: String?
+    let iconName: String?
+
+    init(_ favourite: PersistedFavouriteStop) {
+        self.favourite = favourite
+        stop = favourite.stop
+        displayLabel = favourite.displayLabel
+        colorHex = favourite.colorHex
+        iconName = favourite.iconName
+    }
+}
+
 /// Identifies the favourite whose stop is being changed, by its current stop ID.
 private struct FavouriteStopChangeRequest: Identifiable {
     let id: String
@@ -115,8 +132,10 @@ private extension HomeScreen {
 
     var favouritesSection: some View {
         Section {
-            pagedListSection(favouriteStops, favorite: true) { favourite in
-                favouriteRow(favourite)
+            // Snapshot each favourite here so an edit, such as a changed stop,
+            // re-renders the paged rows instead of leaving their stale copies.
+            pagedListSection(favouriteStops.map { FavouriteRowItem($0) }, favorite: true) { item in
+                favouriteRow(item)
             }
         } header: {
             HStack {
@@ -129,7 +148,7 @@ private extension HomeScreen {
             }
             .safeAreaPadding(.horizontal, 16)
         }
-        .listSectionMargins(.horizontal, 0)
+        .listSectionMarginsIfAvailable(.horizontal, 0)
     }
 
     var nearbySection: some View {
@@ -158,7 +177,7 @@ private extension HomeScreen {
             Text("Nearby")
                 .safeAreaPadding(.horizontal, 16)
         }
-        .listSectionMargins(.horizontal, 0)
+        .listSectionMarginsIfAvailable(.horizontal, 0)
         .listRowSeparator(.hidden)
     }
 
@@ -180,7 +199,7 @@ private extension HomeScreen {
             Text(title)
                 .safeAreaPadding(.horizontal, 16)
         }
-        .listSectionMargins(.horizontal, 0)
+        .listSectionMarginsIfAvailable(.horizontal, 0)
     }
 
     func pagedListSection<Item, Row: View>(
@@ -204,21 +223,22 @@ private extension HomeScreen {
         }
     }
 
-    func favouriteRow(_ favourite: PersistedFavouriteStop) -> some View {
-        let stop = favourite.stop
+    func favouriteRow(_ item: FavouriteRowItem) -> some View {
+        let favourite = item.favourite
+        let stop = item.stop
         return Button {
             openStop(stop)
         } label: {
             StopRow(
                 stop: stop,
-                markerColor: favourite.colorHex.map { Color(hex: $0) } ?? stop.modes.primaryMode.tint,
-                title: favourite.displayLabel ?? stop.displayName,
+                markerColor: item.colorHex.map { Color(hex: $0) } ?? stop.modes.primaryMode.tint,
+                title: item.displayLabel ?? stop.displayName,
                 subtitle: stop.modes.contains(.train) ? stop.displaySubtitle : stop.fullName,
-                iconName: favourite.iconName
+                iconName: item.iconName
             )
         }
         .foregroundStyle(.primary)
-        .accessibilityFocused($focusedFavouriteID, equals: favourite.stopId)
+        .accessibilityFocused($focusedFavouriteID, equals: stop.id)
         .accessibilityHint("Opens departures for this stop")
         .accessibilityAction(named: "Plan to \(stop.displayName)") {
             router.planRoute(to: stop)
@@ -227,7 +247,7 @@ private extension HomeScreen {
             router.planRoute(from: stop)
         }
         .accessibilityAction(named: "Change stop") {
-            changingStop = FavouriteStopChangeRequest(id: favourite.stopId)
+            changingStop = FavouriteStopChangeRequest(id: stop.id)
         }
         .contextMenu {
             favouriteContextMenu(for: favourite, stop: stop)

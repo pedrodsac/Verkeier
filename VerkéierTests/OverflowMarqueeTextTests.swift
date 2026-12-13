@@ -228,6 +228,7 @@ struct MarqueeLabelViewTests {
         #expect(view.cycle == nil)
     }
 
+    @available(iOS 26.0, *)
     @Test func dynamicTypeFontResolvesIdenticallyForNativeLabel() {
         var environment = EnvironmentValues()
         environment.dynamicTypeSize = .accessibility3

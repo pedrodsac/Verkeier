@@ -4,22 +4,21 @@ import SwiftUI
 /// ``SheetRouter`` prepares the feature models when a route is shown.
 struct SheetDestinations: View {
     let route: SheetRoute
-    var searchContentTopPadding: CGFloat = 0
 
     var body: some View {
         switch route {
         case .search:
             SearchScreen()
-                .safeAreaPadding(.horizontal, 16)
-                .padding(.top, searchContentTopPadding)
+                // It already leaves room for the search bar, as at the root.
+                .ignoresSafeArea(.container, edges: .top)
         case .stopGroup:
             StopGroupScreen()
         case let .stopDetail(stop):
             StopDetailScreen(stop: stop)
         case .directionsForPreset:
             RoutePlannerScreen(context: .commute)
-        case let .routePlaceSearch(endpoint):
-            PlaceSearchScreen(endpoint: endpoint)
+        case let .routePlaceSearch(endpoint, query):
+            PlaceSearchScreen(endpoint: endpoint, query: query)
         case .nearbyDestinations:
             NearbyDestinationsScreen()
         case .routeTimeline:

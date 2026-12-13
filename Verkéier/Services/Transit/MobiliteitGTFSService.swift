@@ -19,6 +19,8 @@ actor MobiliteitGTFSService: GTFSService {
     private let metadataURL: URL
     private let session: URLSession
     private var store: GTFSStore?
+    /// Built from the installed feed by the first search.
+    private var stopSearch: (databaseURL: URL, index: Task<StopSearchIndex, any Error>)?
     private var metadata: GTFSLocalMetadata?
     private var currentStatus: GTFSFeedStatus
     private var didLoadInstalledFeed = false
@@ -230,8 +232,20 @@ actor MobiliteitGTFSService: GTFSService {
     func searchStops(query: String) async -> [Stop] {
         loadInstalledFeedIfNeeded()
         guard let store else { return [] }
-        guard let stops = try? await store.searchStops(matching: query, limit: 40) else { return [] }
-        return await enrichedStops(stops, store: store)
+        let search: Task<StopSearchIndex, any Error>
+        if let stopSearch, stopSearch.databaseURL == databaseURL {
+            search = stopSearch.index
+        } else {
+            search = Task { try await StopSearchIndex(store: store) }
+            stopSearch = (databaseURL, search)
+        }
+        do {
+            return try await search.value.search(query, limit: 40)
+        } catch {
+            // The next search tries again.
+            if stopSearch?.index == search { stopSearch = nil }
+            return []
+        }
     }
 
     func nearbyStops(to location: LocationPoint, radiusMeters: Double, limit: Int) async -> [Stop] {
@@ -488,6 +502,66 @@ actor MobiliteitGTFSService: GTFSService {
     }
 }
 
+// Mapping shared with the route service.
+extension MobiliteitGTFSService {
+    nonisolated static func stop(
+        _ source: MobiliteitKit.TransitStop,
+        routes: [MobiliteitKit.TransitRoute] = [],
+        hafasStationIDs: [String] = [],
+        liveModes: [TransportMode] = []
+    ) -> Stop {
+        var seenModes: Set<TransportMode> = []
+        let scheduledModes =
+            routes
+            .map { transportMode(forGTFSRouteType: $0.type) }
+            .filter { $0 != .unknown && seenModes.insert($0).inserted }
+        return Stop(
+            id: source.id,
+            name: source.name,
+            location: LocationPoint(
+                id: source.id,
+                name: source.name,
+                latitude: source.coordinate.latitude,
+                longitude: source.coordinate.longitude,
+                transitStopID: source.id
+            ),
+            modes: liveModes.isEmpty ? scheduledModes : liveModes,
+            dataSource: .gtfs,
+            platformIds: source.platformCode.map { [$0] },
+            gtfsStopID: source.id,
+            hafasStationIDs: hafasStationIDs
+        )
+    }
+
+    nonisolated static func route(_ source: MobiliteitKit.TransitRoute, agency: Agency?) -> TransitRoute {
+        TransitRoute(
+            id: source.id,
+            shortName: source.shortName ?? source.longName ?? "Service",
+            longName: source.longName,
+            mode: mode(routeType: source.type),
+            operatorName: agency?.name,
+            dataSource: .gtfs
+        )
+    }
+
+    nonisolated static func date(for time: ServiceTime?, serviceDay: ServiceDay, feed: FeedInfo) -> Date? {
+        guard let time else { return nil }
+        // GTFSStore already returns service-day values. Luxembourg's GTFS feed
+        // uses Europe/Luxembourg, so deliberately preserve 24:00+ service time.
+        let day = feed.firstServiceDate.adding(days: Int(serviceDay.index))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        var components = DateComponents()
+        components.calendar = calendar
+        components.timeZone = timeZone
+        components.year = day.year
+        components.month = day.month
+        components.day = day.day
+        guard let midnight = calendar.date(from: components) else { return nil }
+        return midnight.addingTimeInterval(TimeInterval(time.rawValue))
+    }
+}
+
 private extension MobiliteitGTFSService {
     struct GTFSLocalMetadata: Codable, Sendable {
         let resourceID: String
@@ -666,46 +740,6 @@ private extension MobiliteitGTFSService {
         }
     }
 
-    internal nonisolated static func stop(
-        _ source: MobiliteitKit.TransitStop,
-        routes: [MobiliteitKit.TransitRoute] = [],
-        hafasStationIDs: [String] = [],
-        liveModes: [TransportMode] = []
-    ) -> Stop {
-        var seenModes: Set<TransportMode> = []
-        let scheduledModes =
-            routes
-            .map { transportMode(forGTFSRouteType: $0.type) }
-            .filter { $0 != .unknown && seenModes.insert($0).inserted }
-        return Stop(
-            id: source.id,
-            name: source.name,
-            location: LocationPoint(
-                id: source.id,
-                name: source.name,
-                latitude: source.coordinate.latitude,
-                longitude: source.coordinate.longitude,
-                transitStopID: source.id
-            ),
-            modes: liveModes.isEmpty ? scheduledModes : liveModes,
-            dataSource: .gtfs,
-            platformIds: source.platformCode.map { [$0] },
-            gtfsStopID: source.id,
-            hafasStationIDs: hafasStationIDs
-        )
-    }
-
-    internal nonisolated static func route(_ source: MobiliteitKit.TransitRoute, agency: Agency?) -> TransitRoute {
-        TransitRoute(
-            id: source.id,
-            shortName: source.shortName ?? source.longName ?? "Service",
-            longName: source.longName,
-            mode: mode(routeType: source.type),
-            operatorName: agency?.name,
-            dataSource: .gtfs
-        )
-    }
-
     nonisolated static func mode(routeType: Int) -> TransportMode {
         transportMode(forGTFSRouteType: routeType)
     }
@@ -715,23 +749,6 @@ private extension MobiliteitGTFSService {
         calendar.timeZone = timeZone
         let values = calendar.dateComponents([.year, .month, .day], from: date)
         return try! GTFSDate(year: values.year!, month: values.month!, day: values.day!)
-    }
-
-    internal nonisolated static func date(for time: ServiceTime?, serviceDay: ServiceDay, feed: FeedInfo) -> Date? {
-        guard let time else { return nil }
-        // GTFSStore already returns service-day values. Luxembourg's GTFS feed
-        // uses Europe/Luxembourg, so deliberately preserve 24:00+ service time.
-        let day = feed.firstServiceDate.adding(days: Int(serviceDay.index))
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-        var components = DateComponents()
-        components.calendar = calendar
-        components.timeZone = timeZone
-        components.year = day.year
-        components.month = day.month
-        components.day = day.day
-        guard let midnight = calendar.date(from: components) else { return nil }
-        return midnight.addingTimeInterval(TimeInterval(time.rawValue))
     }
 
     nonisolated static func directions(from trips: [MobiliteitKit.TransitTrip]) -> [LineDetailDirection] {

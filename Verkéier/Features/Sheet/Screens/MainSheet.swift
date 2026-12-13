@@ -12,6 +12,13 @@ struct MainSheet: View {
     @State private var isSearchActive = false
     @State private var focusSearch = false
 
+    /// Whether the sheet only peeks out below the expanded active route.
+    private let isPeeking: Bool
+
+    init(isPeeking: Bool = false) {
+        self.isPeeking = isPeeking
+    }
+
     var body: some View {
         tabView
             // A sheet has its own presentation host. Keep its preferred scheme
@@ -42,29 +49,32 @@ struct MainSheet: View {
 
     private var tabView: some View {
         TabView(selection: Bindable(router).selectedTab) {
-            Tab("Home", systemImage: "train.side.front.car", value: SheetTab.home) {
-                homeTab
-            }
+            homeTab
+                .toolbar(tabBarVisibility, for: .tabBar)
+                .tabItem { Label("Home", systemImage: "train.side.front.car") }
+                .tag(SheetTab.home)
 
-            Tab("Plan", systemImage: "arrow.triangle.turn.up.right.diamond", value: SheetTab.plan) {
-                planTab
-            }
+            planTab
+                .toolbar(tabBarVisibility, for: .tabBar)
+                .tabItem { Label("Plan", systemImage: "arrow.triangle.turn.up.right.diamond") }
+                .tag(SheetTab.plan)
 
-            Tab("Settings", systemImage: "gear", value: SheetTab.settings) {
-                settingsTab
-            }
+            settingsTab
+                .toolbar(tabBarVisibility, for: .tabBar)
+                .tabItem { Label("Settings", systemImage: "gear") }
+                .tag(SheetTab.settings)
         }
-        .tabBarMinimizeBehavior(.never)
+        .tabBarNeverMinimizes()
     }
 
     private var homeTab: some View {
         NavigationStack(path: Bindable(router).homePath) {
             homeRoot
                 .navigationDestination(for: SheetRoute.self) { route in
-                    SheetDestinations(route: route, searchContentTopPadding: searchBarContentTopPadding)
+                    SheetDestinations(route: route)
                 }
         }
-        .toolbarVisibility(navigationBarVisibility, for: .navigationBar)
+        .toolbar(navigationBarVisibility, for: .navigationBar)
         .safeAreaInset(edge: .top, spacing: 0) {
             if shouldShowSearchBar {
                 StopSearchBar(
@@ -119,6 +129,12 @@ struct MainSheet: View {
 
     private var shouldShowSearchBar: Bool {
         router.selectedTab == .home && (router.homePath.isEmpty || isSearchRoute)
+    }
+
+    /// The tab bar would cover the peeking sheet's top row, so it hides until
+    /// the sheet grows again.
+    private var tabBarVisibility: Visibility {
+        isPeeking ? .hidden : .visible
     }
 
     private var navigationBarVisibility: Visibility {

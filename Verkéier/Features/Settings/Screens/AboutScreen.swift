@@ -97,6 +97,9 @@ struct AboutScreen: View {
         try? modelContext.save()
         RoutePlannerStore.shared.clearAll()
         SharedTransitDataStore.saveTrackedReminder(nil)
+        KnownStopStore.shared.clearAll()
+        FavouriteStopMirror.clearAll()
+        IntentDonations.deleteAll()
     }
 }
 

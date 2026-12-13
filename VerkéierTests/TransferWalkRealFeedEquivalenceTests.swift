@@ -9,7 +9,7 @@ import Testing
 /// folder with a GTFS `*.sqlite` (pass it as `TEST_RUNNER_ROUTING_TEST_FEED_DIR`).
 @Suite("Stored transfer walks on the installed feed", .serialized)
 struct TransferWalkRealFeedEquivalenceTests {
-    static var feedDirectory: URL? {
+    nonisolated static var feedDirectory: URL? {
         ProcessInfo.processInfo.environment["ROUTING_TEST_FEED_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
     }
 

@@ -14,7 +14,7 @@ struct RootScreen: View {
             switch model.presentation() {
             case .map:
                 MapScreen()
-                    .environment(\.launchOnboardingDidFinish, { model.onboardingDidFinish() })
+                    .environment(model)
             case .placeholder:
                 placeholder.handlingLinks(model)
             case .optimisation(let progress):
@@ -46,6 +46,7 @@ private extension View {
     func handlingLinks(_ model: RootModel) -> some View {
         onOpenURL { model.forward($0) }
             .onContinueUserActivity(CSSearchableItemActionType) { model.forwardSpotlight($0) }
+            .onContinueUserActivity(StopUserActivity.type) { model.forwardStop($0) }
     }
 }
 

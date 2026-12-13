@@ -2,43 +2,6 @@ import AppIntents
 import Foundation
 import WidgetKit
 
-struct WidgetFavouriteStopEntity: AppEntity, Identifiable {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Favourite Stop")
-    static let defaultQuery = WidgetFavouriteStopEntityQuery()
-
-    let id: String
-    let name: String
-    let locality: String?
-    var isTramStop = false
-
-    var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(
-            title: "\(name.stationDisplayName(hidingLocality: isTramStop))",
-            subtitle: (isTramStop ? nil : locality).map { "\($0)" }
-        )
-    }
-}
-
-struct WidgetFavouriteStopEntityQuery: EntityQuery {
-    func entities(for identifiers: [String]) async throws -> [WidgetFavouriteStopEntity] {
-        entities.filter { identifiers.contains($0.id) }
-    }
-
-    func suggestedEntities() async throws -> [WidgetFavouriteStopEntity] {
-        entities
-    }
-
-    func defaultResult() async -> WidgetFavouriteStopEntity? {
-        entities.first
-    }
-
-    private var entities: [WidgetFavouriteStopEntity] {
-        SharedTransitDataStore.favouriteStops().map {
-            WidgetFavouriteStopEntity(id: $0.id, name: $0.name, locality: $0.locality, isTramStop: $0.isTramStop == true)
-        }
-    }
-}
-
 struct SelectFavouriteStopIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Choose Favourite Stop"
     static let description = IntentDescription("Choose the stop shown by Live Departures.")
@@ -100,11 +63,9 @@ struct LiveDeparturesEntry: TimelineEntry {
     }
 
     var updateLabel: String {
-        guard let board else { return "Waiting for live data" }
-        if isStale {
-            return "last updated at \(board.updatedAt.formatted(date: .omitted, time: .shortened))"
-        }
-        return "updated at \(board.updatedAt.formatted(date: .omitted, time: .shortened))"
+        guard let board else { return String(localized: "Waiting for live data") }
+        let time = board.updatedAt.formatted(date: .omitted, time: .shortened)
+        return isStale ? String(localized: "last updated at \(time)") : String(localized: "updated at \(time)")
     }
 
     var destinationURL: URL {
@@ -113,8 +74,9 @@ struct LiveDeparturesEntry: TimelineEntry {
     }
 }
 
-struct LiveDeparturesTimelineProvider: AppIntentTimelineProvider {
-    func placeholder(in _: Context) -> LiveDeparturesEntry {
+extension LiveDeparturesEntry {
+    /// Example departures for the widget gallery and previews.
+    static var sample: LiveDeparturesEntry {
         LiveDeparturesEntry(
             date: .now,
             stop: SharedFavouriteStop(id: "preview", name: "Hamilius", locality: "Centre"),
@@ -148,6 +110,12 @@ struct LiveDeparturesTimelineProvider: AppIntentTimelineProvider {
                 sourceSummary: "mobiliteit.lu OpenAPI"
             )
         )
+    }
+}
+
+struct LiveDeparturesTimelineProvider: AppIntentTimelineProvider {
+    func placeholder(in _: Context) -> LiveDeparturesEntry {
+        .sample
     }
 
     func snapshot(

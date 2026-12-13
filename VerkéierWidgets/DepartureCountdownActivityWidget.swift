@@ -1,11 +1,27 @@
 import ActivityKit
+import AppIntents
 import SwiftUI
 import WidgetKit
 
 struct DepartureCountdownActivityWidget: Widget {
     var body: some WidgetConfiguration {
+        Self.configuration
+    }
+
+    /// Also shown on Apple Watch and CarPlay.
+    @available(iOS 18.0, *)
+    struct Supplemental: Widget {
+        var body: some WidgetConfiguration {
+            DepartureCountdownActivityWidget.configuration
+                .supplementalActivityFamilies([.small])
+        }
+    }
+}
+
+extension DepartureCountdownActivityWidget {
+    @MainActor static var configuration: some WidgetConfiguration {
         ActivityConfiguration(for: DepartureActivityAttributes.self) { context in
-            DepartureLockScreenView(context: context)
+            DepartureActivityView(context: context)
                 .activityBackgroundTint(.black)
                 .activitySystemActionForegroundColor(.accentColor)
                 .widgetURL(TransitDeepLink.showDepartures(stopId: context.attributes.stopId).url)
@@ -45,6 +61,9 @@ struct DepartureCountdownActivityWidget: Widget {
                     .padding(.horizontal, 4)
 					.padding(.top, -10)
                 }
+                DynamicIslandExpandedRegion(.bottom) {
+                    ActivityEndIslandButton(label: "Stop Tracking", intent: StopTrackingDepartureIntent())
+                }
             } compactLeading: {
                 ActivityLineBadge(line: context.attributes.lineName, kind: context.attributes.lineKind, compact: true)
             } compactTrailing: {
@@ -60,6 +79,40 @@ struct DepartureCountdownActivityWidget: Widget {
             .widgetURL(TransitDeepLink.showDepartures(stopId: context.attributes.stopId).url)
             .keylineTint(lineColor(context.attributes.lineKind))
         }
+    }
+}
+
+private struct DepartureActivityView: View {
+    let context: ActivityViewContext<DepartureActivityAttributes>
+
+    var body: some View {
+        ActivityFamilyContent {
+            DepartureSmallView(context: context)
+        } medium: {
+            DepartureLockScreenView(context: context)
+        }
+    }
+}
+
+private struct DepartureSmallView: View {
+    let context: ActivityViewContext<DepartureActivityAttributes>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                ActivityLineBadge(line: context.attributes.lineName, kind: context.attributes.lineKind, compact: true)
+                Spacer(minLength: 0)
+                ActivityCountdown(state: context.state, prominent: true)
+                    .multilineTextAlignment(.trailing)
+            }
+            Text(context.attributes.destination)
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            ActivityStatusLabel(state: context.state)
+        }
+        .padding(10)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -102,6 +155,16 @@ private struct DepartureLockScreenView: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            departure
+                .accessibilityElement(children: .combine)
+            ActivityEndButton(label: "Stop Tracking", intent: StopTrackingDepartureIntent())
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+    }
+
+    private var departure: some View {
+        HStack(spacing: 12) {
             ActivityLineBadge(line: context.attributes.lineName, kind: context.attributes.lineKind, compact: false, roundedSquare: true)
 
 			VStack(alignment: .leading, spacing: 5) {
@@ -136,9 +199,6 @@ private struct DepartureLockScreenView: View {
 			}
 			.frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 13)
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -228,7 +288,7 @@ private struct ActivityStatusLabel: View {
     var prominent = false
 
     var body: some View {
-        Text(state.statusText)
+        Text(LocalizedStringKey(state.statusText))
             .font(prominent ? .caption.weight(.bold) : .caption2.weight(.semibold))
             .foregroundStyle(color)
             .lineLimit(1)

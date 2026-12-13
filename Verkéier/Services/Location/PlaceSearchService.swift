@@ -21,7 +21,10 @@ struct LivePlaceSearchService: PlaceSearchService {
 
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = trimmed
-        request.resultTypes = [.address, .pointOfInterest, .physicalFeature]
+        request.resultTypes = [.address, .pointOfInterest]
+        if #available(iOS 18.0, *) {
+            request.resultTypes.insert(.physicalFeature)
+        }
         request.region = MKCoordinateRegion(
             center: region?.coordinate ?? Self.defaultCenter,
             latitudinalMeters: 60000,
@@ -33,11 +36,11 @@ struct LivePlaceSearchService: PlaceSearchService {
         // Stops come from GTFS; Apple's copies of them have no departures.
         let places = response.mapItems.filter { $0.pointOfInterestCategory != .publicTransport }
         return places.prefix(8).map { item in
-            let coordinate = item.location.coordinate
+            let coordinate = item.coordinate
             let name = item.name ?? trimmed
             return RoutePlace(
                 title: name,
-                subtitle: item.address?.shortAddress,
+                subtitle: Self.shortAddress(of: item),
                 location: LocationPoint(
                     name: name,
                     latitude: coordinate.latitude,
@@ -46,6 +49,20 @@ struct LivePlaceSearchService: PlaceSearchService {
                 source: .search
             )
         }
+    }
+}
+
+extension LivePlaceSearchService {
+    fileprivate static func shortAddress(of item: MKMapItem) -> String? {
+        if #available(iOS 26.0, *) {
+            return item.address?.shortAddress
+        }
+        let placemark = item.placemark
+        let street = [placemark.thoroughfare, placemark.subThoroughfare]
+            .compactMap(\.self)
+            .joined(separator: " ")
+        let parts = [street.isEmpty ? nil : street, placemark.locality].compactMap(\.self)
+        return parts.isEmpty ? nil : parts.joined(separator: ", ")
     }
 }
 

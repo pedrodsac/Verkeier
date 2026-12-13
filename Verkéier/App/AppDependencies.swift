@@ -24,8 +24,6 @@ extension EnvironmentValues {
     @Entry var activeRouteRealtimeService: any ActiveRouteRealtimeService = UnavailableActiveRouteRealtimeService()
     @Entry var walkingRouter: any WalkingRouting = UnavailableWalkingRouter()
     @Entry var routingOptimisationService: any RoutingOptimisationService = UnavailableRoutingOptimisationService()
-    /// Called by the map once its onboarding cover has finished dismissing.
-    @Entry var launchOnboardingDidFinish: () -> Void = {}
     @Entry var avlClient: any AVLClient = LiveAVLClient(
         feedURL: AppConfiguration.current.avlMessagesURL
     )
@@ -34,6 +32,7 @@ extension EnvironmentValues {
         .departureReminderService
     @Entry var disruptionAlertService: DisruptionAlertService = EnvironmentDependencyDefaults.disruptionAlertService
     @Entry var commuteReminderService: CommuteReminderService = EnvironmentDependencyDefaults.commuteReminderService
+    @Entry var watchSync: PhoneWatchSync = .shared
     // ponytail: stubbed — wire when the respective feed/dataset is confirmed.
     @Entry var routeReliabilityService: any RouteReliabilityService = UnavailableRouteReliabilityService()
     @Entry var parkAndRideService: any ParkAndRideService = UnavailableParkAndRideService()

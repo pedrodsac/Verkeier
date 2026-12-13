@@ -1,0 +1,511 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "End my route in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Meine Route in ${applicationName} beenden"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "End my route in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Terminer mon itinéraire dans ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Meng Route a ${applicationName} ofschléissen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Terminar a minha rota no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get directions with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Wegbeschreibung mit ${applicationName}",
+              "Route nach ${stop} mit ${applicationName}",
+              "Bring mich nach ${stop} mit ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Get directions with ${applicationName}",
+              "Get directions to ${stop} with ${applicationName}",
+              "Take me to ${stop} with ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Obtenir un itinéraire avec ${applicationName}",
+              "Itinéraire vers ${stop} avec ${applicationName}",
+              "Emmène-moi à ${stop} avec ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Wee weise mat ${applicationName}",
+              "Wee op ${stop} mat ${applicationName}",
+              "Bréng mech op ${stop} mat ${applicationName}"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Obter um itinerário com ${applicationName}",
+              "Itinerário para ${stop} com ${applicationName}",
+              "Leva-me a ${stop} com ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get next departures with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Nächste Abfahrten mit ${applicationName}",
+              "Nächste Abfahrten ab ${stop} mit ${applicationName}",
+              "Wann ist die nächste Abfahrt ab ${stop} in ${applicationName}",
+              "Wann fährt mein nächster Bus in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Get next departures with ${applicationName}",
+              "Next departures from ${stop} with ${applicationName}",
+              "When is the next departure from ${stop} in ${applicationName}",
+              "When is my next bus in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Prochains départs avec ${applicationName}",
+              "Prochains départs de ${stop} avec ${applicationName}",
+              "Quand part le prochain bus de ${stop} avec ${applicationName}",
+              "Quand passe mon prochain bus avec ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Nächst Departure mat ${applicationName}",
+              "Nächst Departure vun ${stop} mat ${applicationName}",
+              "Wéini ass den nächsten Depart vun ${stop} a ${applicationName}",
+              "Wéini fiert mäin nächste Bus a ${applicationName}"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Próximas partidas com ${applicationName}",
+              "Próximas partidas de ${stop} com ${applicationName}",
+              "Quando é a próxima partida de ${stop} no ${applicationName}",
+              "Quando é o meu próximo autocarro no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get service alerts from ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Verkehrsmeldungen von ${applicationName}",
+              "Gibt es Störungen in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Get service alerts from ${applicationName}",
+              "Are there any disruptions in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Alertes de service de ${applicationName}",
+              "Y a-t-il des perturbations dans ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Servicewarnunge vu ${applicationName}",
+              "Gëtt et Stéierungen a ${applicationName}"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Avisos de serviço do ${applicationName}",
+              "Há perturbações no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Open a favourite stop in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Favoriten-Haltestelle in ${applicationName} öffnen",
+              "Zeige meine Haltestelle in ${applicationName}",
+              "Öffne ${target} in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Open a favourite stop in ${applicationName}",
+              "Show my favourite stop in ${applicationName}",
+              "Open ${target} in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ouvrir un arrêt favori dans ${applicationName}",
+              "Afficher mon arrêt favori dans ${applicationName}",
+              "Ouvrir ${target} dans ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Favoritten-Arrêt a ${applicationName} opmaachen",
+              "Weis mäi Favoritten-Arrêt a ${applicationName}",
+              "Maach ${target} a ${applicationName} op"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abrir uma paragem favorita no ${applicationName}",
+              "Mostrar a minha paragem favorita no ${applicationName}",
+              "Abrir ${target} no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Plan a route with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Route mit ${applicationName} planen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Plan a route with ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Planifier un itinéraire avec ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Route mat ${applicationName} plangen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Planear uma rota com ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Plan my commute with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Meine Pendelstrecke mit ${applicationName} planen",
+              "${commute} mit ${applicationName} planen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Plan my commute with ${applicationName}",
+              "Plan ${commute} with ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Planifier mon trajet avec ${applicationName}",
+              "Planifier ${commute} avec ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Meng Pendlerroute mat ${applicationName} plangen",
+              "${commute} mat ${applicationName} plangen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Planear a minha deslocação com ${applicationName}",
+              "Planear ${commute} com ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show nearby stops in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Haltestellen in der Nähe in ${applicationName} anzeigen",
+              "Öffne Haltestellen in der Nähe in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Show nearby stops in ${applicationName}",
+              "Open nearby stops in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Afficher les arrêts à proximité dans ${applicationName}",
+              "Ouvrir les arrêts à proximité dans ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Arrêten an der Géigend a ${applicationName} weisen",
+              "Arrêten an der Géigend a ${applicationName} opmaachen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mostrar paragens próximas no ${applicationName}",
+              "Abrir paragens próximas no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Stop tracking with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Verfolgung mit ${applicationName} beenden",
+              "Abfahrt in ${applicationName} nicht mehr verfolgen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Stop tracking with ${applicationName}",
+              "Stop departure tracking in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Arrêter le suivi avec ${applicationName}",
+              "Arrêter le suivi du départ dans ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Verfollegung mat ${applicationName} stoppen",
+              "Depart a ${applicationName} net méi verfollegen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Parar acompanhamento com ${applicationName}",
+              "Parar de acompanhar a partida no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Track the next departure with ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Nächste Abfahrt mit ${applicationName} verfolgen",
+              "Verfolgung in ${applicationName} starten",
+              "Nächste Abfahrt ab ${stop} mit ${applicationName} verfolgen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Track the next departure with ${applicationName}",
+              "Start departure tracking in ${applicationName}",
+              "Track the next departure from ${stop} with ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Suivre le prochain départ avec ${applicationName}",
+              "Démarrer le suivi dans ${applicationName}",
+              "Suivre le prochain départ de ${stop} avec ${applicationName}"
+            ]
+          }
+        },
+        "lb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Nächsten Depart mat ${applicationName} verfollegen",
+              "Verfollegung a ${applicationName} starten",
+              "Nächsten Depart vun ${stop} mat ${applicationName} verfollegen"
+            ]
+          }
+        },
+        "pt" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Acompanhar a próxima partida com ${applicationName}",
+              "Iniciar acompanhamento no ${applicationName}",
+              "Acompanhar a próxima partida de ${stop} com ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

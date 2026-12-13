@@ -41,7 +41,7 @@ struct TripDetailScreen: View {
                         Label(message, systemImage: "wifi.exclamationmark")
                             .foregroundStyle(.secondary)
                     }
-                    .listSectionMargins(.top, 10)
+                    .listSectionMarginsIfAvailable(.top, 10)
                 }
                 Section {
                     ForEach(model.rows) { row in
@@ -59,7 +59,7 @@ struct TripDetailScreen: View {
                         }
                     }
                 }
-                .listSectionMargins(.top, model.errorMessage == nil ? 10 : nil)
+                .listSectionMarginsIfAvailable(.top, model.errorMessage == nil ? 10 : nil)
                 ForEach(model.continuations) { continuation in
                     Section {
                         ForEach(continuation.rows) { row in
@@ -83,7 +83,7 @@ struct TripDetailScreen: View {
                         .textCase(nil)
                         .font(.caption)
                     }
-                    .listSectionMargins(.top, -15)
+                    .listSectionMarginsIfAvailable(.top, -15)
                 }
                 if snapshot.isApproximateRoute {
                     Section {

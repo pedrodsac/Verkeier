@@ -1,3 +1,4 @@
+import Combine
 import CoreSpotlight
 import SwiftData
 import SwiftUI
@@ -19,7 +20,8 @@ struct MapScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.launchOnboardingDidFinish) private var launchOnboardingDidFinish
+    /// Told once the onboarding cover has finished dismissing. Absent in previews.
+    @Environment(RootModel.self) private var rootModel: RootModel?
     @Environment(\.gtfsService) private var gtfsService
     @Environment(\.liveTransitService) private var liveTransitService
     @Environment(\.routeService) private var routeService
@@ -30,6 +32,7 @@ struct MapScreen: View {
     @Environment(\.disruptionAlertService) private var disruptionAlertService
     @Environment(\.liveActivityManager) private var liveActivityManager
     @Environment(\.activeRouteRealtimeService) private var activeRouteRealtimeService
+    @Environment(\.watchSync) private var watchSync
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: PersistedFavouriteStop.displayOrder) private var savedFavourites: [PersistedFavouriteStop]
 
@@ -65,9 +68,11 @@ struct MapScreen: View {
         }
         .onAppear(perform: appear)
         .onChange(of: isMainSheetPresented) { keepMainSheetPresented() }
-        .onChange(of: savedFavourites) { syncSavedFavourites() }
+        // Watch the stops, not the models: editing a favourite keeps the same objects.
+        .onChange(of: savedFavourites.map(\.stop)) { syncSavedFavourites() }
         .onChange(of: locationService.currentLocation) { locationDidChange() }
         .onChange(of: router.detent) { _, detent in router.sheetDetentDidChange(to: detent) }
+        .onChange(of: activeRoute.route, initial: true) { _, route in watchSync.update(route: route) }
         .onChange(of: router.tripDetailSelection) { _, selection in router.tripDetailSelectionDidChange(to: selection) }
         .onChange(of: tripDetail.snapshot?.instance) { router.fitMapToTripIfNeeded() }
         .onChange(of: preferences.includedRouteModes, initial: true) {
@@ -77,8 +82,16 @@ struct MapScreen: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             openPendingHandoff()
         }
+        // An intent performs after the app has come forward, so becoming active is too early for it.
+        .onReceive(
+            NotificationCenter.default.publisher(for: TransitIntentHandoff.didSaveNotification)
+                .receive(on: DispatchQueue.main)
+        ) { _ in
+            openPendingHandoff()
+        }
         .onOpenURL { open(TransitIntentHandoff(url: $0)) }
         .onContinueUserActivity(CSSearchableItemActionType) { open(TransitIntentHandoff(spotlightActivity: $0)) }
+        .onContinueUserActivity(StopUserActivity.type) { open(StopUserActivity.handoff(from: $0)) }
     }
 }
 
@@ -107,7 +120,7 @@ private extension MapScreen {
     }
 
     var mainSheet: some View {
-        MainSheet()
+        MainSheet(isPeeking: reservesActiveRoute && router.detent == .minimized)
             .safePresentationPlacement()
             .presentationDetents(
                 sizeClass == .compact
@@ -266,7 +279,7 @@ private extension MapScreen {
     func onboardingDidDismiss() {
         if hasCompletedOnboarding {
             isMainSheetPresented = true
-            launchOnboardingDidFinish()
+            rootModel?.onboardingDidFinish()
         }
     }
 
@@ -276,7 +289,7 @@ private extension MapScreen {
 
     func open(_ handoff: TransitIntentHandoff?) {
         guard let handoff else { return }
-        router.handle(handoff, liveTransitService: liveTransitService, liveActivityManager: liveActivityManager)
+        router.handle(handoff)
     }
 }
 

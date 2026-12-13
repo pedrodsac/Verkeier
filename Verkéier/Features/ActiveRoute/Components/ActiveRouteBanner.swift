@@ -150,9 +150,10 @@ struct ActiveRouteBanner: View {
         .fixedSize()
     }
 
-    /// Whole minutes until `time`, rounded up, or "Now".
+    /// Whole minutes until `time`, rounded down so the banner never promises
+    /// more time than there is, or "Now" in the last minute.
     static func minutesText(until time: Date, now: Date) -> String {
-        let minutes = Int((time.timeIntervalSince(now) / 60).rounded(.up))
+        let minutes = SharedDepartureTiming.countdownMinutes(until: time, from: now)
         return minutes <= 0 ? "Now" : "\(minutes) min"
     }
 
@@ -209,7 +210,7 @@ struct ActiveRouteBanner: View {
     private func accessibilityLabel(_ route: ActiveRoute, step: ActiveRouteStep, isStale: Bool, now: Date) -> String {
         var parts = ["Active route to \(route.destinationTitle)", "Next: \(step.title)"]
         if let time = step.time, step.kind != .arrive {
-            let minutes = Int((time.timeIntervalSince(now) / 60).rounded(.up))
+            let minutes = SharedDepartureTiming.countdownMinutes(until: time, from: now)
             parts.append(minutes <= 0 ? "now" : "in \(minutes) \(minutes == 1 ? "minute" : "minutes")")
         }
         if let status = statusText(step) { parts.append(status.text) }

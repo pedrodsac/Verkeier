@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import MapKit
 
-func routeSearchDistanceMeters(from origin: LocationPoint, to destination: LocationPoint) -> Double {
+nonisolated func routeSearchDistanceMeters(from origin: LocationPoint, to destination: LocationPoint) -> Double {
     GeodesicDistance.meters(from: origin, to: destination)
 }
 
@@ -102,8 +102,8 @@ nonisolated struct MapKitRoadRouteProvider: RoadRouteProviding {
     ) async -> RoadRoute? {
         guard let transportType = transport.mapKitTransportType else { return nil }
         let request = MKDirections.Request()
-        request.source = mapItem(for: origin)
-        request.destination = mapItem(for: destination)
+        request.source = MKMapItem(point: origin)
+        request.destination = MKMapItem(point: destination)
         request.transportType = transportType
         request.requestsAlternateRoutes = false
 
@@ -131,14 +131,6 @@ nonisolated struct MapKitRoadRouteProvider: RoadRouteProviding {
         )
     }
 
-    private nonisolated func mapItem(for point: LocationPoint) -> MKMapItem {
-        let item = MKMapItem(
-            location: CLLocation(latitude: point.latitude, longitude: point.longitude),
-            address: nil
-        )
-        item.name = point.name
-        return item
-    }
 }
 
 extension RoadRouteTransport {

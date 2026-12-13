@@ -14,6 +14,9 @@
 		62FE86412FEE000000000005 /* UIOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 62FE86412FEE000000000105 /* UIOnboarding */; };
 		E8456D76306913BE00EC1050 /* MobiliteitKit in Frameworks */ = {isa = PBXBuildFile; productRef = E8456D75306913BE00EC1050 /* MobiliteitKit */; };
 		E8456D77306913BE00EC1050 /* MobiliteitKit in Frameworks */ = {isa = PBXBuildFile; productRef = E8456D78306913BE00EC1050 /* MobiliteitKit */; };
+		E8B0B6DC30C9C14F00F7F225 /* VerkeierWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E8B0B6DB30C9C14F00F7F225 /* VerkeierWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E8B0B6F230C9C15100F7F225 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 627757803024D6D30012B2EF /* AppIcon.icon */; };
+		E8B0B70730C9C16000F7F225 /* VerkeierWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E8B0B70130C9C16000F7F225 /* VerkeierWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E8D57E2F304F173F00F569AC /* Valhalla in Frameworks */ = {isa = PBXBuildFile; productRef = E8D57E31304F173F00F569AC /* Valhalla */; };
 /* End PBXBuildFile section */
 
@@ -32,6 +35,20 @@
 			remoteGlobalIDString = 000000000000000300000000;
 			remoteInfo = "VerkéierWidgets";
 		};
+		E8B0B6DD30C9C14F00F7F225 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E8B0B6DA30C9C14F00F7F225;
+			remoteInfo = VerkeierWatch;
+		};
+		E8B0B70930C9C16000F7F225 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E8B0B70030C9C16000F7F225;
+			remoteInfo = VerkeierWatchWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -44,6 +61,24 @@
 			);
 			name = "Embed Foundation Extensions";
 		};
+		E8B0B6EB30C9C15100F7F225 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolder = Product;
+			files = (
+				E8B0B6DC30C9C14F00F7F225 /* VerkeierWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+		};
+		E8B0B70830C9C16000F7F225 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				E8B0B70730C9C16000F7F225 /* VerkeierWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +87,8 @@
 		000000000000000000000320 /* VerkeierWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VerkeierWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		627757803024D6D30012B2EF /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		62FE86412FDDDDC400081C59 /* AppConfig.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AppConfig.xcconfig; sourceTree = "<group>"; };
+		E8B0B6DB30C9C14F00F7F225 /* VerkeierWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VerkeierWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8B0B70130C9C16000F7F225 /* VerkeierWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VerkeierWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -68,6 +105,59 @@
 				Info.plist,
 			);
 			target = 000000000000000300000000 /* VerkeierWidgets */;
+		};
+		E8B0B6F030C9C15100F7F225 /* Exceptions for "VerkéierShared" folder in "VerkeierWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DepartureActivityAttributes.swift,
+				HafasDepartureReading.swift,
+				Intents/LiveActivityIntents.swift,
+				Intents/OpenTransitScreenIntent.swift,
+				Intents/TransitIntentHandoff.swift,
+				Intents/WidgetFavouriteStopEntity.swift,
+				RouteActivityAttributes.swift,
+			);
+			target = E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */;
+		};
+		E8B0B6F130C9C15100F7F225 /* Exceptions for "VerkéierWatch" folder in "VerkeierWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */;
+		};
+		E8B0B70630C9C16000F7F225 /* Exceptions for "VerkéierWatchWidgets" folder in "VerkeierWatchWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */;
+		};
+		E8B0B70E30C9C16000F7F225 /* Exceptions for "VerkéierShared" folder in "VerkeierWatchWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DepartureActivityAttributes.swift,
+				HafasDepartureReading.swift,
+				Intents/LiveActivityIntents.swift,
+				Intents/OpenTransitScreenIntent.swift,
+				Intents/TransitIntentHandoff.swift,
+				Intents/WidgetFavouriteStopEntity.swift,
+				RouteActivityAttributes.swift,
+			);
+			target = E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */;
+		};
+		E8B0B70F30C9C16000F7F225 /* Exceptions for "VerkéierWatch" folder in "VerkeierWatchWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/WatchPreviewData.swift,
+				Features/Shared/TransitStyle.swift,
+				Models/WatchStop.swift,
+				Services/Complications/WatchComplicationStore.swift,
+				Services/Departures/HafasWatchResponses.swift,
+				Services/Departures/RelayWatchDepartureService.swift,
+				Services/Departures/WatchDepartureService.swift,
+			);
+			target = E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -87,6 +177,10 @@
 		};
 		62FE86412FDDDDC400081C55 /* VerkéierShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E8B0B6F030C9C15100F7F225 /* Exceptions for "VerkéierShared" folder in "VerkeierWatch" target */,
+				E8B0B70E30C9C16000F7F225 /* Exceptions for "VerkéierShared" folder in "VerkeierWatchWidgets" target */,
+			);
 			path = "VerkéierShared";
 			sourceTree = "<group>";
 		};
@@ -96,6 +190,23 @@
 				62FE86412FDDDDC400081C58 /* Exceptions for "VerkéierWidgets" folder in "VerkeierWidgets" target */,
 			);
 			path = "VerkéierWidgets";
+			sourceTree = "<group>";
+		};
+		E8B0B6DF30C9C14F00F7F225 /* VerkéierWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E8B0B6F130C9C15100F7F225 /* Exceptions for "VerkéierWatch" folder in "VerkeierWatch" target */,
+				E8B0B70F30C9C16000F7F225 /* Exceptions for "VerkéierWatch" folder in "VerkeierWatchWidgets" target */,
+			);
+			path = "VerkéierWatch";
+			sourceTree = "<group>";
+		};
+		E8B0B70530C9C16000F7F225 /* VerkéierWatchWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E8B0B70630C9C16000F7F225 /* Exceptions for "VerkéierWatchWidgets" folder in "VerkeierWatchWidgets" target */,
+			);
+			path = "VerkéierWatchWidgets";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -121,6 +232,16 @@
 				E8456D77306913BE00EC1050 /* MobiliteitKit in Frameworks */,
 			);
 		};
+		E8B0B6D830C9C14F00F7F225 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		E8B0B70330C9C16000F7F225 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -133,6 +254,8 @@
 				62FE86412FDDDDC400081C55 /* VerkéierShared */,
 				62FE86412FDDDDC400081C54 /* VerkéierTests */,
 				62FE86412FDDDDC400081C56 /* VerkéierWidgets */,
+				E8B0B6DF30C9C14F00F7F225 /* VerkéierWatch */,
+				E8B0B70530C9C16000F7F225 /* VerkéierWatchWidgets */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -143,6 +266,8 @@
 				000000000000000000000120 /* Verkeier.app */,
 				000000000000000000000220 /* VerkeierTests.xctest */,
 				000000000000000000000320 /* VerkeierWidgets.appex */,
+				E8B0B6DB30C9C14F00F7F225 /* VerkeierWatch.app */,
+				E8B0B70130C9C16000F7F225 /* VerkeierWatchWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -166,11 +291,13 @@
 				000000000000000130000000 /* Frameworks */,
 				000000000000000140000000 /* Resources */,
 				000000000000000150000000 /* Embed Foundation Extensions */,
+				E8B0B6EB30C9C15100F7F225 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				000000000000000350000000 /* PBXTargetDependency */,
+				E8B0B6DE30C9C14F00F7F225 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				62FE86412FDDDDC400081C53 /* Verkéier */,
@@ -230,6 +357,48 @@
 			productReference = 000000000000000000000320 /* VerkeierWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8B0B6EE30C9C15100F7F225 /* Build configuration list for PBXNativeTarget "VerkeierWatch" */;
+			buildPhases = (
+				E8B0B6D730C9C14F00F7F225 /* Sources */,
+				E8B0B6D830C9C14F00F7F225 /* Frameworks */,
+				E8B0B6D930C9C14F00F7F225 /* Resources */,
+				E8B0B70830C9C16000F7F225 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E8B0B70A30C9C16000F7F225 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				62FE86412FDDDDC400081C55 /* VerkéierShared */,
+				E8B0B6DF30C9C14F00F7F225 /* VerkéierWatch */,
+			);
+			name = VerkeierWatch;
+			productName = VerkeierWatch;
+			productReference = E8B0B6DB30C9C14F00F7F225 /* VerkeierWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8B0B70D30C9C16000F7F225 /* Build configuration list for PBXNativeTarget "VerkeierWatchWidgets" */;
+			buildPhases = (
+				E8B0B70230C9C16000F7F225 /* Sources */,
+				E8B0B70330C9C16000F7F225 /* Frameworks */,
+				E8B0B70430C9C16000F7F225 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				62FE86412FDDDDC400081C55 /* VerkéierShared */,
+				E8B0B70530C9C16000F7F225 /* VerkéierWatchWidgets */,
+			);
+			name = VerkeierWatchWidgets;
+			productName = VerkeierWatchWidgets;
+			productReference = E8B0B70130C9C16000F7F225 /* VerkeierWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -237,7 +406,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					000000000000000100000000 = {
@@ -249,6 +418,12 @@
 					};
 					000000000000000300000000 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					E8B0B6DA30C9C14F00F7F225 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					E8B0B70030C9C16000F7F225 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -279,6 +454,8 @@
 				000000000000000100000000 /* Verkeier */,
 				000000000000000200000000 /* VerkeierTests */,
 				000000000000000300000000 /* VerkeierWidgets */,
+				E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */,
+				E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -301,6 +478,17 @@
 				627757813024D6D30012B2EF /* AppIcon.icon in Resources */,
 			);
 		};
+		E8B0B6D930C9C14F00F7F225 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				E8B0B6F230C9C15100F7F225 /* AppIcon.icon in Resources */,
+			);
+		};
+		E8B0B70430C9C16000F7F225 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -319,6 +507,16 @@
 			files = (
 			);
 		};
+		E8B0B6D730C9C14F00F7F225 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		E8B0B70230C9C16000F7F225 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -331,6 +529,16 @@
 			isa = PBXTargetDependency;
 			target = 000000000000000300000000 /* VerkeierWidgets */;
 			targetProxy = 000000000000000360000000 /* PBXContainerItemProxy */;
+		};
+		E8B0B6DE30C9C14F00F7F225 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */;
+			targetProxy = E8B0B6DD30C9C14F00F7F225 /* PBXContainerItemProxy */;
+		};
+		E8B0B70A30C9C16000F7F225 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */;
+			targetProxy = E8B0B70930C9C16000F7F225 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -392,7 +600,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -401,7 +609,7 @@
 				PROJECT_UNIQUE_VALUE = YVY552SC;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
@@ -457,7 +665,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -465,7 +673,7 @@
 				PROJECT_UNIQUE_VALUE = YVY552SC;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
@@ -493,7 +701,7 @@
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
@@ -540,7 +748,7 @@
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.0;
@@ -570,7 +778,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -600,7 +808,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -634,7 +842,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "VerkéierWidgets/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -667,7 +875,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "VerkéierWidgets/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -687,6 +895,149 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E8B0B6EC30C9C15100F7F225 /* Debug configuration for PBXNativeTarget "VerkeierWatch" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 62FE86412FDDDDC400081C59 /* AppConfig.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "VerkéierWatch/VerkéierWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VerkéierWatch/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Verkéier";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Verkéier uses your location to show departures from stops near you.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.pedrocordeiro.Verkeier;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pedrocordeiro.Verkeier.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		E8B0B6ED30C9C15100F7F225 /* Release configuration for PBXNativeTarget "VerkeierWatch" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 62FE86412FDDDDC400081C59 /* AppConfig.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "VerkéierWatch/VerkéierWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VerkéierWatch/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Verkéier";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Verkéier uses your location to show departures from stops near you.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.pedrocordeiro.Verkeier;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pedrocordeiro.Verkeier.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		E8B0B70B30C9C16000F7F225 /* Debug configuration for PBXNativeTarget "VerkeierWatchWidgets" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 62FE86412FDDDDC400081C59 /* AppConfig.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "VerkéierWatchWidgets/VerkéierWatchWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VerkéierWatchWidgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Verkéier";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pedrocordeiro.Verkeier.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		E8B0B70C30C9C16000F7F225 /* Release configuration for PBXNativeTarget "VerkeierWatchWidgets" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 62FE86412FDDDDC400081C59 /* AppConfig.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "VerkéierWatchWidgets/VerkéierWatchWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VerkéierWatchWidgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Verkéier";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.pedrocordeiro.Verkeier.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
@@ -722,6 +1073,22 @@
 			buildConfigurations = (
 				000000000000000311000000 /* Debug configuration for PBXNativeTarget "VerkeierWidgets" */,
 				000000000000000312000000 /* Release configuration for PBXNativeTarget "VerkeierWidgets" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E8B0B6EE30C9C15100F7F225 /* Build configuration list for PBXNativeTarget "VerkeierWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8B0B6EC30C9C15100F7F225 /* Debug configuration for PBXNativeTarget "VerkeierWatch" */,
+				E8B0B6ED30C9C15100F7F225 /* Release configuration for PBXNativeTarget "VerkeierWatch" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E8B0B70D30C9C16000F7F225 /* Build configuration list for PBXNativeTarget "VerkeierWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8B0B70B30C9C16000F7F225 /* Debug configuration for PBXNativeTarget "VerkeierWatchWidgets" */,
+				E8B0B70C30C9C16000F7F225 /* Release configuration for PBXNativeTarget "VerkeierWatchWidgets" */,
 			);
 			defaultConfigurationName = Release;
 		};

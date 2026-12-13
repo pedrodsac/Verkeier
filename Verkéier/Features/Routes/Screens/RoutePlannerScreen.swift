@@ -66,7 +66,7 @@ struct RoutePlannerScreen: View {
                 origin: model.routeOrigin,
                 destination: model.routeDestination,
                 hasCurrentLocation: locationService.currentLocation != nil,
-                showRoutePlaceSearch: router.showRoutePlaceSearch,
+                showRoutePlaceSearch: { router.showRoutePlaceSearch($0) },
                 swapRouteEndpoints: router.swapRouteEndpoints
             )
 

@@ -209,7 +209,7 @@ struct TransferWalkTableCodecTests {
         }.sorted { $0.key < $1.key }
     }
 
-    static func manifest(version: String, sha: String, core: String = "core") -> RoutingDatasetManifest {
+    nonisolated static func manifest(version: String, sha: String, core: String = "core") -> RoutingDatasetManifest {
         .init(schemaVersion: 1, region: "luxembourg", datasetVersion: version,
               routingEngine: .init(valhallaMobileVersion: RoutingDatasetManager.valhallaMobileVersion, valhallaCoreCommit: core),
               artifact: .init(url: URL(string: "https://example.invalid/tiles.tar")!, sizeBytes: 1, sha256: sha),

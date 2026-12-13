@@ -1,0 +1,105 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+
+    },
+    "+%lld" : {
+
+    },
+    "Add favourite stops in Verkéier on iPhone." : {
+
+    },
+    "Allow location in Settings to see stops near you." : {
+
+    },
+    "Cancelled" : {
+
+    },
+    "Connection at risk" : {
+
+    },
+    "Directions" : {
+
+    },
+    "Favourites" : {
+
+    },
+    "Finding stops" : {
+
+    },
+    "Loading" : {
+
+    },
+    "Nearby" : {
+
+    },
+    "No departures" : {
+
+    },
+    "No stops within walking distance." : {
+
+    },
+    "Nothing leaves here in the next two hours." : {
+
+    },
+    "Now" : {
+
+    },
+    "Open Verkéier on iPhone to bring over your favourites." : {
+
+    },
+    "Open Verkéier on iPhone to update" : {
+
+    },
+    "P.%@" : {
+      "comment" : "A departure's platform, abbreviated to fit a watch row; French uses Q. for quai.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q.%@"
+          }
+        }
+      }
+    },
+    "Route ended" : {
+
+    },
+    "Shows the whole route" : {
+
+    },
+    "Tap to try again" : {
+
+    },
+    "Timetable times" : {
+
+    },
+    "To %@" : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Verkéier" : {
+
+    },
+    "min" : {
+
+    },
+    "–" : {
+
+    }
+  },
+  "version" : "1.0"
+}

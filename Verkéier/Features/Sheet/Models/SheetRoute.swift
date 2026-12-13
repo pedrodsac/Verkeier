@@ -6,7 +6,7 @@ enum SheetRoute: Hashable {
     case stopGroup
     case stopDetail(Stop)
     case directionsForPreset(String)
-    case routePlaceSearch(RouteEndpoint)
+    case routePlaceSearch(RouteEndpoint, query: String = "")
     /// Nearby stops to pick a route destination from.
     case nearbyDestinations
     case routeTimeline(String)
@@ -34,7 +34,7 @@ enum SheetRoute: Hashable {
             stop.displayName
         case .directionsForPreset:
             "Directions"
-        case let .routePlaceSearch(endpoint):
+        case let .routePlaceSearch(endpoint, _):
             endpoint.searchTitle
         case .nearbyDestinations:
             "Nearby Stops"

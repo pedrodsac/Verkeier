@@ -29,18 +29,6 @@ final class SearchModel {
         recentStops = store.recordRecentStop(stop)
     }
 
-    func searchStops(using gtfsService: any GTFSService) async {
-        let query = searchQuery
-        async let mapKitLookup = Self.mapKitStops(matching: query)
-        async let gtfsLookup = gtfsService.searchStops(query: query)
-
-        // A newer keystroke may have superseded this query while MapKit ran.
-        guard query == searchQuery else { return }
-        let staticStops = await gtfsLookup
-        let mapStops = await mapKitLookup
-        searchResults = (staticStops + mapStops).deduplicatedByExactName()
-    }
-
     /// Searches stops and places, showing the stops without waiting for the
     /// slower place lookup.
     func search(using gtfsService: any GTFSService, places placeSearchService: any PlaceSearchService) async {
@@ -85,15 +73,32 @@ final class SearchModel {
         }
     }
 
-    /// The single stop a spoken or typed place name clearly refers to: the only
-    /// exact name match, or the only result.
-    func confidentMatch(for name: String) -> Stop? {
-        let normalizedName = name.normalizedForSearch
-        let exactMatches = searchResults.filter { $0.name.normalizedForSearch == normalizedName }
-        if exactMatches.count == 1 {
-            return exactMatches[0]
+    /// Looks up a spoken or typed place name without changing what search shows.
+    /// Returns nothing when it is unclear which place was meant.
+    func place(named name: String, using gtfsService: any GTFSService) async -> Stop? {
+        async let mapKitLookup = Self.mapKitStops(matching: name)
+        let stops = await gtfsService.searchStops(query: name)
+        return await Self.confidentMatch(for: name, in: (stops + mapKitLookup).deduplicatedByExactName())
+    }
+
+    /// The one place among `results` with exactly this name, or the only result.
+    static func confidentMatch(for name: String, in results: [Stop]) -> Stop? {
+        let name = name.normalizedForSearch
+        let named = results.filter { stop in
+            [stop.name, stop.displayName, stop.fullName].contains { $0.normalizedForSearch == name }
         }
-        return searchResults.count == 1 ? searchResults[0] : nil
+        guard let first = named.first else {
+            return results.count == 1 ? results[0] : nil
+        }
+        // A bus stop and a tram stop side by side often share their name.
+        return named.allSatisfy { first.location.isBeside($0.location) } ? first : nil
+    }
+}
+
+private extension LocationPoint {
+    func isBeside(_ other: LocationPoint) -> Bool {
+        let here = CLLocation(latitude: latitude, longitude: longitude)
+        return here.distance(from: CLLocation(latitude: other.latitude, longitude: other.longitude)) < 400
     }
 }
 
@@ -118,7 +123,7 @@ extension SearchModel {
     }
 
     static func mapKitStop(from item: MKMapItem) -> Stop? {
-        let coordinate = item.location.coordinate
+        let coordinate = item.coordinate
         guard CLLocationCoordinate2DIsValid(coordinate),
             coordinate.latitude != 0 || coordinate.longitude != 0
         else { return nil }

@@ -1,38 +1,43 @@
+import AppIntents
 import CoreSpotlight
-import UniformTypeIdentifiers
+import Foundation
 
-/// Indexes favourite stops into the on-device CoreSpotlight index so riders can
-/// search a saved stop from iOS Spotlight and deep-link straight to its detail.
-///
-/// Items use the `stop.<id>` unique identifier and a shared domain identifier so
-/// the whole set can be cleared in one call when the last favourite is removed.
+/// Keeps the favourite stops in Spotlight. Each is indexed as its App Intents
+/// entity, so Siri can use it too and tapping it runs ``OpenStopIntent``.
+@MainActor
 enum FavouriteStopSpotlightIndexer {
-    static let domainIdentifier = "lu.verkeier.favouritestop"
+    /// Older releases indexed plain items under this domain.
+    private static let legacyDomainIdentifier = "lu.verkeier.favouritestop"
+    private static let indexedIDsKey = "SpotlightIndexedStopIDs"
+    private static var update: Task<Void, Never>?
 
-    static func index(_ stops: [Stop]) {
-        let items = stops.map { stop -> CSSearchableItem in
-            let attrs = CSSearchableItemAttributeSet(contentType: .item)
-            attrs.title = stop.displayName
-            attrs.contentDescription = [
-                stop.locality,
-                stop.modes.map(\.displayName).joined(separator: ", "),
-            ]
-            .compactMap(\.self)
-            .filter { !$0.isEmpty }
-            .joined(separator: " · ")
-            attrs.keywords = [stop.name, stop.locality].compactMap(\.self)
-            return CSSearchableItem(
-                uniqueIdentifier: "stop.\(stop.id)",
-                domainIdentifier: domainIdentifier,
-                attributeSet: attrs
-            )
+    /// Replaces the indexed favourites with `stops`. Updates run one at a time.
+    /// Entities can be indexed from iOS 18; earlier releases keep no favourites in Spotlight.
+    static func index(_ stops: [FavouriteStopEntity], defaults: UserDefaults = .standard) {
+        guard #available(iOS 18.0, *) else { return }
+        let previous = update
+        update = Task {
+            await previous?.value
+            let index = CSSearchableIndex.default()
+            let indexedIDs = defaults.stringArray(forKey: indexedIDsKey)
+            if indexedIDs == nil {
+                try? await index.deleteSearchableItems(withDomainIdentifiers: [legacyDomainIdentifier])
+            }
+            let removed = removedIDs(indexed: indexedIDs ?? [], current: stops.map(\.id))
+            do {
+                if !removed.isEmpty {
+                    try await index.deleteAppEntities(identifiedBy: removed, ofType: FavouriteStopEntity.self)
+                }
+                try await index.indexAppEntities(stops)
+                defaults.set(stops.map(\.id), forKey: indexedIDsKey)
+            } catch {
+                // Kept as they were, so the next change tries again.
+            }
         }
-        CSSearchableIndex.default().indexSearchableItems(items) { _ in }
     }
 
-    static func removeAll() {
-        CSSearchableIndex.default().deleteSearchableItems(
-            withDomainIdentifiers: [domainIdentifier]
-        ) { _ in }
+    static func removedIDs(indexed: [String], current: [String]) -> [String] {
+        let current = Set(current)
+        return indexed.filter { !current.contains($0) }
     }
 }

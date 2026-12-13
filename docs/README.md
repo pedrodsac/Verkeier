@@ -27,6 +27,7 @@
 | Stored transfer walks and the launch route-preparation screen | `TRANSFER_WALKS.md` |
 | UI lag, launch work and map update performance | `UI_PERFORMANCE.md` |
 | Route trace appearance, stop labels, and map shields | `MAP_TRACE_DESIGN.md` |
+| Siri, Shortcuts, Control Center, Spotlight, widgets and Live Activities | `APPLE_INTEGRATION.md` |
 | Calendar-based "time to leave" notifications with live data (phases 1–3 built) | `CALENDAR_COMMUTE_REMINDERS.md` |
 
 ## Two-read orientation
@@ -48,6 +49,7 @@ docs/
 ├── DATA_SOURCES.md                                ← ATP, GTFS, AVL contract details
 ├── GTFS_AUTO_UPDATE_PLAN.md                       ← GTFS update pipeline spec
 ├── FEATURE_ROADMAP.md                             ← comprehensive feature checklist
+├── APPLE_INTEGRATION.md                           ← Siri, Shortcuts, controls, widgets, Live Activities
 ├── CALENDAR_COMMUTE_REMINDERS.md                  ← calendar "time to leave" reminders
 ├── ROUTE_QUALITY_IMPLEMENTATION_PLAN.md          ← route quality design notes
 ├── ROUTING_FAILURE_PREVENTION_PLAN.md            ← current safeguards, gaps and 49-case regression plan

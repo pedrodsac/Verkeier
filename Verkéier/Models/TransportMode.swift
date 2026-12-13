@@ -16,7 +16,7 @@ enum TransportMode: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     /// Localized, human-readable name for the mode.
-    var displayName: String {
+    nonisolated var displayName: String {
         switch self {
         case .train: "Train"
         case .tram: "Tram"

@@ -29,7 +29,7 @@ struct NearbyDestinationsScreen: View {
         }
         .navigationTitle("Nearby Stops")
         .toolbarTitleDisplayMode(.inline)
-        .toolbarVisibility(.visible, for: .navigationBar)
+        .toolbar(.visible, for: .navigationBar)
     }
 }
 

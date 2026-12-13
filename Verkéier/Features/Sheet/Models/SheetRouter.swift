@@ -23,22 +23,30 @@ final class SheetRouter {
     @ObservationIgnored var tripDetailMapDidFit = false
     /// The sheet height to restore when the expanded active route collapses.
     @ObservationIgnored var activeRouteReturnDetent: SheetDetent?
+    /// The stop a link or intent just asked for, as opposed to the rider.
+    @ObservationIgnored var stopOpenedFromLink: String?
 
     @ObservationIgnored let models: FeatureModels
     @ObservationIgnored let locationService: LocationService
     @ObservationIgnored private let routeService: any RouteService
     @ObservationIgnored let gtfsService: any GTFSService
+    @ObservationIgnored let knownStops: KnownStopStore
+    @ObservationIgnored let plannerStore: RoutePlannerStore
 
     init(
         models: FeatureModels,
         locationService: LocationService,
         routeService: any RouteService,
-        gtfsService: any GTFSService
+        gtfsService: any GTFSService,
+        knownStops: KnownStopStore = .shared,
+        plannerStore: RoutePlannerStore = .shared
     ) {
         self.models = models
         self.locationService = locationService
         self.routeService = routeService
         self.gtfsService = gtfsService
+        self.knownStops = knownStops
+        self.plannerStore = plannerStore
     }
 
     var activePath: [SheetRoute] {
@@ -92,10 +100,10 @@ extension SheetRouter {
         show([.alerts], detent: .expanded)
     }
 
-    func showRoutePlaceSearch(_ endpoint: RouteEndpoint) {
+    func showRoutePlaceSearch(_ endpoint: RouteEndpoint, query: String = "") {
         animate {
             selectedTab = .plan
-            planPath.append(.routePlaceSearch(endpoint))
+            planPath.append(.routePlaceSearch(endpoint, query: query))
             detent = .expanded
         }
     }
@@ -157,10 +165,13 @@ extension SheetRouter {
             let cameFromLineDetail =
                 if case .lineDetail = previous.last { true } else { false }
             selectStop(stop, preservingLineDetail: cameFromLineDetail)
+            if stopOpenedFromLink != stop.id { IntentDonations.didOpen(stop) }
+            stopOpenedFromLink = nil
             Task { await models.map.loadGTFSMapStops(using: gtfsService) }
 
         case let .directionsForPreset(presetID):
             applyCommutePreset(presetID)
+            IntentDonations.didPlan(commuteWithID: presetID, from: models.routePlanner.commutePresets)
             calculateRoute()
 
         case let .routeTimeline(optionID):
@@ -183,7 +194,7 @@ extension SheetRouter {
     func selectStop(_ stop: Stop, preservingLineDetail: Bool = false) {
         models.map.clearStopGroup()
         models.stopDetail.select(stop)
-        models.search.recordRecentStop(stop)
+        models.search.recordRecentStop(stop, using: plannerStore)
         models.routePlanner.planToSelectedStop(stop)
         if !preservingLineDetail {
             models.lineDetail.clearLineDetail()
@@ -236,18 +247,18 @@ extension SheetRouter {
     }
 
     func selectRouteOrigin(_ place: RoutePlace?) {
-        models.routePlanner.selectRouteOrigin(place)
+        models.routePlanner.selectRouteOrigin(place, using: plannerStore)
     }
 
     func selectRouteDestination(_ place: RoutePlace) {
-        models.routePlanner.selectRouteDestination(place)
+        models.routePlanner.selectRouteDestination(place, using: plannerStore)
         if let stop = knownStop(for: place) {
             models.stopDetail.selectedStop = stop
         }
     }
 
     func applyCommutePreset(_ presetID: String) {
-        models.routePlanner.applyCommutePreset(presetID)
+        models.routePlanner.applyCommutePreset(presetID, using: plannerStore)
         if let destination = models.routePlanner.routeDestination,
             let stop = knownStop(for: destination)
         {
@@ -257,6 +268,7 @@ extension SheetRouter {
 
     func applyAndCalculatePreset(_ presetID: String) {
         applyCommutePreset(presetID)
+        IntentDonations.didPlan(commuteWithID: presetID, from: models.routePlanner.commutePresets)
         calculateRoute()
     }
 

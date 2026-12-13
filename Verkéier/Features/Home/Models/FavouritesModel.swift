@@ -206,7 +206,30 @@ extension FavouritesModel {
         favourite.replaceStop(with: newStop)
         removeBoard(forStopID: stopID)
         saveChanges(in: context)
+        // `@Query` arrays keep the same model objects when one is edited, so
+        // observers of them miss the change; publish the new stops directly.
+        let descriptor = FetchDescriptor<PersistedFavouriteStop>(sortBy: PersistedFavouriteStop.displayOrder)
+        if let saved = try? context.fetch(descriptor) {
+            savedFavouritesDidChange(saved.map(\.stop), in: context)
+        }
         return true
+    }
+
+    /// Changes a favourite's stop like ``replaceStop(ofFavouriteWithStopID:with:in:)``,
+    /// first adding the ATP station identifier a timetable search result lacks,
+    /// so the favourite keeps live departures. The board refresh restarts on
+    /// its own because the favourite stop IDs change.
+    func replaceStop(
+        ofFavouriteWithStopID stopID: String,
+        with newStop: Stop,
+        in context: ModelContext,
+        using liveTransitService: any LiveTransitService,
+        gtfsService: any GTFSService
+    ) async -> Bool {
+        guard newStop.id != stopID else { return true }
+        guard !favouriteStopIDs.contains(newStop.id) else { return false }
+        let liveStop = await liveTransitService.liveMatchedStop(for: newStop)
+        return replaceStop(ofFavouriteWithStopID: stopID, with: liveStop, in: context)
     }
 
     /// Stores `stopIDs` as the favourites' order. Favourites missing from the
@@ -230,16 +253,11 @@ extension FavouritesModel {
         replacementSearchResults = results
     }
 
-    /// Mirrors the saved favourites to App Intents and Spotlight.
+    /// Mirrors the saved favourites to widgets, App Intents and Spotlight.
     private func mirrorForIntents(in context: ModelContext) {
         let descriptor = FetchDescriptor<PersistedFavouriteStop>(sortBy: PersistedFavouriteStop.displayOrder)
         let favourites = (try? context.fetch(descriptor)) ?? []
-        FavouriteStopEntityStore.save(favourites: favourites)
-        if favourites.isEmpty {
-            FavouriteStopSpotlightIndexer.removeAll()
-        } else {
-            FavouriteStopSpotlightIndexer.index(favourites.map(\.stop))
-        }
+        FavouriteStopMirror.update(favourites)
     }
 
     private func saveChanges(in context: ModelContext) {

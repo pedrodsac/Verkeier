@@ -114,7 +114,7 @@ final class RootModel {
         defer { background.end() }
         do {
             try await service.optimise { [weak self] progress in
-                Task { @MainActor in self?.apply(progress) }
+                Task { @MainActor [weak self] in self?.apply(progress) }
             }
             phase = .idle
         } catch is CancellationError {
@@ -152,6 +152,11 @@ final class RootModel {
 
     func forwardSpotlight(_ activity: NSUserActivity) {
         guard let handoff = TransitIntentHandoff(spotlightActivity: activity) else { return }
+        TransitIntentHandoff.save(handoff, store: handoffStore)
+    }
+
+    func forwardStop(_ activity: NSUserActivity) {
+        guard let handoff = StopUserActivity.handoff(from: activity) else { return }
         TransitIntentHandoff.save(handoff, store: handoffStore)
     }
 }

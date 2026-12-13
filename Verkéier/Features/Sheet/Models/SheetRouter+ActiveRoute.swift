@@ -22,6 +22,13 @@ extension SheetRouter {
             startedAt: activeRoute.now(),
             lastRefreshedAt: planner.routeRealtimeUpdatedAt ?? planner.routeLastCalculatedAt
         )
+        await start(route, liveActivityManager: liveActivityManager)
+    }
+
+    /// Pins a route and starts its Live Activity, replacing any route under way.
+    /// Also used for routes started from Apple Watch, with the app in the background.
+    func start(_ route: ActiveRoute, liveActivityManager: LiveActivityManager) async {
+        let activeRoute = models.activeRoute
         activeRouteReturnDetent = nil
         animate {
             activeRoute.start(route)

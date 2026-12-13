@@ -34,6 +34,9 @@ struct StopDetailScreen: View {
         }
         .listStyle(.plain)
         .navigationTitle(stop.displayName)
+        .userActivity(StopUserActivity.type, element: model.selectedStop) { stop, activity in
+            StopUserActivity.describe(stop, in: activity)
+        }
         .toolbarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .sheet(item: $favouriteCustomization) { draft in
@@ -269,7 +272,11 @@ private extension StopDetailScreen {
 
     func startTracking(_ departure: Departure) {
         guard let selectedStop = model.selectedStop else { return }
-        Task { await liveActivityManager.startTracking(departure: departure, stop: selectedStop) }
+        Task {
+            if await liveActivityManager.startTracking(departure: departure, stop: selectedStop) {
+                IntentDonations.didTrackDeparture(from: selectedStop)
+            }
+        }
     }
 
     func stopTrackingDeparture() {

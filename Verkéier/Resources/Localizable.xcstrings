@@ -57,35 +57,6 @@
         }
       }
     },
-    "—" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        }
-      }
-    },
     "%@" : {
       "localizations" : {
         "de" : {
@@ -110,6 +81,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@"
+          }
+        }
+      }
+    },
+    "%@ to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nach %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vers %2$@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ op %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ para %2$@"
+          }
+        }
+      }
+    },
+    "%@ · Platform %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Bahnsteig %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Platform %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Quai %2$@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Perrong %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Plataforma %2$@"
           }
         }
       }
@@ -210,6 +249,259 @@
         }
       }
     },
+    "%lld commutes" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Pendelstrecke"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Pendelstrecken"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commutes"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld trajet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld trajets"
+                }
+              }
+            }
+          }
+        },
+        "lb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Pendlerroute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Pendlerrouten"
+                }
+              }
+            }
+          }
+        },
+        "pt" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld deslocação"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld deslocações"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld departures" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Abfahrt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Abfahrten"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld departure"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld departures"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld départ"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld départs"
+                }
+              }
+            }
+          }
+        },
+        "lb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Depart"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Departuren"
+                }
+              }
+            }
+          }
+        },
+        "pt" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld partida"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld partidas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld hours" : {
+
+    },
+    "%lld min" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld min before" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Min. vorher"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld min avant"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Min. virdrun"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld min antes"
+          }
+        }
+      }
+    },
+    "%lld min before leaving" : {
+
+    },
+    "%lld min early" : {
+
+    },
     "%lld min · %@" : {
       "localizations" : {
         "de" : {
@@ -244,30 +536,124 @@
         }
       }
     },
-    "%lld min before" : {
+    "%lld more in Verkéier" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld Min. vorher"
+            "value" : "%lld weitere in Verkéier"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld min avant"
+            "value" : "%lld de plus dans Verkéier"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld Min. virdrun"
+            "value" : "Nach %lld a Verkéier"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld min antes"
+            "value" : "Mais %lld no Verkéier"
+          }
+        }
+      }
+    },
+    "%lld stops" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Haltestelle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Haltestellen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stop"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stops"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld arrêt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld arrêts"
+                }
+              }
+            }
+          }
+        },
+        "lb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Arrêt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Arrêten"
+                }
+              }
+            }
+          }
+        },
+        "pt" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld paragem"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld paragens"
+                }
+              }
+            }
           }
         }
       }
@@ -296,92 +682,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld m"
-          }
-        }
-      }
-    },
-    "© OpenStreetMap contributors · ODbL" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "© OpenStreetMap-Mitwirkende · ODbL"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "© Contributeurs OpenStreetMap · ODbL"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "© OpenStreetMap-Mataarbechter · ODbL"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "© Colaboradores do OpenStreetMap · ODbL"
-          }
-        }
-      }
-    },
-    "✓ Live updates" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Live-Updates"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Mises à jour en direct"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Live-Updates"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Atualizações em tempo real"
-          }
-        }
-      }
-    },
-    "✓ Timetable only" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Nur Fahrplan"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Horaires uniquement"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Nëmme Fuerplang"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Apenas horários"
           }
         }
       }
@@ -442,6 +742,35 @@
         }
       }
     },
+    "API" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "de" : {
@@ -497,6 +826,9 @@
           }
         }
       }
+    },
+    "Active route" : {
+
     },
     "Add departure reminder" : {
       "localizations" : {
@@ -555,6 +887,37 @@
         }
       }
     },
+    "Alerts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnungen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisos"
+          }
+        }
+      }
+    },
+    "Alerts unavailable" : {
+
+    },
     "Alighting stop" : {
       "localizations" : {
         "de" : {
@@ -611,37 +974,20 @@
         }
       }
     },
-    "Already a favourite" : {
+    "Allow Location Access" : {
 
     },
-    "API" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        }
-      }
+    "Allow full calendar access in Settings to get reminders." : {
+
+    },
+    "Allow location access in Settings so Verkéier knows where you leave from." : {
+
+    },
+    "Allow notifications in Settings to get reminders." : {
+
+    },
+    "Already a favourite" : {
+
     },
     "App" : {
       "localizations" : {
@@ -762,6 +1108,9 @@
         }
       }
     },
+    "Arrive Early" : {
+
+    },
     "Arrive by %@" : {
       "localizations" : {
         "de" : {
@@ -814,6 +1163,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chegar até…"
+          }
+        }
+      }
+    },
+    "Ask Siri for departures, or add Verkéier to Control Center, the Lock Screen or the Action button." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage Siri nach Abfahrten oder füge Verkéier zum Kontrollzentrum, zum Sperrbildschirm oder zur Aktionstaste hinzu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandez les départs à Siri ou ajoutez Verkéier au centre de contrôle, à l’écran verrouillé ou au bouton Action."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fro Siri no Departuren oder setz Verkéier an d’Kontrollzentrum, op de Spärbildschierm oder op den Aktiounsknäppchen."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunte à Siri pelas partidas ou adicione o Verkéier à Central de controlo, ao ecrã bloqueado ou ao botão de ação."
           }
         }
       }
@@ -1018,6 +1395,12 @@
         }
       }
     },
+    "Calendar Events" : {
+
+    },
+    "Calendars" : {
+
+    },
     "Cancel" : {
       "localizations" : {
         "de" : {
@@ -1102,6 +1485,9 @@
         }
       }
     },
+    "Change Stop" : {
+
+    },
     "Change departure reminder" : {
       "localizations" : {
         "de" : {
@@ -1133,10 +1519,10 @@
     "Change stop" : {
 
     },
-    "Change Stop" : {
+    "Changes the stop for this favourite" : {
 
     },
-    "Changes the stop for this favourite" : {
+    "Changing stop" : {
 
     },
     "Check for GTFS update" : {
@@ -1228,6 +1614,9 @@
         }
       }
     },
+    "Choose “Always” for Location in Settings so Verkéier can update reminders when you move." : {
+
+    },
     "Collapsed" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1309,6 +1698,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cor"
+          }
+        }
+      }
+    },
+    "Commute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendelstrecke"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajet"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendlerroute"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslocação"
           }
         }
       }
@@ -1498,6 +1915,35 @@
         }
       }
     },
+    "Data Status" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenstatus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État des données"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donnéeëstatus"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado dos dados"
+          }
+        }
+      }
+    },
     "Data sources" : {
       "localizations" : {
         "de" : {
@@ -1526,31 +1972,30 @@
         }
       }
     },
-    "Data Status" : {
-      "extractionState" : "stale",
+    "Delay in Minutes" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datenstatus"
+            "value" : "Verspätung in Minuten"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "État des données"
+            "value" : "Retard en minutes"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donnéeëstatus"
+            "value" : "Verspéidung a Minutten"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estado dos dados"
+            "value" : "Atraso em minutos"
           }
         }
       }
@@ -1663,6 +2108,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar dados locais?"
+          }
+        }
+      }
+    },
+    "Departure" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Départ"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depart"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partida"
+          }
+        }
+      }
+    },
+    "Departure Time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrtszeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure de départ"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departszäit"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora de partida"
           }
         }
       }
@@ -1842,34 +2343,6 @@
         }
       }
     },
-    "Disruption affects this leg" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Störung betrifft diesen Abschnitt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La perturbation affecte cette portion"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "D’Stéierung betrëfft dësen Deel vun der Rees"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A perturbação afeta este segmento"
-          }
-        }
-      }
-    },
     "Disruption Impact" : {
       "localizations" : {
         "de" : {
@@ -1894,6 +2367,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impacto da perturbação"
+          }
+        }
+      }
+    },
+    "Disruption affects this leg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Störung betrifft diesen Abschnitt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La perturbation affecte cette portion"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’Stéierung betrëfft dësen Deel vun der Rees"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A perturbação afeta este segmento"
           }
         }
       }
@@ -2020,6 +2521,71 @@
           }
         }
       }
+    },
+    "End" : {
+
+    },
+    "End Route" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route beenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer l’itinéraire"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route ofschléissen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar rota"
+          }
+        }
+      }
+    },
+    "End route" : {
+
+    },
+    "Ends the route you started and removes its Live Activity." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet die gestartete Route und entfernt ihre Live-Aktivität."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine l’itinéraire en cours et retire son activité en direct."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schléisst déi gestarte Route of an hëlt hir Live-Aktivitéit ewech."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina a rota iniciada e remove a respetiva Atividade em tempo real."
+          }
+        }
+      }
+    },
+    "Events Within" : {
+
     },
     "Expanded" : {
       "extractionState" : "stale",
@@ -2191,6 +2757,40 @@
         }
       }
     },
+    "Finding your location to plan from where you are." : {
+
+    },
+    "Follows the next departure from a stop on the Lock Screen and in the Dynamic Island." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgt die nächste Abfahrt einer Haltestelle auf dem Sperrbildschirm und in der Dynamic Island."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suit le prochain départ d’un arrêt sur l’écran verrouillé et dans la Dynamic Island."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegt den nächsten Depart vun engem Arrêt um Spärbildschierm an an der Dynamic Island."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanha a próxima partida de uma paragem no ecrã bloqueado e na Dynamic Island."
+          }
+        }
+      }
+    },
+    "For your next event with a place, Verkéier plans a public transport route that arrives in time and tells you when to leave, with live delays. Your calendar stays on this iPhone: only the event's location is used to plan the route." : {
+
+    },
     "From %@" : {
       "localizations" : {
         "de" : {
@@ -2228,30 +2828,30 @@
     "Funicular %lld min" : {
 
     },
-    "Get directions" : {
+    "Get Directions to Stop" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Route anzeigen"
+            "value" : "Route zur Haltestelle abrufen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obtenir l’itinéraire"
+            "value" : "Obtenir l’itinéraire vers un arrêt"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wee weisen"
+            "value" : "Wee bei en Arrêt ofruffen"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obter itinerário"
+            "value" : "Obter itinerário para paragem"
           }
         }
       }
@@ -2284,6 +2884,174 @@
         }
       }
     },
+    "Get Service Alerts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkehrsmeldungen abrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir les alertes de service"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicewarnungen ofruffen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obter avisos de serviço"
+          }
+        }
+      }
+    },
+    "Get directions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route anzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir l’itinéraire"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wee weisen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obter itinerário"
+          }
+        }
+      }
+    },
+    "Get directions to ${stop}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route nach ${stop} abrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir l’itinéraire vers ${stop}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wee op ${stop} ofruffen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obter itinerário para ${stop}"
+          }
+        }
+      }
+    },
+    "Get next departures from ${stop}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Abfahrten ab ${stop} abrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir les prochains départs de ${stop}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächst Departuren ofruffen: ${stop}"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obter próximas partidas de ${stop}"
+          }
+        }
+      }
+    },
+    "Gets the current disruptions and service messages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruft aktuelle Störungen und Verkehrsmeldungen ab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtient les perturbations et messages de service en cours."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifft déi aktuell Stéierungen a Servicemessagen of."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtém as perturbações e os avisos de serviço atuais."
+          }
+        }
+      }
+    },
+    "Gets the next departures from a stop, with live times when they are available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruft die nächsten Abfahrten einer Haltestelle ab, mit Echtzeitdaten, sofern verfügbar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtient les prochains départs d’un arrêt, en temps réel si possible."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifft déi nächst Departuren vun engem Arrêt of, mat Live-Zäite wa se verfügbar sinn."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtém as próximas partidas de uma paragem, em tempo real quando possível."
+          }
+        }
+      }
+    },
     "Getting routes ready" : {
       "localizations" : {
         "de" : {
@@ -2311,6 +3079,9 @@
           }
         }
       }
+    },
+    "Hides the route timeline" : {
+
     },
     "Home" : {
       "localizations" : {
@@ -2367,6 +3138,9 @@
           }
         }
       }
+    },
+    "Info" : {
+
     },
     "Information" : {
       "localizations" : {
@@ -2448,6 +3222,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragem intermédia"
+          }
+        }
+      }
+    },
+    "Is Cancelled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fällt aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Est annulé"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ass annuléiert"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está cancelada"
           }
         }
       }
@@ -2649,6 +3451,16 @@
         }
       }
     },
+    "Leave by %@ for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Leave by %1$@ for %2$@"
+          }
+        }
+      }
+    },
     "Leave now" : {
       "localizations" : {
         "de" : {
@@ -2733,6 +3545,226 @@
         }
       }
     },
+    "Line" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linie"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linn"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha"
+          }
+        }
+      }
+    },
+    "Line %@ to %@ at %@ is cancelled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linie %1$@ nach %2$@ um %3$@ fällt aus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Line %1$@ to %2$@ at %3$@ is cancelled."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligne %1$@ vers %2$@ de %3$@ est annulée."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’Linn %1$@ op %2$@ um %3$@ ass annuléiert."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linha %1$@ para %2$@ das %3$@ foi cancelada."
+          }
+        }
+      }
+    },
+    "Line %@ to %@ is leaving %@ now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linie %1$@ nach %2$@ fährt jetzt ab %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Line %1$@ to %2$@ is leaving %3$@ now."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligne %1$@ vers %2$@ part maintenant de %3$@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’Linn %1$@ op %2$@ fiert elo of, Arrêt %3$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linha %1$@ para %2$@ está a partir de %3$@."
+          }
+        }
+      }
+    },
+    "Line %@ to %@ leaves %@ at %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linie %1$@ nach %2$@ fährt um %4$@ ab %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Line %1$@ to %2$@ leaves %3$@ at %4$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligne %1$@ vers %2$@ part de %3$@ à %4$@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’Linn %1$@ op %2$@ fiert um %4$@ of, Arrêt %3$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linha %1$@ para %2$@ parte de %3$@ às %4$@."
+          }
+        }
+      }
+    },
+    "Line %@ to %@ leaves %@ in %@, at %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linie %1$@ nach %2$@ fährt in %4$@ ab %3$@, um %5$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Line %1$@ to %2$@ leaves %3$@ in %4$@, at %5$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligne %1$@ vers %2$@ part de %3$@ dans %4$@, à %5$@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’Linn %1$@ op %2$@ fiert an %4$@ of, um %5$@, Arrêt %3$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linha %1$@ para %2$@ parte de %3$@ dentro de %4$@, às %5$@."
+          }
+        }
+      }
+    },
+    "Live" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echtzeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En direct"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em tempo real"
+          }
+        }
+      }
+    },
+    "Live Activities are turned off for Verkéier. Turn them on in Settings to track departures." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Aktivitäten sind für Verkéier deaktiviert. Aktiviere sie in den Einstellungen, um Abfahrten zu verfolgen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les activités en direct sont désactivées pour Verkéier. Activez-les dans Réglages pour suivre les départs."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Aktivitéite si fir Verkéier ausgeschalt. Schalt se an den Astellungen un, fir Departuren ze verfollegen."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As Atividades em tempo real estão desativadas para o Verkéier. Ative-as nas Definições para acompanhar partidas."
+          }
+        }
+      }
+    },
     "Live Activity tracking %@ to %@" : {
       "localizations" : {
         "de" : {
@@ -2795,6 +3827,62 @@
         }
       }
     },
+    "Live times aren't available, so these are from the timetable." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echtzeitdaten sind nicht verfügbar, diese Zeiten stammen aus dem Fahrplan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le temps réel n’est pas disponible, ces heures viennent donc des horaires."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Zäite sinn net verfügbar, dës Zäite kommen aus dem Fuerplang."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há dados em tempo real, por isso estas horas são do horário previsto."
+          }
+        }
+      }
+    },
+    "Live times for %@ aren't available right now, so there is nothing to track." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für %@ sind gerade keine Echtzeitdaten verfügbar, daher gibt es nichts zu verfolgen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le temps réel n’est pas disponible pour %@, il n’y a donc rien à suivre."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fir %@ sinn elo keng Live-Zäite verfügbar, dofir gëtt et näischt ze verfollegen."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há dados em tempo real para %@ neste momento, por isso não há nada para acompanhar."
+          }
+        }
+      }
+    },
     "Live updates" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2851,6 +3939,9 @@
           }
         }
       }
+    },
+    "Loading alerts" : {
+
     },
     "Loading stops" : {
       "extractionState" : "stale",
@@ -3085,6 +4176,34 @@
     "My Location" : {
 
     },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numm"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        }
+      }
+    },
     "Name this trip so you can re-plan it in one tap. Use “Home → Work” for time-of-day commute suggestions." : {
       "localizations" : {
         "de" : {
@@ -3141,35 +4260,6 @@
         }
       }
     },
-    "Nearby stops" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen in der Nähe"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêts à proximité"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêten an der Géigend"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragens próximas"
-          }
-        }
-      }
-    },
     "Nearby Stops" : {
       "localizations" : {
         "de" : {
@@ -3199,6 +4289,7 @@
       }
     },
     "Nearby Suggestions" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3222,6 +4313,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sugestões próximas"
+          }
+        }
+      }
+    },
+    "Nearby stops" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen in der Nähe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêts à proximité"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêten an der Géigend"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragens próximas"
           }
         }
       }
@@ -3282,6 +4402,34 @@
         }
       }
     },
+    "Next departures from %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Abfahrten ab %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochains départs de %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächst Departuren: %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximas partidas de %@"
+          }
+        }
+      }
+    },
     "Night bus" : {
       "localizations" : {
         "de" : {
@@ -3310,7 +4458,13 @@
         }
       }
     },
+    "No AVL messages are available." : {
+
+    },
     "No Favourites" : {
+
+    },
+    "No current alerts" : {
 
     },
     "No matches" : {
@@ -3342,7 +4496,6 @@
       }
     },
     "No nearby stops" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3369,6 +4522,102 @@
           }
         }
       }
+    },
+    "No public transport route arrives in time for %@." : {
+
+    },
+    "No service alerts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verkehrsmeldungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune alerte de service"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keng Servicewarnungen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem avisos de serviço"
+          }
+        }
+      }
+    },
+    "No upcoming departures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine kommenden Abfahrten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun départ à venir"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keng nächst Departuren"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem próximas partidas"
+          }
+        }
+      }
+    },
+    "No upcoming events with a place you can reach by public transport." : {
+
+    },
+    "Notice" : {
+
+    },
+    "Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenant"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora"
+          }
+        }
+      }
+    },
+    "OK" : {
+
     },
     "Offline schedules" : {
       "localizations" : {
@@ -3398,9 +4647,6 @@
         }
       }
     },
-    "OK" : {
-
-    },
     "On time" : {
       "localizations" : {
         "de" : {
@@ -3429,7 +4675,91 @@
         }
       }
     },
-    "Open departures" : {
+    "Only departures of this line, such as 16 or T1." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Abfahrten dieser Linie, zum Beispiel 16 oder T1."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uniquement les départs de cette ligne, par exemple 16 ou T1."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nëmmen Departure vun dëser Linn, zum Beispill 16 oder T1."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apenas partidas desta linha, como 16 ou T1."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opmaachen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
+          }
+        }
+      }
+    },
+    "Open ${target}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${target} öffnen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir ${target}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${target} opmaachen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ${target}"
+          }
+        }
+      }
+    },
+    "Open Departures" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3485,33 +4815,36 @@
         }
       }
     },
-    "Open in Apple Maps" : {
+    "Open Screen" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Karten öffnen"
+            "value" : "Ansicht öffnen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir dans Plans"
+            "value" : "Ouvrir un écran"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An Apple Maps opmaachen"
+            "value" : "Usiicht opmaachen"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir no Mapas"
+            "value" : "Abrir ecrã"
           }
         }
       }
+    },
+    "Open Settings" : {
+
     },
     "Open Stop" : {
       "localizations" : {
@@ -3541,114 +4874,58 @@
         }
       }
     },
-    "Open Verkéier route planning for a destination." : {
+    "Open departures" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verkéier-Routenplanung für ein Ziel öffnen."
+            "value" : "Abfahrten öffnen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir la planification d’itinéraire Verkéier vers une destination."
+            "value" : "Ouvrir les départs"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verkéier-Routeplanung fir eng Destinatioun opmaachen."
+            "value" : "Departuren opmaachen"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir o planeamento de rotas do Verkéier para um destino."
+            "value" : "Abrir partidas"
           }
         }
       }
     },
-    "Open Verkéier to a saved favourite stop." : {
+    "Open in Apple Maps" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verkéier für eine gespeicherte Favoriten-Haltestelle öffnen."
+            "value" : "In Karten öffnen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir Verkéier vers un arrêt favori enregistré."
+            "value" : "Ouvrir dans Plans"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verkéier fir e gespäicherten Favoritten-Arrêt opmaachen."
+            "value" : "An Apple Maps opmaachen"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir o Verkéier para uma paragem favorita guardada."
-          }
-        }
-      }
-    },
-    "Open Verkéier to nearby public transport stops." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verkéier für nahegelegene ÖPNV-Haltestellen öffnen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir Verkéier vers les arrêts de transports publics à proximité."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verkéier fir ëffentlech Arrêten an der Géigend opmaachen."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir o Verkéier para paragens de transportes públicos próximas."
-          }
-        }
-      }
-    },
-    "Open Verkéier to track the next departure from a favourite stop." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verkéier öffnen, um die nächste Abfahrt einer Favoriten-Haltestelle zu verfolgen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir Verkéier pour suivre le prochain départ depuis un arrêt favori."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verkéier opmaachen, fir déi nächst Depart vun engem Favoritten-Arrêt ze verfollegen."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir o Verkéier para acompanhar a próxima partida de uma paragem favorita."
+            "value" : "Abrir no Mapas"
           }
         }
       }
@@ -3709,114 +4986,58 @@
         }
       }
     },
-    "Opening %@." : {
+    "Opens a screen in Verkéier." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ wird geöffnet."
+            "value" : "Öffnet eine Ansicht in Verkéier."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouverture de %1$@."
+            "value" : "Ouvre un écran de Verkéier."
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ gëtt opgemaach."
+            "value" : "Mécht eng Usiicht a Verkéier op."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A abrir %1$@."
+            "value" : "Abre um ecrã no Verkéier."
           }
         }
       }
     },
-    "Opening departure tracking." : {
+    "Opens a stop's departures in Verkéier." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abfahrtsverfolgung wird geöffnet."
+            "value" : "Öffnet die Abfahrten einer Haltestelle in Verkéier."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouverture du suivi des départs."
+            "value" : "Ouvre les départs d’un arrêt dans Verkéier."
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depart-Verfollegung gëtt opgemaach."
+            "value" : "Mécht d’Departure vun engem Arrêt a Verkéier op."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A abrir o acompanhamento de partidas."
-          }
-        }
-      }
-    },
-    "Opening nearby stops." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen in der Nähe werden geöffnet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouverture des arrêts à proximité."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêten an der Géigend ginn opgemaach."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A abrir paragens próximas."
-          }
-        }
-      }
-    },
-    "Opening route planning." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Routenplanung wird geöffnet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouverture de la planification d’itinéraire."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Routeplanung gëtt opgemaach."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A abrir o planeamento de rotas."
+            "value" : "Abre as partidas de uma paragem no Verkéier."
           }
         }
       }
@@ -3905,6 +5126,9 @@
         }
       }
     },
+    "Pins the route above the map and keeps its times live" : {
+
+    },
     "Places & Addresses" : {
       "localizations" : {
         "de" : {
@@ -3958,6 +5182,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planear"
+          }
+        }
+      }
+    },
+    "Plan ${commute}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${commute} planen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier ${commute}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${commute} plangen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planear ${commute}"
+          }
+        }
+      }
+    },
+    "Plan Commute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendelstrecke planen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier un trajet"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendlerroute plangen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planear deslocação"
+          }
+        }
+      }
+    },
+    "Plan Route" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route planen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier un itinéraire"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route plangen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planear rota"
+          }
+        }
+      }
+    },
+    "Plan a route to ${destinationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route nach ${destinationName} planen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier un itinéraire vers ${destinationName}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route op ${destinationName} plangen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planear rota para ${destinationName}"
           }
         }
       }
@@ -4018,34 +5354,6 @@
         }
       }
     },
-    "Plan Route" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route planen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planifier un itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route plangen"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planear rota"
-          }
-        }
-      }
-    },
     "Plan to %@" : {
       "localizations" : {
         "de" : {
@@ -4098,6 +5406,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planear para esta paragem"
+          }
+        }
+      }
+    },
+    "Plans a route for a commute you saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant eine Route für eine gespeicherte Pendelstrecke."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie l’itinéraire d’un trajet enregistré."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plangt eng gespäichert Pendlerroute."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeia uma rota para uma deslocação guardada."
+          }
+        }
+      }
+    },
+    "Plans a route from where you are to a place or address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant eine Route von deinem Standort zu einem Ort oder einer Adresse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un itinéraire de votre position vers un lieu ou une adresse."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plangt eng Route vun dengem Standuert bei eng Plaz oder Adress."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeia uma rota da sua localização até um local ou uma morada."
+          }
+        }
+      }
+    },
+    "Plans a route from where you are to a stop." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant eine Route von deinem Standort zu einer Haltestelle."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un itinéraire de votre position vers un arrêt."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plangt eng Route vun dengem Standuert bei en Arrêt."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeia uma rota da sua localização até uma paragem."
           }
         }
       }
@@ -4695,6 +6087,12 @@
         }
       }
     },
+    "Remind Me" : {
+
+    },
+    "Remind me when to leave" : {
+
+    },
     "Reminder" : {
       "localizations" : {
         "de" : {
@@ -4784,6 +6182,9 @@
           }
         }
       }
+    },
+    "Reminders are updated when you open Verkéier and, when iOS allows, in the background, so they show the latest delays." : {
+
     },
     "Remove favourite" : {
       "localizations" : {
@@ -4985,6 +6386,34 @@
         }
       }
     },
+    "Routes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraires"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas"
+          }
+        }
+      }
+    },
     "Run unavailable" : {
 
     },
@@ -5016,6 +6445,34 @@
         }
       }
     },
+    "Save Commute…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendelstrecke speichern …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le trajet…"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendlerroute späicheren…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar deslocação…"
+          }
+        }
+      }
+    },
     "Save a stop from its departures to see it here." : {
 
     },
@@ -5043,34 +6500,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar deslocação"
-          }
-        }
-      }
-    },
-    "Save Commute…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pendelstrecke speichern …"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer le trajet…"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pendlerroute späicheren…"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar deslocação…"
           }
         }
       }
@@ -5216,6 +6645,118 @@
         }
       }
     },
+    "Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansicht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usiicht"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecrã"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar"
+          }
+        }
+      }
+    },
+    "Search Stops and Places" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen und Orte suchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des arrêts et des lieux"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêten a Plaze sichen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar paragens e locais"
+          }
+        }
+      }
+    },
+    "Search for ${criteria}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach ${criteria} suchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher ${criteria}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ${criteria} sichen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar ${criteria}"
+          }
+        }
+      }
+    },
     "Search for a stop" : {
 
     },
@@ -5243,6 +6784,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquisar paragens"
+          }
+        }
+      }
+    },
+    "Searches Verkéier for a stop or place." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht in Verkéier nach einer Haltestelle oder einem Ort."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche un arrêt ou un lieu dans Verkéier."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicht a Verkéier no engem Arrêt oder enger Plaz."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisa uma paragem ou um local no Verkéier."
           }
         }
       }
@@ -5278,6 +6847,34 @@
     "Selected route" : {
 
     },
+    "Service Alerts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkehrsmeldungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes de service"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicewarnungen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisos de serviço"
+          }
+        }
+      }
+    },
     "Service alerts" : {
       "localizations" : {
         "de" : {
@@ -5306,9 +6903,6 @@
         }
       }
     },
-    "Service Alerts" : {
-
-    },
     "Settings" : {
       "localizations" : {
         "de" : {
@@ -5336,6 +6930,9 @@
           }
         }
       }
+    },
+    "Severe" : {
+
     },
     "Share next departures" : {
       "localizations" : {
@@ -5421,34 +7018,6 @@
         }
       }
     },
-    "Show the next departures for a favourite stop." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nächste Abfahrten für eine Favoriten-Haltestelle anzeigen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher les prochains départs d’un arrêt favori."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déi nächst Departuren fir e Favoritten-Arrêt weisen."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar as próximas partidas de uma paragem favorita."
-          }
-        }
-      }
-    },
     "Shows %@" : {
       "localizations" : {
         "de" : {
@@ -5504,6 +7073,77 @@
           }
         }
       }
+    },
+    "Shows less" : {
+
+    },
+    "Shows the full alert" : {
+
+    },
+    "Shows the route timeline" : {
+
+    },
+    "Shows the stops around you in Verkéier." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt Haltestellen in deiner Nähe in Verkéier."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche les arrêts autour de vous dans Verkéier."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weist d’Arrêten an denger Géigend a Verkéier."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra as paragens à sua volta no Verkéier."
+          }
+        }
+      }
+    },
+    "Siri and Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri und Kurzbefehle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri et Raccourcis"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri a Shortcuts"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri e Atalhos"
+          }
+        }
+      }
+    },
+    "Start route" : {
+
+    },
+    "Start this route instead" : {
+
     },
     "Start typing to search places and addresses." : {
       "localizations" : {
@@ -5651,30 +7291,30 @@
         }
       }
     },
-    "Stop details unavailable" : {
+    "Stop ID" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haltestellendetails nicht verfügbar"
+            "value" : "Haltestellen-ID"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Détails de l’arrêt indisponibles"
+            "value" : "Identifiant de l’arrêt"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêtdetailer net verfügbar"
+            "value" : "Arrêts-ID"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detalhes da paragem indisponíveis"
+            "value" : "ID da paragem"
           }
         }
       }
@@ -5738,6 +7378,62 @@
         }
       }
     },
+    "Stop Tracking Departure" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgung der Abfahrt beenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter le suivi du départ"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegung vum Depart stoppen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de acompanhar partida"
+          }
+        }
+      }
+    },
+    "Stop details unavailable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellendetails nicht verfügbar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détails de l’arrêt indisponibles"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêtdetailer net verfügbar"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes da paragem indisponíveis"
+          }
+        }
+      }
+    },
     "Stop tracking departure" : {
       "localizations" : {
         "de" : {
@@ -5796,6 +7492,34 @@
     },
     "Stops at this location" : {
 
+    },
+    "Stops tracking a departure and removes its Live Activity." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet die Verfolgung einer Abfahrt und entfernt ihre Live-Aktivität."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrête le suivi d’un départ et retire son activité en direct."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppt d’Verfollegung vun engem Depart an hëlt seng Live-Aktivitéit ewech."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixa de acompanhar uma partida e remove a respetiva Atividade em tempo real."
+          }
+        }
+      }
     },
     "Stops unavailable" : {
       "extractionState" : "stale",
@@ -5914,6 +7638,34 @@
     "That stop is already one of your favourites." : {
 
     },
+    "That's %@ late." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sind %@ Verspätung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soit %@ de retard."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verspéidung: %@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem %@ de atraso."
+          }
+        }
+      }
+    },
     "The dashed line connects stops. The exact route path is unavailable." : {
       "localizations" : {
         "de" : {
@@ -5966,6 +7718,186 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tema"
+          }
+        }
+      }
+    },
+    "Then line %@ to %@ at %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danach Linie %1$@ nach %2$@ um %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Then line %1$@ to %2$@ at %3$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puis la ligne %1$@ vers %2$@ à %3$@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duerno d’Linn %1$@ op %2$@ um %3$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois, a linha %1$@ para %2$@ às %3$@."
+          }
+        }
+      }
+    },
+    "There are %lld service alerts. The first is: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt %1$lld Verkehrsmeldungen. Die erste lautet: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "There are %1$lld service alerts. The first is: %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il y a %1$lld alertes de service. La première : %2$@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et ginn %1$lld Servicewarnungen. Déi éischt ass: %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há %1$lld avisos de serviço. O primeiro é: %2$@"
+          }
+        }
+      }
+    },
+    "There are no service alerts right now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurzeit gibt es keine Verkehrsmeldungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a aucune alerte de service en ce moment."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Moment gëtt et keng Servicewarnungen."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De momento não há avisos de serviço."
+          }
+        }
+      }
+    },
+    "There are no upcoming departures from %@ to track." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab %@ gibt es keine kommenden Abfahrten zu verfolgen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a aucun départ à suivre depuis %@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et gëtt keen nächsten Depart fir ze verfollegen: %@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há próximas partidas de %@ para acompanhar."
+          }
+        }
+      }
+    },
+    "There are no upcoming departures from %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab %@ gibt es keine kommenden Abfahrten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a aucun départ à venir depuis %@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et ginn elo keng Departuren: %@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há próximas partidas de %@."
+          }
+        }
+      }
+    },
+    "There is one service alert. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt eine Verkehrsmeldung. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il y a une alerte de service. %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et gëtt eng Servicewarnung. %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há um aviso de serviço. %@"
           }
         }
       }
@@ -6029,6 +7961,34 @@
         }
       }
     },
+    "Timetable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fahrplan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horaires"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuerplang"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horário"
+          }
+        }
+      }
+    },
     "Timetable only" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6058,33 +8018,64 @@
         }
       }
     },
-    "To: %@" : {
+    "Timetable still downloading. Reminders start once it is ready." : {
 
     },
-    "Track departure" : {
+    "To %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abfahrt verfolgen"
+            "value" : "Nach %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suivre le départ"
+            "value" : "Vers %@"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depart verfollegen"
+            "value" : "Op %@"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acompanhar partida"
+            "value" : "Para %@"
+          }
+        }
+      }
+    },
+    "To: %@" : {
+
+    },
+    "Town" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ort"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localité"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uertschaft"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localidade"
           }
         }
       }
@@ -6117,6 +8108,34 @@
         }
       }
     },
+    "Track Next" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhar"
+          }
+        }
+      }
+    },
     "Track Next Departure" : {
       "localizations" : {
         "de" : {
@@ -6141,6 +8160,152 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acompanhar próxima partida"
+          }
+        }
+      }
+    },
+    "Track departure" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrt verfolgen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre le départ"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depart verfollegen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhar partida"
+          }
+        }
+      }
+    },
+    "Track the next departure from ${stop}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Abfahrt ab ${stop} verfolgen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre le prochain départ de ${stop}"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächsten Depart verfollegen: ${stop}"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhar a próxima partida de ${stop}"
+          }
+        }
+      }
+    },
+    "Tracked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivi"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegt"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A acompanhar"
+          }
+        }
+      }
+    },
+    "Tracking started. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgung gestartet. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivi commencé. %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegung gestart. %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhamento iniciado. %@"
+          }
+        }
+      }
+    },
+    "Tracking started. Line %@ to %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfolgung gestartet. Linie %1$@ nach %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tracking started. Line %1$@ to %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivi commencé. Ligne %1$@ vers %2$@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfollegung gestart. Linn %1$@ op %2$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhamento iniciado. Linha %1$@ para %2$@."
           }
         }
       }
@@ -6173,34 +8338,6 @@
         }
       }
     },
-    "Tram stops" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Straßenbahnhaltestellen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêts de tramway"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tramarrêten"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragens de elétrico"
-          }
-        }
-      }
-    },
     "Tram T0" : {
       "localizations" : {
         "de" : {
@@ -6225,6 +8362,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elétrico T0"
+          }
+        }
+      }
+    },
+    "Tram stops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straßenbahnhaltestellen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêts de tramway"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tramarrêten"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragens de elétrico"
           }
         }
       }
@@ -6394,6 +8559,7 @@
       }
     },
     "Try another stop name." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6477,37 +8643,117 @@
         }
       }
     },
-    "vel’OH! %@, %@" : {
-      "extractionState" : "stale",
+    "Update When You Move" : {
+
+    },
+    "Verkéier couldn't load departures from %@. Check your connection and try again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
+            "value" : "Verkéier konnte die Abfahrten ab %@ nicht laden. Prüfe deine Verbindung und versuche es erneut."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
+            "value" : "Verkéier n’a pas pu charger les départs de %@. Vérifiez votre connexion et réessayez."
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
+            "value" : "Verkéier konnt d’Departuren net lueden: %@. Kuck deng Verbindung no a probéier nach eng Kéier."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
+            "value" : "O Verkéier não conseguiu carregar as partidas de %@. Verifique a ligação e tente novamente."
+          }
+        }
+      }
+    },
+    "Verkéier couldn't load service alerts. Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier konnte die Verkehrsmeldungen nicht laden. Prüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier n’a pas pu charger les alertes de service. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier konnt d’Servicewarnungen net lueden. Kuck deng Verbindung no a probéier nach eng Kéier."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Verkéier não conseguiu carregar os avisos de serviço. Verifique a ligação e tente novamente."
+          }
+        }
+      }
+    },
+    "Verkéier couldn't start tracking the departure." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier konnte die Verfolgung der Abfahrt nicht starten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier n’a pas pu démarrer le suivi du départ."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier konnt d’Verfollegung vum Depart net starten."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Verkéier não conseguiu começar a acompanhar a partida."
+          }
+        }
+      }
+    },
+    "Verkéier doesn't know that stop any more. Search for it in the app and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier kennt diese Haltestelle nicht mehr. Suche sie in der App und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier ne connaît plus cet arrêt. Recherchez-le dans l’app et réessayez."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkéier kennt dësen Arrêt net méi. Sich en an der App a probéier nach eng Kéier."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Verkéier já não reconhece essa paragem. Pesquise-a na app e tente novamente."
           }
         }
       }
@@ -6567,6 +8813,9 @@
           }
         }
       }
+    },
+    "Verkéier needs your location to know where you leave from." : {
+
     },
     "Version" : {
       "localizations" : {
@@ -6637,6 +8886,121 @@
         }
       }
     },
+    "Where do you want to go?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wohin möchtest du?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où voulez-vous aller ?"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wou wëlls de hin?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde quer ir?"
+          }
+        }
+      }
+    },
+    "Which commute?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Pendelstrecke?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel trajet ?"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wéi eng Pendlerroute?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que deslocação?"
+          }
+        }
+      }
+    },
+    "Which stop?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Haltestelle?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel arrêt ?"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wéi en Arrêt?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que paragem?"
+          }
+        }
+      }
+    },
+    "While a reminder is waiting, Verkéier replans from where you are each time you move about 500 m, even when the app is closed. This needs Always location." : {
+
+    },
+    "You have no saved commutes. Plan a route in Verkéier and save it as a commute first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast keine Pendelstrecke gespeichert. Plane zuerst eine Route in Verkéier und speichere sie als Pendelstrecke."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’avez aucun trajet enregistré. Planifiez d’abord un itinéraire dans Verkéier, puis enregistrez-le comme trajet."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hues keng Pendlerroute gespäichert. Plang fir d’éischt eng Route a Verkéier a späicher se als Pendlerroute."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não tem deslocações guardadas. Planeie primeiro uma rota no Verkéier e guarde-a como deslocação."
+          }
+        }
+      }
+    },
     "Your data" : {
       "localizations" : {
         "de" : {
@@ -6661,6 +9025,159 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os seus dados"
+          }
+        }
+      }
+    },
+    "vel’OH! %@, %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vel’OH! %1$@, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vel’OH! %1$@, %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vel’OH! %1$@, %2$@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vel’OH! %1$@, %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vel’OH! %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "© OpenStreetMap contributors · ODbL" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© OpenStreetMap-Mitwirkende · ODbL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© Contributeurs OpenStreetMap · ODbL"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© OpenStreetMap-Mataarbechter · ODbL"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© Colaboradores do OpenStreetMap · ODbL"
+          }
+        }
+      }
+    },
+    "·" : {
+
+    },
+    "—" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        }
+      }
+    },
+    "✓ Live updates" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Live-Updates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Mises à jour en direct"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Live-Updates"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Atualizações em tempo real"
+          }
+        }
+      }
+    },
+    "✓ Timetable only" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Nur Fahrplan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Horaires uniquement"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Nëmme Fuerplang"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✓ Apenas horários"
           }
         }
       }

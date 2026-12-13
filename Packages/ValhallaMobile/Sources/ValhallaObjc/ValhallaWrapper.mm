@@ -1,6 +1,10 @@
 #import "ValhallaWrapper.h"
 
+// Valhalla's own headers narrow integers; only their warnings are silenced.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wshorten-64-to-32"
 #import <include/main.h>
+#pragma clang diagnostic pop
 #import <Foundation/Foundation.h>
 
 namespace {

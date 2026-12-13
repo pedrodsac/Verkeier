@@ -6,10 +6,10 @@ import Testing
 @Suite("Routing optimisation decision")
 struct RoutingOptimisationDecisionTests {
     typealias Inputs = RoutingOptimisationInputs
-    static func header(_ graph: String, _ timetable: String?) -> TransferWalkTable.Header {
+    nonisolated static func header(_ graph: String, _ timetable: String?) -> TransferWalkTable.Header {
         .init(graphIdentity: graph, timetableIdentity: timetable, entryCount: 1)
     }
-    static func inputs(mode: TransferWalkMode = .on, active: String? = "G", pending: String? = nil, timetable: String? = "T",
+    nonisolated static func inputs(mode: TransferWalkMode = .on, active: String? = "G", pending: String? = nil, timetable: String? = "T",
                        header: TransferWalkTable.Header? = nil, blocked: Bool = false) -> Inputs {
         .init(mode: mode, activeGraph: active, pendingBundledGraph: pending, timetable: timetable, header: header, blockedByLedger: blocked)
     }

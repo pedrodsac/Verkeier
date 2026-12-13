@@ -5,18 +5,18 @@ import Testing
 
 @Suite("Transfer walk table builder", .serialized)
 struct TransferWalkTableBuilderTests {
-    static let dataset = RoutingDataset(
+    nonisolated static let dataset = RoutingDataset(
         manifest: TransferWalkTableCodecTests.manifest(version: "v1", sha: "aaa"),
         tileArchiveURL: URL(fileURLWithPath: "/dev/null"), storageRevision: "rev-1")
 
     /// A line of stops; every ordered pair of neighbours within `span` is a request.
-    static func requests(_ range: Range<Int>, span: Int = 3) -> [WalkingRequest] {
+    nonisolated static func requests(_ range: Range<Int>, span: Int = 3) -> [WalkingRequest] {
         var result: [WalkingRequest] = []
         for from in range { for to in range where from != to && abs(from - to) <= span { result.append(WalkingRequest(source: stop(from), destination: stop(to))) } }
         return result
     }
 
-    static func stop(_ index: Int) -> Coordinate {
+    nonisolated static func stop(_ index: Int) -> Coordinate {
         .init(latitude: 49.5 + Double(index) * 0.001, longitude: 6.1 + Double(index % 7) * 0.0007)
     }
 
@@ -172,7 +172,7 @@ struct TransferWalkTableBuilderTests {
     }
 }
 
-final class ProgressLog: @unchecked Sendable {
+nonisolated final class ProgressLog: @unchecked Sendable {
     struct Event: Equatable { let completed: Int; let total: Int }
     private let lock = NSLock()
     private var storage: [Event] = []

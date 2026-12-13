@@ -12,6 +12,21 @@ final class LiveActivityManager {
     var trackedDepartureId: String?
     var lastErrorMessage: String?
 
+    private var activityStateTask: Task<Void, Never>?
+
+    /// Picks up a departure still tracked from before the app was relaunched.
+    init() {
+        if let activity = Activity<DepartureActivityAttributes>.activities.first(where: {
+            $0.activityState == .active || $0.activityState == .stale
+        }) {
+            follow(activity)
+        }
+    }
+
+    var areActivitiesEnabled: Bool {
+        ActivityAuthorizationInfo().areActivitiesEnabled
+    }
+
     var isTrackingDeparture: Bool {
         trackedActivity != nil
     }
@@ -20,10 +35,12 @@ final class LiveActivityManager {
         "Live Activity updates can go stale after 90 seconds without a fresh ATP refresh."
     }
 
-    func startTracking(departure: Departure, stop: Stop) async {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+    /// Starts tracking `departure` in place of any other. Returns whether it worked.
+    @discardableResult
+    func startTracking(departure: Departure, stop: Stop) async -> Bool {
+        guard areActivitiesEnabled else {
             lastErrorMessage = "Live Activities are disabled."
-            return
+            return false
         }
 
         await endTracking()
@@ -44,13 +61,13 @@ final class LiveActivityManager {
                 content: .init(state: contentState(for: departure), staleDate: departureStaleDate(from: departure)),
                 pushType: nil
             )
-            trackedActivity = activity
-            trackedDepartureId = departure.id
+            follow(activity)
             lastErrorMessage = nil
+            return true
         } catch {
-            trackedActivity = nil
-            trackedDepartureId = nil
+            stopFollowing()
             lastErrorMessage = "Departure tracking could not be started."
+            return false
         }
     }
 
@@ -62,9 +79,32 @@ final class LiveActivityManager {
     }
 
     func endTracking() async {
-        guard let trackedActivity else { return }
-        await trackedActivity.end(nil, dismissalPolicy: .immediate)
-        self.trackedActivity = nil
+        stopFollowing()
+        for activity in Activity<DepartureActivityAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
+    /// Treats `activity` as the tracked departure until it ends, including when
+    /// the rider removes it from the Lock Screen.
+    private func follow(_ activity: Activity<DepartureActivityAttributes>) {
+        trackedActivity = activity
+        trackedDepartureId = activity.attributes.departureId
+        activityStateTask?.cancel()
+        activityStateTask = Task { [weak self] in
+            for await state in activity.activityStateUpdates where state == .ended || state == .dismissed {
+                guard !Task.isCancelled, let self, trackedActivity?.id == activity.id else { return }
+                trackedActivity = nil
+                trackedDepartureId = nil
+                return
+            }
+        }
+    }
+
+    private func stopFollowing() {
+        activityStateTask?.cancel()
+        activityStateTask = nil
+        trackedActivity = nil
         trackedDepartureId = nil
     }
 

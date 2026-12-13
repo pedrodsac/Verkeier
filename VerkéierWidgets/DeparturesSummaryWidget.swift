@@ -11,18 +11,20 @@ struct DeparturesSummaryWidget: Widget {
             intent: SelectFavouriteStopIntent.self,
             provider: LiveDeparturesTimelineProvider()
         ) { entry in
-            LiveDeparturesWidgetView(entry: entry)
+            DeparturesWidgetView(entry: entry)
                 .containerBackground(.background, for: .widget)
                 .widgetURL(entry.destinationURL)
         }
         .configurationDisplayName("Live Departures")
         .description("See the next departures from a favourite stop.")
-        .supportedFamilies([.systemMedium])
+        .supportedFamilies([
+            .systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline,
+        ])
         .contentMarginsDisabled()
     }
 }
 
-private struct LiveDeparturesWidgetView: View {
+struct LiveDeparturesWidgetView: View {
     let entry: LiveDeparturesEntry
 
     var body: some View {
@@ -53,7 +55,7 @@ private struct LiveDeparturesWidgetView: View {
             VStack(alignment: .leading, spacing: 0) {
                 metadata
 
-                Text(entry.stop?.displayName ?? "Live departures")
+                stopName
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -71,6 +73,10 @@ private struct LiveDeparturesWidgetView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Refresh departures")
         }
+    }
+
+    private var stopName: Text {
+        if let stop = entry.stop { Text(stop.displayName) } else { Text("Live departures") }
     }
 
     private var metadata: some View {
@@ -125,16 +131,10 @@ private struct DepartureRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(departure.lineName.isEmpty ? "—" : departure.lineName)
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.65)
-                .frame(width: 36, height: 26)
-                .background(routeColor, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            DepartureLineBadge(departure: departure)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(departure.destination.isEmpty ? "Destination unavailable" : departure.displayDestination)
+                destination
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -145,9 +145,9 @@ private struct DepartureRow: View {
             Spacer(minLength: 4)
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(countdownLabel)
+                Text(departure.countdownLabel(at: referenceDate))
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(countdownColor)
+                    .foregroundStyle(departure.countdownColor)
 
                 if let statusLabel {
                     Text(statusLabel)
@@ -162,10 +162,14 @@ private struct DepartureRow: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var destination: Text {
+        departure.destination.isEmpty ? Text("Destination unavailable") : Text(departure.displayDestination)
+    }
+
     @ViewBuilder
     private var departureDetail: some View {
         HStack(spacing: 4) {
-            if isLate,
+            if departure.isLate,
                let scheduled = departure.scheduledDeparture,
                let realtime = departure.realtimeDeparture {
                 Text(formattedTime(scheduled))
@@ -191,48 +195,26 @@ private struct DepartureRow: View {
         .lineLimit(1)
     }
 
-    private var countdownLabel: String {
-        guard !departure.isCancelled else { return "Cancelled" }
-        guard let date = departure.displayDepartureDate else { return "—" }
-        let minutes = SharedDepartureTiming.countdownMinutes(until: date, from: referenceDate)
-        return minutes == 0 ? "Now" : "\(minutes) min"
-    }
-
     private var statusLabel: String? {
         guard !departure.isCancelled else { return nil }
         if let delayMinutes = departure.delayMinutes {
-            return delayMinutes > 0 ? "+\(delayMinutes) min" : "On time"
+            return delayMinutes > 0 ? String(localized: "+\(delayMinutes) min") : String(localized: "On time")
         }
         return nil
     }
 
     private var statusColor: Color {
-        isLate ? .orange : .green
-    }
-
-    private var countdownColor: Color {
-        if departure.isCancelled { return .red }
-        if isLate { return .orange }
-        return .primary
-    }
-
-    private var isLate: Bool {
-        (departure.delayMinutes ?? 0) > 0
+        departure.isLate ? .orange : .green
     }
 
     private func formattedTime(_ date: Date) -> String {
         date.formatted(date: .omitted, time: .shortened)
-    }
-
-    private var routeColor: Color {
-        departure.lineKind == .tram ? .orange : .blue
-    }
-}
+    }}
 
 private struct WidgetMessage: View {
     let icon: String
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 12) {

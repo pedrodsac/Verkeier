@@ -48,7 +48,7 @@ nonisolated struct TransferWalkBinaryReader {
         guard count >= 0, count <= remaining else { throw TransferWalkTableError.malformed("string length") }
         let bytes = data.subdata(in: (data.startIndex + offset)..<(data.startIndex + offset + count))
         offset += count
-        guard let string = String(validating: bytes, as: UTF8.self) else {
+        guard let string = String(data: bytes, encoding: .utf8) else {
             throw TransferWalkTableError.malformed("invalid UTF-8")
         }
         return string

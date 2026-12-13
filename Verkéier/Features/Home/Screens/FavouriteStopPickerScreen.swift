@@ -16,6 +16,7 @@ struct FavouriteStopPickerScreen: View {
 
     @State private var query = ""
     @State private var showsReplacementFailure = false
+    @State private var isReplacing = false
 
     private var trimmedQuery: String {
         query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -46,6 +47,14 @@ struct FavouriteStopPickerScreen: View {
             }
         }
         .navigationTitle("Change Stop")
+        .toolbar {
+            if isReplacing {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ProgressView()
+                        .accessibilityLabel("Changing stop")
+                }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .searchable(
             text: $query,
@@ -88,7 +97,7 @@ struct FavouriteStopPickerScreen: View {
             }
         }
         .foregroundStyle(.primary)
-        .disabled(isOtherFavourite)
+        .disabled(isOtherFavourite || isReplacing)
         .accessibilityValue(isCurrent ? "Current stop" : isOtherFavourite ? "Already a favourite" : "")
     }
 
@@ -97,18 +106,23 @@ struct FavouriteStopPickerScreen: View {
             dismiss()
             return
         }
-        guard favourites.replaceStop(ofFavouriteWithStopID: favouriteStopID, with: stop, in: modelContext) else {
-            showsReplacementFailure = true
-            return
-        }
+        guard !isReplacing else { return }
+        isReplacing = true
         Task {
-            await favourites.refreshFavouriteDeparture(
-                stop: stop,
+            let didReplace = await favourites.replaceStop(
+                ofFavouriteWithStopID: favouriteStopID,
+                with: stop,
+                in: modelContext,
                 using: liveTransitService,
                 gtfsService: gtfsService
             )
+            isReplacing = false
+            if didReplace {
+                dismiss()
+            } else {
+                showsReplacementFailure = true
+            }
         }
-        dismiss()
     }
 }
 
