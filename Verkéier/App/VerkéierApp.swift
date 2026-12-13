@@ -33,7 +33,7 @@ struct VerkéierApp: App {
         let avlClient = LiveAVLClient(feedURL: configuration.avlMessagesURL)
         self.avlClient = avlClient
         bikeShareService = JCDecauxBikeShareService(configuration: configuration)
-        let gtfsService = MobiliteitGTFSService()
+        let gtfsService = MobiliteitGTFSService(supplementBaseURL: configuration.apiProxyURL)
         self.gtfsService = gtfsService
         #if targetEnvironment(simulator) || ROUTING_BENCHMARK
         let liveTransitService = MobiliteitLiveTransitService(

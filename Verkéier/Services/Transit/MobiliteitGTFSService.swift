@@ -18,6 +18,8 @@ actor MobiliteitGTFSService: GTFSService {
     private var databaseURL: URL
     private let metadataURL: URL
     private let session: URLSession
+    /// Fetches the Late Night Bus supplement; nil without a relay URL.
+    private let supplementClient: NightBusSupplementClient?
     private var store: GTFSStore?
     /// Built from the installed feed by the first search.
     private var stopSearch: (databaseURL: URL, index: Task<StopSearchIndex, any Error>)?
@@ -55,7 +57,7 @@ actor MobiliteitGTFSService: GTFSService {
         return filename
     }
 
-    init(session: URLSession = .shared, directory: URL? = nil) {
+    init(session: URLSession = .shared, directory: URL? = nil, supplementBaseURL: URL? = nil) {
         let base = directory ?? Self.defaultDirectory()
         let metadataURL = base.appendingPathComponent("metadata.json")
         directoryURL = base
@@ -63,6 +65,7 @@ actor MobiliteitGTFSService: GTFSService {
         databaseURL = base.appendingPathComponent(Self.legacyDatabaseFilename)
         self.metadataURL = metadataURL
         self.session = session
+        supplementClient = supplementBaseURL.map { NightBusSupplementClient(baseURL: $0, session: session) }
         currentStatus = .unavailable
     }
 
@@ -180,11 +183,14 @@ actor MobiliteitGTFSService: GTFSService {
             )
             // `force` bypasses only the once-per-day metadata check. A manual
             // check must not redownload an identical archive.
-            let unchanged =
+            let nationalUnchanged =
                 store != nil
                 && metadata?.resourceID == remote.id
                 && (remote.checksum == nil || remote.checksum == metadata?.checksum)
-            guard !unchanged else {
+            // Without a reachable supplement the installed one, if any, stays.
+            let supplement = await Self.latestSupplement(using: supplementClient)
+            let supplementUnchanged = supplement == nil || supplement?.version == metadata?.supplementVersion
+            guard !(nationalUnchanged && supplementUnchanged) else {
                 Self.debugLog("Catalogue matches the installed archive; no download required.")
                 metadata?.lastCheckedAt = .now
                 metadata?.releasedAt = remote.createdAt ?? remote.modifiedAt
@@ -198,16 +204,24 @@ actor MobiliteitGTFSService: GTFSService {
             currentStatus.phase = .downloading
             let generation = (metadata?.generation ?? 0) + 1
             let installedDatabaseURL = nextGenerationDatabaseURL(generation: generation)
-            Self.debugLog("Downloading and importing generation \(generation).")
-            reportProgress(.downloading(fraction: nil))
-            let archiveURL = try await GTFSArchiveDownloader.download(from: remote.url, session: session) {
-                fraction in
-                Task { await self.reportProgress(.downloading(fraction: fraction)) }
+            let archiveURL: URL
+            if nationalUnchanged, FileManager.default.fileExists(atPath: Self.nationalArchiveURL(in: directoryURL).path) {
+                Self.debugLog("Night-bus supplement changed; re-importing the kept archive as generation \(generation).")
+                archiveURL = Self.nationalArchiveURL(in: directoryURL)
+            } else {
+                Self.debugLog("Downloading and importing generation \(generation).")
+                reportProgress(.downloading(fraction: nil))
+                let downloadedURL = try await GTFSArchiveDownloader.download(from: remote.url, session: session) {
+                    fraction in
+                    Task { await self.reportProgress(.downloading(fraction: fraction)) }
+                }
+                archiveURL = Self.keepNationalArchive(downloadedURL, in: directoryURL)
             }
-            defer { try? FileManager.default.removeItem(at: archiveURL) }
             reportProgress(.installing)
-            let info = try await GTFSArchiveInstaller.install(
+            let (info, installedSupplement) = try await Self.install(
                 archiveAt: archiveURL,
+                supplement: supplement,
+                client: supplementClient,
                 databaseAt: installedDatabaseURL,
                 generation: generation
             )
@@ -223,7 +237,9 @@ actor MobiliteitGTFSService: GTFSService {
                 releasedAt: remote.createdAt ?? remote.modifiedAt,
                 generation: info.generation,
                 validThrough: info.lastServiceDate.description,
-                databaseFilename: installedDatabaseURL.lastPathComponent
+                databaseFilename: installedDatabaseURL.lastPathComponent,
+                supplementVersion: installedSupplement?.version,
+                supplementLastNight: installedSupplement?.lastNight
             )
             persistMetadata()
             // The stored snapshot belongs to the previous feed; the engine would ignore it, but there is no reason to keep it.
@@ -537,6 +553,14 @@ actor MobiliteitGTFSService: GTFSService {
 
 // Mapping shared with the route service.
 extension MobiliteitGTFSService {
+    nonisolated static func debugLog(_ message: String) {
+        #if DEBUG
+        print("[Verkéier GTFS] \(Date.now.formatted(date: .omitted, time: .standard)): \(message)")
+        #else
+        _ = message
+        #endif
+    }
+
     nonisolated static func stop(
         _ source: MobiliteitKit.TransitStop,
         routes: [MobiliteitKit.TransitRoute] = [],
@@ -606,6 +630,9 @@ private extension MobiliteitGTFSService {
         let generation: Int
         let validThrough: String?
         let databaseFilename: String?
+        /// The night-bus supplement imported with this generation, if any.
+        var supplementVersion: String?
+        var supplementLastNight: String?
     }
 
     struct RemoteResource: Sendable {
@@ -753,14 +780,6 @@ private extension MobiliteitGTFSService {
         if error is URLError { return "The GTFS update could not be downloaded." }
         if error is GTFSArchiveError { return "The downloaded GTFS feed could not be installed." }
         return "The GTFS update could not be completed."
-    }
-
-    nonisolated static func debugLog(_ message: String) {
-        #if DEBUG
-        print("[Verkéier GTFS] \(Date.now.formatted(date: .omitted, time: .standard)): \(message)")
-        #else
-        _ = message
-        #endif
     }
 
     func enrichedStops(

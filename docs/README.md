@@ -10,6 +10,7 @@
 | How the code is layered and what lives where | `ARCHITECTURE.md` + root `AGENTS.md` |
 | Service implementations and DI | `SERVICES.md` and current source |
 | Which data sources exist and what they return | `DATA_SOURCES.md` |
+| Late Night Bus lines missing from GTFS | `LATE_NIGHT_BUS.md` |
 | Code style, folder rules, forbidden patterns | `CODEBASE_RULES.md` |
 | How GTFS updates work end-to-end | `GTFS_AUTO_UPDATE_PLAN.md` |
 | Comprehensive feature roadmap (what to build next) | `FEATURE_ROADMAP.md` |

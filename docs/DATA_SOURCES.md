@@ -64,6 +64,9 @@ Current implementation:
 - download, validate, and install an on-device SQLite database
 - retain the last usable feed when an update fails
 - use the timetable for offline search, departures, and journey planning
+- import the relay's Late Night Bus supplement beside the national feed
+  (`LATE_NIGHT_BUS.md`); the commune-run `LNB` lines are missing from the
+  national GTFS, so the relay builds them from ATP departure boards
 
 Source:
 
