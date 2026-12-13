@@ -6,10 +6,11 @@ import Testing
 @Suite("Launch optimisation model", .serialized)
 @MainActor
 struct RootModelTests {
-    private func model(_ requirement: RoutingOptimisationRequirement, onboardingCompleted: Bool = true,
+    private func model(_ requirement: RoutingOptimisationRequirement, needsTimetable: Bool = false,
+                       onboardingCompleted: Bool = true,
                        delay: Duration = .zero, background: any BackgroundActivityAsserting = NoBackgroundActivity(),
                        store: TransitIntentHandoffStore? = nil) -> RootModel {
-        RootModel(initialRequirement: requirement, onboardingCompleted: onboardingCompleted,
+        RootModel(initialRequirement: requirement, needsTimetable: needsTimetable, onboardingCompleted: onboardingCompleted,
                                 presentationDelay: delay, background: background,
                                 handoffStore: store ?? TransitIntentHandoffStore(defaults: UserDefaults(suiteName: "LaunchModelTests-\(UUID())")!))
     }
@@ -26,7 +27,7 @@ struct RootModelTests {
     func notNeeded() async {
         let model = model(.notNeeded)
         #expect(model.presentation() == .map)
-        await model.run(using: UnavailableRoutingOptimisationService())
+        await model.run(using: UnavailableRoutingOptimisationService(), timetable: UnavailableGTFSService())
         #expect(model.presentation() == .map)
         #expect(model.phase == .idle)
     }
@@ -36,7 +37,7 @@ struct RootModelTests {
         let service = ScriptedService()
         let model = model(.needsFull, delay: .milliseconds(150))
         #expect(model.presentation() == .placeholder)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
         service.emit(.init(phase: .calculating, fraction: 0.4))
         try await settle { model.phase == .optimising(.init(phase: .calculating, fraction: 0.4)) }
@@ -52,7 +53,7 @@ struct RootModelTests {
     func progressIsMonotonic() async throws {
         let service = ScriptedService()
         let model = model(.needsIncremental)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
         service.emit(.init(phase: .calculating, fraction: 0.6))
         try await settle { model.phase == .optimising(.init(phase: .calculating, fraction: 0.6)) }
@@ -67,7 +68,7 @@ struct RootModelTests {
     func onboardingIsRespected() async throws {
         let service = ScriptedService()
         let model = model(.waitingForTimetable, onboardingCompleted: false)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilWaiting()
         #expect(model.presentation() == .map)
         service.timetableArrives()
@@ -85,7 +86,7 @@ struct RootModelTests {
     func firstRunAfterOnboarding() async throws {
         let service = ScriptedService()
         let model = model(.waitingForTimetable, onboardingCompleted: false, delay: .seconds(60))
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilWaiting()
         service.timetableArrives()
         try await service.waitUntilStarted()
@@ -102,7 +103,7 @@ struct RootModelTests {
     func failure() async throws {
         let service = ScriptedService()
         let model = model(.needsFull)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
         service.finish(throwing: RoutingOptimisationError.stalled)
         await running.value
@@ -115,7 +116,7 @@ struct RootModelTests {
     func failureBehindOnboarding() async throws {
         let service = ScriptedService()
         let model = model(.waitingForTimetable, onboardingCompleted: false)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilWaiting()
         service.timetableArrives()
         try await service.waitUntilStarted()
@@ -128,7 +129,7 @@ struct RootModelTests {
     func cancellation() async throws {
         let service = ScriptedService()
         let model = model(.needsFull)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
         service.finish(throwing: CancellationError())
         await running.value
@@ -139,9 +140,9 @@ struct RootModelTests {
     func runsOnce() async throws {
         let service = ScriptedService()
         let model = model(.needsFull)
-        let first = Task { await model.run(using: service) }
+        let first = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
-        let second = Task { await model.run(using: service) }
+        let second = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         await second.value
         #expect(service.startCount == 1)
         service.finish()
@@ -153,7 +154,7 @@ struct RootModelTests {
         let background = RecordingBackground()
         let service = ScriptedService()
         let model = model(.needsFull, background: background)
-        let running = Task { await model.run(using: service) }
+        let running = Task { await model.run(using: service, timetable: UnavailableGTFSService()) }
         try await service.waitUntilStarted()
         #expect(background.events == ["begin"])
         service.finish()
@@ -180,6 +181,88 @@ struct RootModelTests {
         activity.userInfo = [CSSearchableItemActivityIdentifier: "other.abc"]
         model.forwardSpotlight(activity)
         #expect(TransitIntentHandoff.consumePending(from: store) == nil)
+    }
+
+    // MARK: First timetable download
+
+    @Test("Without a timetable the download screen shows, then route preparation, then the map")
+    func timetableDownloadThenOptimisation() async throws {
+        let timetable = ScriptedTimetable()
+        let service = ScriptedService()
+        let model = model(.waitingForTimetable, needsTimetable: true)
+        #expect(model.presentation() == .timetableDownload)
+        let running = Task { await model.run(using: service, timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        #expect(model.presentation() == .timetableDownload)
+        timetable.respond(.init(phase: .ready))
+        try await service.waitUntilWaiting()
+        service.timetableArrives()
+        try await service.waitUntilStarted()
+        service.emit(.init(phase: .calculating, fraction: 0.3))
+        try await settle { model.presentation() == .optimisation(.init(phase: .calculating, fraction: 0.3)) }
+        service.finish()
+        await running.value
+        #expect(model.presentation() == .map)
+    }
+
+    @Test("The download never interrupts onboarding, and shows once onboarding ends")
+    func timetableDownloadBehindOnboarding() async throws {
+        let timetable = ScriptedTimetable()
+        let model = model(.notNeeded, needsTimetable: true, onboardingCompleted: false)
+        let running = Task { await model.run(using: UnavailableRoutingOptimisationService(), timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        #expect(model.presentation() == .map)
+        model.onboardingDidFinish()
+        #expect(model.presentation() == .timetableDownload)
+        timetable.respond(.init(phase: .ready))
+        await running.value
+        #expect(model.presentation() == .map)
+    }
+
+    @Test("A failed download can be retried")
+    func timetableRetry() async throws {
+        let timetable = ScriptedTimetable()
+        let model = model(.notNeeded, needsTimetable: true)
+        let running = Task { await model.run(using: UnavailableRoutingOptimisationService(), timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        timetable.respond(.init(phase: .failed))
+        try await settle { model.presentation() == .timetableFailure }
+        model.retryTimetableDownload()
+        try await timetable.waitUntilRequested(count: 2)
+        #expect(model.presentation() == .timetableDownload)
+        timetable.respond(.init(phase: .ready))
+        await running.value
+        #expect(model.presentation() == .map)
+    }
+
+    @Test("Continuing without a timetable shows the map and keeps waiting for the first optimisation")
+    func timetableContinueWithout() async throws {
+        let timetable = ScriptedTimetable()
+        let service = ScriptedService()
+        let model = model(.waitingForTimetable, needsTimetable: true)
+        let running = Task { await model.run(using: service, timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        timetable.respond(.init(phase: .failed))
+        try await settle { model.presentation() == .timetableFailure }
+        model.continueWithoutTimetable()
+        try await service.waitUntilWaiting()
+        #expect(model.phase == .waitingForTimetable)
+        #expect(model.presentation() == .map)
+        running.cancel()
+        service.timetableArrives()
+        await running.value
+    }
+
+    @Test("Cancelling while the rider decides ends quietly")
+    func timetableCancelledDuringChoice() async throws {
+        let timetable = ScriptedTimetable()
+        let model = model(.notNeeded, needsTimetable: true)
+        let running = Task { await model.run(using: UnavailableRoutingOptimisationService(), timetable: timetable) }
+        try await timetable.waitUntilRequested()
+        timetable.respond(.init(phase: .failed))
+        try await settle { model.presentation() == .timetableFailure }
+        running.cancel()
+        await running.value
     }
 }
 
@@ -244,4 +327,43 @@ private final class ScriptedService: RoutingOptimisationService, @unchecked Send
             try await Task.sleep(for: .milliseconds(5))
         }
     }
+}
+
+/// A timetable whose refresh the test answers by hand.
+private final class ScriptedTimetable: GTFSService, @unchecked Sendable {
+    private let lock = NSLock()
+    private var pending: CheckedContinuation<GTFSFeedStatus, Never>?
+    private var requests = 0
+
+    func refreshIfNeeded(force _: Bool) async -> GTFSFeedStatus {
+        await withCheckedContinuation { continuation in
+            lock.withLock { pending = continuation; requests += 1 }
+        }
+    }
+
+    func respond(_ status: GTFSFeedStatus) {
+        lock.withLock { () -> CheckedContinuation<GTFSFeedStatus, Never>? in defer { pending = nil }; return pending }?
+            .resume(returning: status)
+    }
+
+    func waitUntilRequested(count: Int = 1) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
+        while !lock.withLock({ requests >= count && pending != nil }) {
+            try #require(ContinuousClock.now < deadline, "the timetable was never requested")
+            try await Task.sleep(for: .milliseconds(5))
+        }
+    }
+
+    func feedStatus() async -> GTFSFeedStatus { .unavailable }
+    func searchStops(query _: String) async -> [Stop] { [] }
+    func nearbyStops(to _: LocationPoint, radiusMeters _: Double, limit _: Int) async -> [Stop] { [] }
+    func matchLiveStop(_: LiveTransitStop) async -> Stop? { nil }
+    func routes(for _: Stop) async -> [TransitRoute] { [] }
+    func scheduledDepartures(for _: Stop, at _: Date, limit _: Int) async -> [OfflineScheduleDeparture] { [] }
+    func lineDetail(for _: TransitRoute, directionID _: String?, at _: Date) async -> LineDetail? { nil }
+    func routingStops(near _: LocationPoint, radiusMeters _: Double, limit _: Int) async -> [Stop] { [] }
+    func journeyDepartures(from _: Stop, after _: Date, horizon _: TimeInterval, limit _: Int) async -> [GTFSJourneyDeparture] { [] }
+    func journeyStops(for _: String) async -> [GTFSJourneyStopTime] { [] }
+    func transferRules(from _: Stop) async -> [GTFSTransferRule] { [] }
+    func routeShape(for _: String) async -> [RouteMapCoordinate] { [] }
 }

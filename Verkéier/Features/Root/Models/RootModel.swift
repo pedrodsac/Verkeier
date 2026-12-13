@@ -15,11 +15,16 @@ nonisolated struct NoBackgroundActivity: BackgroundActivityAsserting {
     func end() {}
 }
 
-/// Decides what the root screen shows while stored transfer walks are prepared.
+/// Decides what the root screen shows while the timetable is downloaded on first
+/// launch and while stored transfer walks are prepared.
 @Observable @MainActor
 final class RootModel {
     enum Phase: Equatable {
         case idle
+        /// No usable timetable is installed yet; the app can't show stops or plan journeys until it is.
+        case downloadingTimetable
+        /// The timetable download failed; waits for the rider to retry or continue without it.
+        case timetableFailed
         /// The very first optimisation, before a timetable exists. The map stays usable.
         case waitingForTimetable
         case optimising(RoutingOptimisationProgress)
@@ -30,6 +35,8 @@ final class RootModel {
         /// Matches the launch screen, so a run that is over almost at once never flashes.
         case placeholder
         case map
+        case timetableDownload
+        case timetableFailure
         case optimisation(RoutingOptimisationProgress)
         case failure
     }
@@ -39,6 +46,8 @@ final class RootModel {
     private(set) var onboardingDismissed: Bool
     /// True when the run was already needed at launch, rather than after the first timetable install.
     let isLaunchRun: Bool
+    /// True when launch found no usable timetable, so it must be downloaded before the app is useful.
+    let needsTimetable: Bool
 
     private let initialRequirement: RoutingOptimisationRequirement
     private let presentationDelay: Duration
@@ -46,9 +55,13 @@ final class RootModel {
     private let handoffStore: TransitIntentHandoffStore
     private var didStart = false
     private var delayTask: Task<Void, Never>?
+    @ObservationIgnored private var timetableChoice: CheckedContinuation<TimetableChoice, Never>?
+
+    private enum TimetableChoice { case retry, continueWithout }
 
     init(
         initialRequirement: RoutingOptimisationRequirement,
+        needsTimetable: Bool = false,
         onboardingCompleted: Bool,
         presentationDelay: Duration = .milliseconds(400),
         background: any BackgroundActivityAsserting = NoBackgroundActivity(),
@@ -59,8 +72,10 @@ final class RootModel {
         self.presentationDelay = presentationDelay
         self.background = background
         self.handoffStore = handoffStore
+        self.needsTimetable = needsTimetable
         isLaunchRun = initialRequirement.needsWork
         switch initialRequirement {
+        case _ where needsTimetable: phase = .downloadingTimetable
         case .notNeeded: phase = .idle
         case .waitingForTimetable: phase = .waitingForTimetable
         case .needsFull, .needsIncremental: phase = .optimising(.start)
@@ -74,6 +89,10 @@ final class RootModel {
         switch phase {
         case .idle, .waitingForTimetable:
             return .map
+        case .downloadingTimetable:
+            return onboardingDismissed ? .timetableDownload : .map
+        case .timetableFailed:
+            return onboardingDismissed ? .timetableFailure : .map
         case .optimising(let progress):
             // Never interrupt onboarding. A run that finishes meanwhile is never seen.
             guard onboardingDismissed else { return .map }
@@ -89,11 +108,22 @@ final class RootModel {
 
     func dismissFailure() { phase = .idle }
 
+    func retryTimetableDownload() { resolveTimetableChoice(.retry) }
+
+    /// Lets the rider into the app without a timetable. Live departures may still work.
+    func continueWithoutTimetable() { resolveTimetableChoice(.continueWithout) }
+
     // MARK: Run
 
-    func run(using service: any RoutingOptimisationService) async {
+    func run(using service: any RoutingOptimisationService, timetable: any GTFSService) async {
         guard !didStart else { return }
         didStart = true
+        if needsTimetable {
+            let installed = await installTimetable(using: timetable)
+            guard !Task.isCancelled else { return }
+            // Without a timetable the first optimisation keeps waiting behind the map, as before.
+            if !installed { phase = initialRequirement == .waitingForTimetable ? .waitingForTimetable : .idle }
+        }
         switch initialRequirement {
         case .notNeeded:
             phase = .idle
@@ -105,6 +135,34 @@ final class RootModel {
             guard !Task.isCancelled else { return }
             await optimise(using: service)
         }
+    }
+
+    /// Downloads the timetable, asking the rider what to do after each failure.
+    /// Returns false when they continue without one.
+    private func installTimetable(using timetable: any GTFSService) async -> Bool {
+        while !Task.isCancelled {
+            phase = .downloadingTimetable
+            // Joins a refresh another surface has already started.
+            if await timetable.refreshIfNeeded(force: false).isReady { return true }
+            guard !Task.isCancelled else { return false }
+            phase = .timetableFailed
+            guard await nextTimetableChoice() == .retry else { return false }
+        }
+        return false
+    }
+
+    private func nextTimetableChoice() async -> TimetableChoice {
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { timetableChoice = $0 }
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.resolveTimetableChoice(.continueWithout) }
+        }
+    }
+
+    private func resolveTimetableChoice(_ choice: TimetableChoice) {
+        guard let continuation = timetableChoice else { return }
+        timetableChoice = nil
+        continuation.resume(returning: choice)
     }
 
     private func optimise(using service: any RoutingOptimisationService) async {

@@ -96,6 +96,7 @@ struct VerkéierApp: App {
             initialValue: RootModel(
                 initialRequirement: optimisationEnvironment.mode == .off
                     ? .notNeeded : RoutingOptimisationLaunchCheck.requirement(in: optimisationEnvironment),
+                needsTimetable: MobiliteitGTFSService.installedTimetableIdentity() == nil,
                 onboardingCompleted: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"),
                 background: UIKitBackgroundActivity()
             )

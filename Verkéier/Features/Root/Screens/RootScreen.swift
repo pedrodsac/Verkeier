@@ -1,12 +1,13 @@
 import CoreSpotlight
 import SwiftUI
 
-/// Root of the app: shows the map, or the blocking route preparation screen
-/// while stored transfer walks are built after a map or timetable update.
+/// Root of the app: shows the map, or the blocking preparation screen while the
+/// first timetable downloads or stored transfer walks are built after an update.
 struct RootScreen: View {
     let model: RootModel
 
     @Environment(\.routingOptimisationService) private var optimisationService
+    @Environment(\.gtfsService) private var gtfsService
 
     var body: some View {
         // The container keeps one identity, so swapping the content never restarts the task.
@@ -15,6 +16,15 @@ struct RootScreen: View {
             case .map:
                 MapScreen()
                     .environment(model)
+            case .timetableDownload:
+                RoutePreparationScreen(state: .downloadingTimetable).handlingLinks(model)
+            case .timetableFailure:
+                RoutePreparationScreen(
+                    state: .timetableFailed,
+                    onRetry: { model.retryTimetableDownload() },
+                    onContinue: { model.continueWithoutTimetable() }
+                )
+                .handlingLinks(model)
             case .placeholder:
                 placeholder.handlingLinks(model)
             case .optimisation(let progress):
@@ -23,7 +33,7 @@ struct RootScreen: View {
                 RoutePreparationScreen(state: .failed, onContinue: { model.dismissFailure() }).handlingLinks(model)
             }
         }
-        .task { await model.run(using: optimisationService) }
+        .task { await model.run(using: optimisationService, timetable: gtfsService) }
     }
 
     /// The launch screen's icon on the system background. The storyboard lays the
