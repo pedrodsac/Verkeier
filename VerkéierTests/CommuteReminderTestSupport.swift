@@ -213,15 +213,18 @@ nonisolated final class FakeGeocoder: PlaceGeocoding, @unchecked Sendable {
     private let lock = NSLock()
     private var _queries: [String] = []
     let result: LocationPoint?
+    let fails: Bool
 
-    init(_ result: LocationPoint?) {
+    init(_ result: LocationPoint?, fails: Bool = false) {
         self.result = result
+        self.fails = fails
     }
 
     var queries: [String] { lock.withLock { _queries } }
 
-    func coordinate(for text: String) async -> LocationPoint? {
+    func coordinate(for text: String) async throws -> LocationPoint? {
         lock.withLock { _queries.append(text) }
+        if fails { throw URLError(.notConnectedToInternet) }
         return result
     }
 }
@@ -251,6 +254,6 @@ final class FakeCommuteLocationWakes: CommuteLocationWaking {
 }
 
 nonisolated struct FixedCoverage: TransitCoverage {
-    let covered: Bool
-    func covers(_: LocationPoint) async -> Bool { covered }
+    let covered: Bool?
+    func covers(_: LocationPoint) async -> Bool? { covered }
 }

@@ -36,8 +36,16 @@ nonisolated final class CommuteReminderStore: @unchecked Sendable {
         set { write(newValue, Keys.lastOrigin) }
     }
 
-    func cachedDestination(for locationText: String) -> CachedDestination? {
-        geocodeCache[Self.cacheKey(locationText)]
+    /// How long "no usable place" is remembered. Places found are kept, but a
+    /// miss is retried later: geocoding and the timetable change.
+    static let noPlaceLifetime: TimeInterval = 24 * 3_600
+
+    func cachedDestination(for locationText: String, now: Date = Date()) -> CachedDestination? {
+        guard let cached = geocodeCache[Self.cacheKey(locationText)] else { return nil }
+        if cached.destination == nil, now.timeIntervalSince(cached.savedAt) >= Self.noPlaceLifetime {
+            return nil
+        }
+        return cached
     }
 
     func cacheDestination(_ destination: CommuteDestination?, for locationText: String) {

@@ -4,14 +4,16 @@ import MapKit
 
 /// Turns free-form location text into a coordinate.
 protocol PlaceGeocoding: Sendable {
-    nonisolated func coordinate(for text: String) async -> LocationPoint?
+    /// Returns `nil` when no place matches the text. Throws when the lookup
+    /// itself failed, such as without a network, so it can be tried again.
+    nonisolated func coordinate(for text: String) async throws -> LocationPoint?
 }
 
 /// Geocodes with MapKit, biased to Luxembourg.
 nonisolated struct MapKitPlaceGeocoder: PlaceGeocoding {
     private static let luxembourg = CLLocationCoordinate2D(latitude: 49.6116, longitude: 6.1319)
 
-    func coordinate(for text: String) async -> LocationPoint? {
+    func coordinate(for text: String) async throws -> LocationPoint? {
         if #available(iOS 26.0, *) {
             guard let request = MKGeocodingRequest(addressString: text) else { return nil }
             request.region = MKCoordinateRegion(
@@ -19,16 +21,26 @@ nonisolated struct MapKitPlaceGeocoder: PlaceGeocoding {
                 latitudinalMeters: 120_000,
                 longitudinalMeters: 120_000
             )
-            guard let item = try? await request.mapItems.first else { return nil }
+            let items: [MKMapItem]
+            do {
+                items = try await request.mapItems
+            } catch let error as MKError where error.code == .placemarkNotFound {
+                return nil
+            }
+            guard let item = items.first else { return nil }
             let coordinate = item.location.coordinate
             return LocationPoint(name: item.name, latitude: coordinate.latitude, longitude: coordinate.longitude)
         } else {
             let region = CLCircularRegion(center: Self.luxembourg, radius: 60_000, identifier: "luxembourg")
-            guard let placemark = try? await CLGeocoder().geocodeAddressString(text, in: region).first,
-                let location = placemark.location
-            else { return nil }
+            let placemarks: [CLPlacemark]
+            do {
+                placemarks = try await CLGeocoder().geocodeAddressString(text, in: region)
+            } catch let error as CLError where error.code == .geocodeFoundNoResult {
+                return nil
+            }
+            guard let location = placemarks.first?.location else { return nil }
             return LocationPoint(
-                name: placemark.name,
+                name: placemarks.first?.name,
                 latitude: location.coordinate.latitude,
                 longitude: location.coordinate.longitude
             )
@@ -38,7 +50,8 @@ nonisolated struct MapKitPlaceGeocoder: PlaceGeocoding {
 
 /// Whether public transport serves a place.
 protocol TransitCoverage: Sendable {
-    nonisolated func covers(_ point: LocationPoint) async -> Bool
+    /// `nil` when it cannot tell yet, such as before the timetable is installed.
+    nonisolated func covers(_ point: LocationPoint) async -> Bool?
 }
 
 /// A place is covered when a timetable stop is within walking distance.
@@ -46,8 +59,12 @@ nonisolated struct TimetableTransitCoverage: TransitCoverage {
     let gtfsService: any GTFSService
     var radiusMeters: Double = 1_500
 
-    func covers(_ point: LocationPoint) async -> Bool {
-        !(await gtfsService.nearbyStops(to: point, radiusMeters: radiusMeters, limit: 1)).isEmpty
+    func covers(_ point: LocationPoint) async -> Bool? {
+        if !(await gtfsService.nearbyStops(to: point, radiusMeters: radiusMeters, limit: 1)).isEmpty {
+            return true
+        }
+        // No stops nearby means nothing while the timetable is missing.
+        return await gtfsService.feedStatus().isReady ? false : nil
     }
 }
 
@@ -85,7 +102,7 @@ nonisolated struct EventDestinationResolver: Sendable {
                 latitude: coordinate.latitude,
                 longitude: coordinate.longitude
             )
-            return await isCovered(destination) ? .place(destination) : .noPlace
+            return await isCovered(destination) == true ? .place(destination) : .noPlace
         }
 
         guard let text = event.locationText?.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -96,16 +113,32 @@ nonisolated struct EventDestinationResolver: Sendable {
             return cached.destination.map(Resolution.place) ?? .noPlace
         }
         guard allowLookup else { return .needsLookup }
-        var destination: CommuteDestination?
-        if let point = await geocoder.coordinate(for: text) {
-            let candidate = CommuteDestination(name: name, latitude: point.latitude, longitude: point.longitude)
-            destination = await isCovered(candidate) ? candidate : nil
+        let point: LocationPoint?
+        do {
+            point = try await geocoder.coordinate(for: text)
+        } catch {
+            // A failed lookup says nothing about the place: try again next time.
+            return .noPlace
         }
-        store.cacheDestination(destination, for: text)
-        return destination.map(Resolution.place) ?? .noPlace
+        guard let point else {
+            store.cacheDestination(nil, for: text)
+            return .noPlace
+        }
+        let candidate = CommuteDestination(name: name, latitude: point.latitude, longitude: point.longitude)
+        switch await isCovered(candidate) {
+        case true?:
+            store.cacheDestination(candidate, for: text)
+            return .place(candidate)
+        case false?:
+            store.cacheDestination(nil, for: text)
+            return .noPlace
+        case nil:
+            // Coverage is unknown until the timetable is installed: don't remember.
+            return .noPlace
+        }
     }
 
-    private func isCovered(_ destination: CommuteDestination) async -> Bool {
+    private func isCovered(_ destination: CommuteDestination) async -> Bool? {
         await coverage.covers(destination.locationPoint)
     }
 
