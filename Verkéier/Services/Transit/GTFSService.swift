@@ -29,6 +29,8 @@ protocol GTFSService: Sendable {
     func transferRules(from stop: Stop) async -> [GTFSTransferRule]
     func routeShape(for tripID: String) async -> [RouteMapCoordinate]
     func routeShapes(for tripIDs: [String]) async -> [String: [RouteMapCoordinate]]
+    /// The installed feed's lines for `modes`, reduced to what the map should draw.
+    func networkLines(for modes: Set<TransportMode>) async -> [TransitNetworkLine]
 }
 
 extension GTFSService {
@@ -38,6 +40,8 @@ extension GTFSService {
     ) async -> GTFSFeedStatus {
         await refreshIfNeeded(force: force)
     }
+
+    func networkLines(for _: Set<TransportMode>) async -> [TransitNetworkLine] { [] }
 
     func routeShapes(for tripIDs: [String]) async -> [String: [RouteMapCoordinate]] {
         var shapes: [String: [RouteMapCoordinate]] = [:]

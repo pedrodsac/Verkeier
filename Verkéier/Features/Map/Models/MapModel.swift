@@ -33,6 +33,8 @@ final class MapModel {
     }
     private(set) var gtfsOnlyMapStops: [Stop] = []
     private(set) var bikeShareStations: [BikeShareStation] = []
+    /// Train and tram lines from the installed feed, drawn under stops and routes.
+    private(set) var networkLines = TransitNetworkLines.empty
 
     let defaultRegion = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 49.6116, longitude: 6.1319),
@@ -69,6 +71,13 @@ extension MapModel {
             walkingRouter: walkingRouter
         )
         await loadNearbyStopRoutes(using: gtfsService)
+    }
+
+    /// Loads the train and tram lines the map draws from the installed feed.
+    func loadNetworkLines(using gtfsService: any GTFSService) async {
+        let lines = await gtfsService.networkLines(for: [.train, .tram])
+        guard !Task.isCancelled else { return }
+        networkLines = TransitNetworkLines(generation: networkLines.generation + 1, lines: lines)
     }
 
     func loadBikeShareStations(using bikeShareService: any BikeShareService) async {

@@ -85,6 +85,22 @@ final class AppPreferences {
         didSet { defaults.set(showTrainStations, forKey: Keys.showTrainStations) }
     }
 
+    var showTrainLines: Bool {
+        didSet { defaults.set(showTrainLines, forKey: Keys.showTrainLines) }
+    }
+
+    var showTramLines: Bool {
+        didSet { defaults.set(showTramLines, forKey: Keys.showTramLines) }
+    }
+
+    /// The network lines the map draws, whether or not a route is shown.
+    var networkLineModes: Set<TransportMode> {
+        var modes: Set<TransportMode> = []
+        if showTrainLines { modes.insert(.train) }
+        if showTramLines { modes.insert(.tram) }
+        return modes
+    }
+
     var defaultReminderLeadTimeMinutes: Int {
         didSet { defaults.set(defaultReminderLeadTimeMinutes, forKey: Keys.defaultReminderLeadTime) }
     }
@@ -110,6 +126,8 @@ final class AppPreferences {
         showBusStops = Self.savedBool(forKey: Keys.showBusStops, defaults: defaults)
         showTramStops = Self.savedBool(forKey: Keys.showTramStops, defaults: defaults)
         showTrainStations = Self.savedBool(forKey: Keys.showTrainStations, defaults: defaults)
+        showTrainLines = Self.savedBool(forKey: Keys.showTrainLines, defaults: defaults)
+        showTramLines = Self.savedBool(forKey: Keys.showTramLines, defaults: defaults)
         let saved = defaults.integer(forKey: Keys.defaultReminderLeadTime)
         defaultReminderLeadTimeMinutes = saved > 0 ? saved : 5
     }
@@ -156,6 +174,8 @@ final class AppPreferences {
         static let showBusStops = "AppPreferences.showBusStops"
         static let showTramStops = "AppPreferences.showTramStops"
         static let showTrainStations = "AppPreferences.showTrainStations"
+        static let showTrainLines = "AppPreferences.showTrainLines"
+        static let showTramLines = "AppPreferences.showTramLines"
         static let defaultReminderLeadTime = "AppPreferences.defaultReminderLeadTime"
     }
 }

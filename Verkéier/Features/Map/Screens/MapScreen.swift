@@ -63,6 +63,7 @@ struct MapScreen: View {
         .task { await loadAppData() }
         .task(id: router.liveTripDetailSelection) { await followTripDetail() }
         .task(id: favouriteBoardsRefreshID) { await keepFavouriteBoardsCurrent() }
+        .task(id: networkLinesLoadID) { await loadNetworkLines() }
         .task(id: activeRouteFollowID) {
             await router.followActiveRoute(using: activeRouteRealtimeService, liveActivityManager: liveActivityManager)
         }
@@ -211,6 +212,18 @@ private extension MapScreen {
         let canLoadBoards = liveTransitService.isConfigured || favourites.gtfsFeedStatus.isReady
         let stopIDs = favourites.favouriteStops.map(\.id).joined(separator: "|")
         return "\(stopIDs)|\(router.selectedTab == .home)|\(canLoadBoards)"
+    }
+
+    /// Reloads the network lines when a feed is installed or updated, once any are wanted.
+    var networkLinesLoadID: String {
+        let status = favourites.gtfsFeedStatus
+        let downloadedAt = status.downloadedAt?.timeIntervalSince1970 ?? 0
+        return "\(status.isReady)|\(downloadedAt)|\(!preferences.networkLineModes.isEmpty)"
+    }
+
+    func loadNetworkLines() async {
+        guard favourites.gtfsFeedStatus.isReady, !preferences.networkLineModes.isEmpty else { return }
+        await map.loadNetworkLines(using: gtfsService)
     }
 
     func appear() {

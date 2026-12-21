@@ -45,7 +45,9 @@ struct StopsMapView: UIViewRepresentable {
             clipsToBounds = true
             registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) {
                 (view: MapContainerView, _: UITraitCollection) in
-                if let mapView = view.mapView { view.coordinator.routeContent.refreshAppearance(in: mapView) }
+                guard let mapView = view.mapView else { return }
+                view.coordinator.networkContent.refreshAppearance(in: mapView)
+                view.coordinator.routeContent.refreshAppearance(in: mapView)
             }
             registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) {
                 (view: MapContainerView, _: UITraitCollection) in
@@ -131,6 +133,12 @@ struct StopsMapView: UIViewRepresentable {
                     : []
                 coordinator.syncAnnotations(annotations, in: mapView)
             }
+            coordinator.networkContent.sync(
+                state.networkLines,
+                modes: state.networkLineModes,
+                isDimmed: showsRoute,
+                in: mapView
+            )
             if previous?.routeOverlay != state.routeOverlay {
                 coordinator.routeContent.sync(state.routeOverlay, in: mapView)
             }
@@ -156,6 +164,7 @@ struct StopsMapView: UIViewRepresentable {
         private var annotationsByKey: [String: StopMapAnnotation] = [:]
         private var bikeShareAnnotationsByKey: [String: BikeShareMapAnnotation] = [:]
         let routeContent = RouteMapContent()
+        let networkContent = NetworkLineContent()
         private var walkRing: MKCircle?
         // ponytail: fixed 10-min ring at ~80 m/min; add a walk-time picker to vary it.
         private let walkRingRadiusMeters: CLLocationDistance = 800
@@ -303,6 +312,12 @@ struct StopsMapView: UIViewRepresentable {
                 renderer.fillColor = UIColor.systemBlue.withAlphaComponent(0.12)
                 renderer.strokeColor = UIColor.systemBlue.withAlphaComponent(0.6)
                 renderer.lineWidth = 1.5
+                return renderer
+            }
+
+            if let lines = overlay as? MKMultiPolyline,
+                let renderer = networkContent.renderer(for: lines, traits: mapView.traitCollection)
+            {
                 return renderer
             }
 

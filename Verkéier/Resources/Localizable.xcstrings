@@ -57,35 +57,6 @@
         }
       }
     },
-    "—" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "—"
-          }
-        }
-      }
-    },
     "%@" : {
       "localizations" : {
         "de" : {
@@ -144,40 +115,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · Plataforma %2$@"
-          }
-        }
-      }
-    },
-    "%@ %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ %2$@"
           }
         }
       }
@@ -900,64 +837,6 @@
         }
       }
     },
-    "✓ Live updates" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Live-Updates"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Mises à jour en direct"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Live-Updates"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Atualizações em tempo real"
-          }
-        }
-      }
-    },
-    "✓ Timetable only" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Nur Fahrplan"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Horaires uniquement"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Nëmme Fuerplang"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "✓ Apenas horários"
-          }
-        }
-      }
-    },
     "0 transfers  ·  0.0 km  ·  Scheduled times" : {
       "localizations" : {
         "de" : {
@@ -1094,35 +973,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar lembrete de partida"
-          }
-        }
-      }
-    },
-    "Advanced" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erweitert"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avancé"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erweidert"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avançado"
           }
         }
       }
@@ -1407,35 +1257,6 @@
         }
       }
     },
-    "API" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API"
-          }
-        }
-      }
-    },
     "App" : {
       "localizations" : {
         "de" : {
@@ -1488,41 +1309,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aspeto"
-          }
-        }
-      }
-    },
-    "Arrivals: %@ – %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ankünfte: %1$@ – %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrivals: %1$@ – %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrivées : %1$@ – %2$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukënften: %1$@ – %2$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chegadas: %1$@ – %2$@"
           }
         }
       }
@@ -1806,35 +1592,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estações de bicicletas partilhadas"
-          }
-        }
-      }
-    },
-    "Board filters" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter der Abfahrtstafel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtres du tableau des départs"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtere vum Departurs-Board"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtros do painel de partidas"
           }
         }
       }
@@ -2234,35 +1991,6 @@
         }
       }
     },
-    "Check for GTFS update" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf GTFS-Aktualisierung prüfen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher une mise à jour GTFS"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No GTFS-Aktualiséierung kucken"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verificar atualização do GTFS"
-          }
-        }
-      }
-    },
     "Check your internet connection and try again. Without timetables, Verkéier can't search stops or plan journeys." : {
       "localizations" : {
         "de" : {
@@ -2431,66 +2159,8 @@
         }
       }
     },
-    "Choose which types of transport routes can include. Walking is always included." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle, welche Verkehrsmittel Routen enthalten dürfen. Fußwege sind immer enthalten."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez les types de transport autorisés dans les itinéraires. La marche est toujours incluse."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wielt, wéi eng Transportmëttel a Routen erlaabt sinn. Foussweeër sinn ëmmer abegraff."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha que tipos de transporte as rotas podem incluir. Os percursos a pé estão sempre incluídos."
-          }
-        }
-      }
-    },
     "Cloche d’Or" : {
       "shouldTranslate" : false
-    },
-    "Collapsed" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eingeklappt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replié"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zesummegeklappt"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recolhido"
-          }
-        }
-      }
     },
     "Color %@" : {
       "localizations" : {
@@ -2862,35 +2532,6 @@
         }
       }
     },
-    "Data" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnéeën"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados"
-          }
-        }
-      }
-    },
     "Data sources" : {
       "localizations" : {
         "de" : {
@@ -2915,35 +2556,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fontes de dados"
-          }
-        }
-      }
-    },
-    "Data Status" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datenstatus"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "État des données"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnéeëstatus"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estado dos dados"
           }
         }
       }
@@ -3172,41 +2784,6 @@
         }
       }
     },
-    "Departures: %@ – %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abfahrten: %1$@ – %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Departures: %1$@ – %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Départs : %1$@ – %2$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Departuren: %1$@ – %2$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partidas: %1$@ – %2$@"
-          }
-        }
-      }
-    },
     "Destination" : {
       "localizations" : {
         "de" : {
@@ -3431,35 +3008,6 @@
         }
       }
     },
-    "Downloading timetable…" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fahrplan wird heruntergeladen …"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Téléchargement des horaires…"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fuerplang gëtt erofgelueden…"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A descarregar horários…"
-          }
-        }
-      }
-    },
     "Downloading…" : {
       "localizations" : {
         "de" : {
@@ -3512,6 +3060,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arraste para reordenar. Toque num favorito para alterar a paragem."
+          }
+        }
+      }
+    },
+    "Draw the train and tram network on the map, including behind a route, line or trip." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt das Zug- und Straßenbahnnetz auf der Karte, auch hinter einer Route, Linie oder Fahrt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche le réseau de train et de tramway sur la carte, y compris derrière un itinéraire, une ligne ou un trajet."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weist den Zuch- an Tramsnetz op der Kaart, och hannert enger Route, Linn oder Rees."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra a rede de comboio e elétrico no mapa, incluindo por trás de uma rota, linha ou viagem."
           }
         }
       }
@@ -3574,35 +3150,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar favoritos"
-          }
-        }
-      }
-    },
-    "Edit labels" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Labels bearbeiten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modifier les étiquettes"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Labels änneren"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Editar etiquetas"
           }
         }
       }
@@ -3749,64 +3296,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eventos nas próximas"
-          }
-        }
-      }
-    },
-    "Expanded" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ausgeklappt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déplié"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opgeklappt"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expandido"
-          }
-        }
-      }
-    },
-    "Export support bundle" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support-Paket exportieren"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporter le paquet d’assistance"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support-Pak exportéieren"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar pacote de suporte"
           }
         }
       }
@@ -4834,35 +4323,6 @@
         }
       }
     },
-    "Last checked" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zuletzt geprüft"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dernière vérification"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lescht Iwwerpréiwung"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Última verificação"
-          }
-        }
-      }
-    },
     "Last service today" : {
       "localizations" : {
         "de" : {
@@ -5403,35 +4863,6 @@
         }
       }
     },
-    "Live updates" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live-Updates"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mises à jour en direct"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live-Updates"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualizações em tempo real"
-          }
-        }
-      }
-    },
     "Live updates unavailable · showing timetable" : {
       "localizations" : {
         "de" : {
@@ -5484,35 +4915,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A carregar avisos"
-          }
-        }
-      }
-    },
-    "Loading stops" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen werden geladen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement des arrêts"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêten ginn gelueden"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A carregar paragens"
           }
         }
       }
@@ -5747,31 +5149,30 @@
     "Lycée Bouneweg" : {
       "shouldTranslate" : false
     },
-    "Map" : {
-      "extractionState" : "stale",
+    "Map lines" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karte"
+            "value" : "Linien auf der Karte"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carte"
+            "value" : "Lignes sur la carte"
           }
         },
         "lb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaart"
+            "value" : "Linnen op der Kaart"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mapa"
+            "value" : "Linhas no mapa"
           }
         }
       }
@@ -5915,63 +5316,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estação de Mersch"
-          }
-        }
-      }
-    },
-    "min" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Min."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "min"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Min."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "min"
-          }
-        }
-      }
-    },
-    "Mode preference" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bevorzugtes Verkehrsmittel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mode préféré"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferéierte Modus"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferência de modo"
           }
         }
       }
@@ -6144,35 +5488,6 @@
         }
       }
     },
-    "Nearby stops" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen in der Nähe"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêts à proximité"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêten an der Géigend"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragens próximas"
-          }
-        }
-      }
-    },
     "Nearby Stops" : {
       "localizations" : {
         "de" : {
@@ -6197,35 +5512,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragens próximas"
-          }
-        }
-      }
-    },
-    "Nearby Suggestions" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorschläge in der Nähe"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggestions à proximité"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virschléi an der Géigend"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugestões próximas"
           }
         }
       }
@@ -7858,64 +7144,6 @@
         }
       }
     },
-    "Preferred transport" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bevorzugte Verkehrsmittel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transports préférés"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bevirzuchten Transport"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transportes preferidos"
-          }
-        }
-      }
-    },
-    "Preparing timetable data" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fahrplandaten werden vorbereitet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préparation des données horaires"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fuerplangdate gi virbereet"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A preparar dados dos horários"
-          }
-        }
-      }
-    },
     "Preparing…" : {
       "localizations" : {
         "de" : {
@@ -8084,35 +7312,6 @@
         }
       }
     },
-    "Refresh" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualisieren"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualiser"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktualiséieren"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualizar"
-          }
-        }
-      }
-    },
     "Refresh alerts" : {
       "localizations" : {
         "de" : {
@@ -8165,64 +7364,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizar partidas"
-          }
-        }
-      }
-    },
-    "Refreshing timetable" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fahrplan wird aktualisiert"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualisation des horaires"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fuerplang gëtt aktualiséiert"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A atualizar horários"
-          }
-        }
-      }
-    },
-    "Released" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veröffentlicht"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date de publication"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verëffentlecht"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data de lançamento"
           }
         }
       }
@@ -8541,35 +7682,6 @@
         }
       }
     },
-    "Reset filters" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter zurücksetzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réinitialiser les filtres"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filter zrécksetzen"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repor filtros"
-          }
-        }
-      }
-    },
     "Route options" : {
       "localizations" : {
         "de" : {
@@ -8874,35 +7986,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar favorito"
-          }
-        }
-      }
-    },
-    "Saved Stops" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gespeicherte Haltestellen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêts enregistrés"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gespäichert Arrêten"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragens guardadas"
           }
         }
       }
@@ -9781,35 +8864,6 @@
         }
       }
     },
-    "Status" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "État"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estado"
-          }
-        }
-      }
-    },
     "Stay aboard" : {
       "localizations" : {
         "de" : {
@@ -9838,35 +8892,6 @@
         }
       }
     },
-    "Stay aboard at %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei %1$@ im Fahrzeug bleiben"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restez à bord à %1$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bleift u Bord bei %1$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permaneça a bordo em %1$@"
-          }
-        }
-      }
-    },
     "Stop" : {
       "localizations" : {
         "de" : {
@@ -9891,35 +8916,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragem"
-          }
-        }
-      }
-    },
-    "Stop %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestelle %1$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêt %1$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêt %1$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragem %1$@"
           }
         }
       }
@@ -10200,64 +9196,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deixa de acompanhar uma partida e remove a respetiva Atividade em tempo real."
-          }
-        }
-      }
-    },
-    "Stops unavailable" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen nicht verfügbar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêts indisponibles"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêten net verfügbar"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paragens indisponíveis"
-          }
-        }
-      }
-    },
-    "Support" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Assistance"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suporte"
           }
         }
       }
@@ -10778,35 +9716,6 @@
         }
       }
     },
-    "Timetable only" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur Fahrplan"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horaires uniquement"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nëmme Fuerplang"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apenas horários"
-          }
-        }
-      }
-    },
     "Timetable still downloading. Reminders start once it is ready." : {
       "localizations" : {
         "de" : {
@@ -11177,6 +10086,34 @@
         }
       }
     },
+    "Train lines" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuglinien"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lignes de train"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuchlinnen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linhas de comboio"
+          }
+        }
+      }
+    },
     "Train stations" : {
       "localizations" : {
         "de" : {
@@ -11201,6 +10138,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estações de comboio"
+          }
+        }
+      }
+    },
+    "Tram lines" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straßenbahnlinien"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lignes de tramway"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tramslinnen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linhas de elétrico"
           }
         }
       }
@@ -11285,35 +10250,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragem de transbordo"
-          }
-        }
-      }
-    },
-    "Transit data details" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Details zu Verkehrsdaten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Détails des données de transport"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detailer zu den Transportdaten"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detalhes dos dados de transporte"
           }
         }
       }
@@ -11430,64 +10366,6 @@
         }
       }
     },
-    "Try again when your location is available." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versuche es erneut, sobald dein Standort verfügbar ist."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réessayez lorsque votre position sera disponible."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Probéier et nach eng Kéier, wann deng Plaz verfügbar ass."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tente novamente quando a sua localização estiver disponível."
-          }
-        }
-      }
-    },
-    "Try another stop name." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versuche es mit einem anderen Haltestellennamen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essayez un autre nom d’arrêt."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Probéier en aneren Numm vun engem Arrêt."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experimente outro nome de paragem."
-          }
-        }
-      }
-    },
     "Try another stop, address, or place name." : {
       "localizations" : {
         "de" : {
@@ -11574,41 +10452,6 @@
     },
     "Verkéier" : {
       "shouldTranslate" : false
-    },
-    "vel’OH! %@, %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vel’OH! %1$@, %2$@"
-          }
-        }
-      }
     },
     "Verkéier couldn't load departures from %@. Check your connection and try again." : {
       "localizations" : {

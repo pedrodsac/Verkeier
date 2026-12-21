@@ -205,8 +205,11 @@ actor MobiliteitGTFSService: GTFSService {
             let generation = (metadata?.generation ?? 0) + 1
             let installedDatabaseURL = nextGenerationDatabaseURL(generation: generation)
             let archiveURL: URL
-            if nationalUnchanged, FileManager.default.fileExists(atPath: Self.nationalArchiveURL(in: directoryURL).path) {
-                Self.debugLog("Night-bus supplement changed; re-importing the kept archive as generation \(generation).")
+            if nationalUnchanged, FileManager.default.fileExists(atPath: Self.nationalArchiveURL(in: directoryURL).path)
+            {
+                Self.debugLog(
+                    "Night-bus supplement changed; re-importing the kept archive as generation \(generation)."
+                )
                 archiveURL = Self.nationalArchiveURL(in: directoryURL)
             } else {
                 Self.debugLog("Downloading and importing generation \(generation).")
@@ -517,6 +520,12 @@ actor MobiliteitGTFSService: GTFSService {
         return raw.map {
             GTFSTransferRule(destinationStopID: $0.toStopID, minimumTransferSeconds: $0.minimumTransferSeconds)
         }
+    }
+
+    /// The open feed database, for queries kept in extensions of this service.
+    func installedStore() -> GTFSStore? {
+        loadInstalledFeedIfNeeded()
+        return store
     }
 
     func routeShape(for tripID: String) async -> [RouteMapCoordinate] {

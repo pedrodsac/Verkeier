@@ -54,6 +54,24 @@ struct StopsMapStateTests {
         observation.invalidate()
     }
 
+    @Test func networkLinesCompareByGenerationAndVisibleModes() {
+        let line = TransitNetworkLine(
+            id: "shape", mode: .tram,
+            coordinates: [RouteMapCoordinate(latitude: 49.6, longitude: 6.1),
+                          RouteMapCoordinate(latitude: 49.61, longitude: 6.12)]
+        )
+        var loaded = state()
+        loaded.networkLines = TransitNetworkLines(generation: 1, lines: [line])
+        var reloaded = loaded
+        reloaded.networkLines = TransitNetworkLines(generation: 1, lines: [])
+        #expect(loaded == reloaded)
+        #expect(state() != loaded)
+
+        var trams = loaded
+        trams.networkLineModes = [.tram]
+        #expect(loaded != trams)
+    }
+
     private func stop(name: String, latitude: Double, modes: [TransportMode]) -> Stop {
         Stop(id: "stop", name: name, location: LocationPoint(latitude: latitude, longitude: 6.13),
              modes: modes, dataSource: .mock)

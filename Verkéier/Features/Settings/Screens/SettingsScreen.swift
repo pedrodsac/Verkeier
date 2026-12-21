@@ -75,6 +75,19 @@ struct SettingsScreen: View {
                 Text("Choose which stops and stations appear on the map.")
             }
 
+            Section {
+                Toggle(isOn: $prefs.showTrainLines) {
+                    mapPinLabel("Train lines", mode: .train)
+                }
+                Toggle(isOn: $prefs.showTramLines) {
+                    mapPinLabel("Tram lines", mode: .tram)
+                }
+            } header: {
+                Text("Map lines")
+            } footer: {
+                Text("Draw the train and tram network on the map, including behind a route, line or trip.")
+            }
+
             Section("Reminders") {
                 Picker("Reminder", selection: $prefs.defaultReminderLeadTimeMinutes) {
                     ForEach(AppPreferences.reminderLeadTimeOptions, id: \.self) { minutes in

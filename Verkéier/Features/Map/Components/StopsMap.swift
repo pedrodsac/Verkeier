@@ -28,7 +28,9 @@ struct StopsMap: View {
                 alertStopIds: Set(alerts.alerts.flatMap(\.affectedStopIds)),
                 bikeShareStations: mapBikeShareStations,
                 routeOverlay: mapRouteOverlay,
-                hideMapPins: shouldHideMapPins
+                hideMapPins: shouldHideMapPins,
+                networkLines: map.networkLines,
+                networkLineModes: preferences.networkLineModes
             ),
             selectStop: { router.show([.stopDetail($0)]) },
             selectStopGroup: { router.openStopGroup($0, bikeShareStations: $1) },
