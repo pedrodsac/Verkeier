@@ -9131,34 +9131,6 @@
         }
       }
     },
-    "Search stops" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen suchen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher des arrêts"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Arrête sichen"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesquisar paragens"
-          }
-        }
-      }
-    },
     "Search Stops and Places" : {
       "localizations" : {
         "de" : {
@@ -11599,6 +11571,9 @@
           }
         }
       }
+    },
+    "Verkéier" : {
+      "shouldTranslate" : false
     },
     "vel’OH! %@, %@" : {
       "extractionState" : "stale",

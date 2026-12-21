@@ -5,7 +5,7 @@ struct StopSearchBar: UIViewRepresentable {
     @Binding var text: String
     @Binding var isActive: Bool
     @Binding var focusRequested: Bool
-    var placeholder = "Search stops"
+    var placeholder = "Verkéier"
     var accessibilityIdentifier = "stop-search"
     var accessibilityLabel = "Stop search"
     let onActivate: () -> Void

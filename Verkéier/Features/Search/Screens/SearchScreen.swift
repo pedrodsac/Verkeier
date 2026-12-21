@@ -106,7 +106,7 @@ private struct SearchSuggestions: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ContentUnavailableView(
-                    "Search stops",
+                    "Verkéier",
                     systemImage: "tram",
                     description: Text("Start typing to search places and addresses.")
                 )
