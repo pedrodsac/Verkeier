@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The route started on iPhone: what to do now, then each ride in turn.
+/// The route planned from the watch: what to do now, then each ride in turn.
 ///
 /// The phone's full timeline does not fit a wrist, so the route is reduced to
 /// rides (line, direction, departure, where to get off) with walks as single

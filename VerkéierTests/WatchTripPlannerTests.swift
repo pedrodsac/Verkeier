@@ -53,34 +53,31 @@ struct WatchTripPlannerTests {
 
     private func planner(
         _ result: Result<RouteCalculation, RoutingError>,
-        favourite: Stop? = nil,
-        started: StartedRoutes
+        favourite: Stop? = nil
     ) -> WatchTripPlanner {
         let stop = favourite ?? self.stop
         return WatchTripPlanner(
             routeService: FixedRouteService(result: result),
             favourite: { $0 == stop.id ? stop : nil },
-            start: { started.routes.append($0) },
             now: { [now] in now }
         )
     }
 
-    @Test func startsTheRecommendedRoute() async {
-        let started = StartedRoutes()
+    @Test func repliesWithTheRecommendedRoute() async {
         let calculation = RouteCalculation(
             options: [option("early", departure: 60, arrival: 900), option("later", departure: 300, arrival: 1200)],
             selectedOptionID: "later"
         )
-        let reply = await planner(.success(calculation), started: started).reply(to: request)
+        let reply = await planner(.success(calculation)).reply(to: request)
 
-        #expect(started.routes.map(\.id) == ["later"])
-        #expect(started.routes.first?.originTitle == "Current Location")
-        #expect(started.routes.first?.destinationTitle == "Hamilius")
         guard case .started(let route) = reply else {
-            Issue.record("Expected a started route, got \(reply)")
+            Issue.record("Expected a planned route, got \(reply)")
             return
         }
+        #expect(route.id == "later")
+        #expect(route.originTitle == "Current Location")
         #expect(route.destinationTitle == "Hamilius")
+        #expect(route.startedAt == now)
     }
 
     @Test func skipsARecommendationThatHasLeft() {
@@ -106,13 +103,11 @@ struct WatchTripPlannerTests {
         #expect(WatchTripPlanner.bestOption(in: calculation, at: now) == nil)
     }
 
-    @Test func explainsWhyNothingStarted() async {
-        let started = StartedRoutes()
-        let noTransit = await planner(.failure(.noPublicTransportRoute), started: started).reply(to: request)
-        let unknownStop = await planner(.failure(.noRouteFound), started: started)
+    @Test func explainsWhyNothingWasPlanned() async {
+        let noTransit = await planner(.failure(.noPublicTransportRoute)).reply(to: request)
+        let unknownStop = await planner(.failure(.noRouteFound))
             .reply(to: WatchTripRequest(stopID: "elsewhere", latitude: 0, longitude: 0))
 
-        #expect(started.routes.isEmpty)
         #expect(noTransit == .failed(WatchTripPlanner.message(for: RoutingError.noPublicTransportRoute)))
         #expect(unknownStop == .failed("This stop is no longer a favourite."))
     }
@@ -125,11 +120,6 @@ struct WatchTripPlannerTests {
         let reply = WatchTripReply.failed("No route")
         #expect(WatchTripReply(message: reply.message()) == reply)
     }
-}
-
-@MainActor
-private final class StartedRoutes {
-    var routes: [ActiveRoute] = []
 }
 
 private struct FixedRouteService: RouteService {

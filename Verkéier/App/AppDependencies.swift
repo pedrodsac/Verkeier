@@ -21,7 +21,7 @@ extension EnvironmentValues {
     @Entry var liveTransitService: any LiveTransitService = UnavailableLiveTransitService()
     @Entry var tripDetailService: any TripDetailService = UnavailableTripDetailService()
     @Entry var routeService: any RouteService = MapKitRouteService()
-    @Entry var activeRouteRealtimeService: any ActiveRouteRealtimeService = UnavailableActiveRouteRealtimeService()
+    @Entry var routeRealtimeService: any RouteRealtimeService = UnavailableRouteRealtimeService()
     @Entry var walkingRouter: any WalkingRouting = UnavailableWalkingRouter()
     @Entry var routingOptimisationService: any RoutingOptimisationService = UnavailableRoutingOptimisationService()
     @Entry var avlClient: any AVLClient = LiveAVLClient(
@@ -32,7 +32,6 @@ extension EnvironmentValues {
         .departureReminderService
     @Entry var disruptionAlertService: DisruptionAlertService = EnvironmentDependencyDefaults.disruptionAlertService
     @Entry var commuteReminderService: CommuteReminderService = EnvironmentDependencyDefaults.commuteReminderService
-    @Entry var watchSync: PhoneWatchSync = .shared
     // ponytail: stubbed — wire when the respective feed/dataset is confirmed.
     @Entry var routeReliabilityService: any RouteReliabilityService = UnavailableRouteReliabilityService()
     @Entry var parkAndRideService: any ParkAndRideService = UnavailableParkAndRideService()

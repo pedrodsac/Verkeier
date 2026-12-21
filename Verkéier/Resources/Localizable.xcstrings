@@ -3154,90 +3154,6 @@
         }
       }
     },
-    "End route" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route beenden"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminer l’itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route ofschléissen"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminar rota"
-          }
-        }
-      }
-    },
-    "End Route" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route beenden"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminer l’itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route ofschléissen"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminar rota"
-          }
-        }
-      }
-    },
-    "Ends the route you started and removes its Live Activity." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beendet die gestartete Route und entfernt ihre Live-Aktivität."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Termine l’itinéraire en cours et retire son activité en direct."
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schléisst déi gestarte Route of an hëlt hir Live-Aktivitéit ewech."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Termina a rota iniciada e remove a respetiva Atividade em tempo real."
-          }
-        }
-      }
-    },
     "Esch-sur-Alzette" : {
       "shouldTranslate" : false
     },
@@ -3983,34 +3899,6 @@
     },
     "Hesperange" : {
       "shouldTranslate" : false
-    },
-    "Hides the route timeline" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blendet den Routenverlauf aus"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masque la chronologie de l’itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verstoppt d’Routechronologie"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oculta a cronologia da rota"
-          }
-        }
-      }
     },
     "Home" : {
       "localizations" : {
@@ -6583,34 +6471,6 @@
     "Pfaffenthal-Kirchberg" : {
       "shouldTranslate" : false
     },
-    "Pins the route above the map and keeps its times live" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heftet die Route über der Karte an und hält ihre Zeiten aktuell"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Épingle l’itinéraire au-dessus de la carte et garde ses horaires à jour en direct"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pinnt d’Route iwwer der Kaart a hält hir Zäiten aktuell"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixa a rota acima do mapa e mantém os horários em tempo real"
-          }
-        }
-      }
-    },
     "Places & Addresses" : {
       "localizations" : {
         "de" : {
@@ -8637,34 +8497,6 @@
         }
       }
     },
-    "Shows the route timeline" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeigt den Routenverlauf"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affiche la chronologie de l’itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weist d’Routechronologie"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra a cronologia da rota"
-          }
-        }
-      }
-    },
     "Shows the stops around you in Verkéier." : {
       "localizations" : {
         "de" : {
@@ -8751,62 +8583,6 @@
     },
     "Stäreplaz, Étoile" : {
       "shouldTranslate" : false
-    },
-    "Start route" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route starten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Démarrer l’itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route starten"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar rota"
-          }
-        }
-      }
-    },
-    "Start this route instead" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stattdessen diese Route starten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Démarrer plutôt cet itinéraire"
-          }
-        },
-        "lb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amplaz dës Route starten"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar esta rota em vez disso"
-          }
-        }
-      }
     },
     "Start typing to search places and addresses." : {
       "localizations" : {

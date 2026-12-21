@@ -1,8 +1,7 @@
 import Foundation
 
 /// Answers Apple Watch when it asks for a route from the wrist to a favourite
-/// stop: plans it with the app's own router, starts the best option as the
-/// active route and sends it back.
+/// stop: plans it with the app's own router and sends the best option back.
 ///
 /// The watch can wake the app in the background for this, with no screen
 /// loaded, so the planner takes what it needs as closures instead of going
@@ -11,26 +10,22 @@ import Foundation
 final class WatchTripPlanner {
     /// Well inside the time the watch waits for a reply.
     static let timeout: Duration = .seconds(25)
-    /// The origin's title in the started route, as the route planner names it.
+    /// The origin's title in the planned route, as the route planner names it.
     static let originTitle = "Current Location"
 
     private let routeService: any RouteService
     private let favourite: @MainActor (String) -> Stop?
-    private let start: @MainActor (ActiveRoute) async -> Void
     private let now: @Sendable () -> Date
 
     /// - Parameters:
     ///   - favourite: The favourite stop with this id, or `nil`.
-    ///   - start: Pins the route and passes it on to the Live Activity and the watch.
     init(
         routeService: any RouteService,
         favourite: @escaping @MainActor (String) -> Stop?,
-        start: @escaping @MainActor (ActiveRoute) async -> Void,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.routeService = routeService
         self.favourite = favourite
-        self.start = start
         self.now = now
     }
 
@@ -54,15 +49,13 @@ final class WatchTripPlanner {
         guard let option = Self.bestOption(in: calculation, at: startedAt) else {
             return .failed(Self.message(for: RoutingError.noPublicTransportRoute))
         }
-        let route = ActiveRoute(
+        let route = WatchRoute(
             option: option,
             originTitle: Self.originTitle,
             destinationTitle: destination.displayTitle,
-            startedAt: startedAt,
-            lastRefreshedAt: startedAt
+            plannedAt: startedAt
         )
-        await start(route)
-        return .started(WatchRoute(route))
+        return .started(route)
     }
 
     /// The option the router recommends, as iPhone would show it first, when

@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 /// Shared look of the Live Activities: line colours, badges, status chips
-/// and countdowns, so the departure and route activities read as one family.
+/// and countdowns, so every activity reads as one family.
 enum ActivityStyle {
     static func lineColor(_ kind: LineKind?) -> Color {
         switch kind {
@@ -51,15 +51,6 @@ extension DepartureActivityAttributes.ContentState {
     var status: ActivityStatus {
         if isCancelled { return .init(text: statusText, tone: .cancelled) }
         if (delayMinutes ?? 0) > 0 { return .init(text: statusText, tone: .late) }
-        if delayMinutes != nil { return .init(text: statusText, tone: .good) }
-        return .init(text: statusText, tone: .noLiveData)
-    }
-}
-
-extension RouteActivityAttributes.ContentState {
-    var status: ActivityStatus {
-        if isCancelled { return .init(text: statusText, tone: .cancelled) }
-        if isDisrupted || (delayMinutes ?? 0) > 0 { return .init(text: statusText, tone: .late) }
         if delayMinutes != nil { return .init(text: statusText, tone: .good) }
         return .init(text: statusText, tone: .noLiveData)
     }

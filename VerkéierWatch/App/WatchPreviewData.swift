@@ -130,14 +130,13 @@ nonisolated enum WatchPreviewData {
         )
     }
 
-    static func payload(withRoute: Bool) -> WatchSyncPayload {
+    static func payload() -> WatchSyncPayload {
         WatchSyncPayload(
             favourites: favourites.map {
                 var stop = SharedFavouriteStop(id: $0.id, name: $0.name, locality: $0.locality)
                 stop.liveStationID = $0.liveStationID
                 return stop
-            },
-            route: withRoute ? route(startingIn: -2) : nil
+            }
         )
     }
 }

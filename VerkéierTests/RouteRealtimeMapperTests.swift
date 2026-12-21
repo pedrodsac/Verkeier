@@ -2,15 +2,15 @@ import Foundation
 import Testing
 @testable import Verkeier
 
-@Suite("Active route live timings")
-struct ActiveRouteRealtimeMapperTests {
+@Suite("Route live timings")
+struct RouteRealtimeMapperTests {
     private let anchor = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test func delayedRunMovesItsRideAndTheWalkAfterIt() throws {
         let ride = transit("ride", departs: 0, arrives: 600)
         let walk = walking("walk", departs: 600, arrives: 900)
         let option = route([ride, walk])
-        let refreshed = ActiveRouteRealtimeMapper.apply(
+        let refreshed = RouteRealtimeMapper.apply(
             ["ride": run(departure: 120, arrival: 180, of: ride)],
             to: option
         )
@@ -33,7 +33,7 @@ struct ActiveRouteRealtimeMapperTests {
 
     @Test func onTimeRunIsLive() throws {
         let ride = transit("ride", departs: 0, arrives: 600)
-        let refreshed = ActiveRouteRealtimeMapper.apply(["ride": run(departure: 0, arrival: 0, of: ride)], to: route([ride]))
+        let refreshed = RouteRealtimeMapper.apply(["ride": run(departure: 0, arrival: 0, of: ride)], to: route([ride]))
         let leg = try #require(refreshed.transitLegs.first)
         #expect(leg.liveStatus == .live)
         #expect(leg.delayMinutes == 0)
@@ -41,25 +41,25 @@ struct ActiveRouteRealtimeMapperTests {
 
     @Test func cancelledRunIsMarkedCancelled() throws {
         let ride = transit("ride", departs: 0, arrives: 600)
-        let timings = ActiveRouteTripTimings(stops: [], isCancelled: true, liveDataAvailable: true)
-        let refreshed = ActiveRouteRealtimeMapper.apply(["ride": timings], to: route([ride]))
+        let timings = RouteTripTimings(stops: [], isCancelled: true, liveDataAvailable: true)
+        let refreshed = RouteRealtimeMapper.apply(["ride": timings], to: route([ride]))
         #expect(refreshed.transitLegs.first?.liveStatus == .cancelled)
     }
 
     @Test func runWithoutLiveDataKeepsTheLeg() {
         let ride = transit("ride", departs: 0, arrives: 600)
-        let timings = ActiveRouteTripTimings(stops: [], isCancelled: false, liveDataAvailable: false)
-        let refreshed = ActiveRouteRealtimeMapper.apply(["ride": timings], to: route([ride]))
+        let timings = RouteTripTimings(stops: [], isCancelled: false, liveDataAvailable: false)
+        let refreshed = RouteRealtimeMapper.apply(["ride": timings], to: route([ride]))
         #expect(refreshed.plan.legs == [ride])
     }
 
     @Test func stopWithoutAFreshPredictionKeepsTheLastOne() throws {
-        let earlier = ActiveRouteRealtimeMapper.apply(
+        let earlier = RouteRealtimeMapper.apply(
             ["ride": run(departure: 240, arrival: 240, of: transit("ride", departs: 0, arrives: 600))],
             to: route([transit("ride", departs: 0, arrives: 600)])
         )
         let ride = try #require(earlier.transitLegs.first)
-        let onlyArrival = ActiveRouteTripTimings(
+        let onlyArrival = RouteTripTimings(
             stops: [
                 .init(
                     sequence: try #require(ride.alightingStopSequence),
@@ -71,7 +71,7 @@ struct ActiveRouteRealtimeMapperTests {
             isCancelled: false,
             liveDataAvailable: true
         )
-        let refreshed = ActiveRouteRealtimeMapper.apply(["ride": onlyArrival], to: earlier)
+        let refreshed = RouteRealtimeMapper.apply(["ride": onlyArrival], to: earlier)
         let leg = try #require(refreshed.transitLegs.first)
         #expect(leg.departureTime == anchor.addingTimeInterval(240))
         #expect(leg.arrivalTime == anchor.addingTimeInterval(660))
@@ -93,7 +93,7 @@ struct ActiveRouteRealtimeMapperTests {
             isCancelled: false,
             liveDataAvailable: true
         )
-        let leg = try #require(ActiveRouteRealtimeMapper.apply(["ride": timings], to: route([ride])).transitLegs.first)
+        let leg = try #require(RouteRealtimeMapper.apply(["ride": timings], to: route([ride])).transitLegs.first)
         #expect(leg.departureTimingSource == .observed)
         #expect(leg.platform == "2")
     }
@@ -102,20 +102,20 @@ struct ActiveRouteRealtimeMapperTests {
         let first = transit("first", departs: 0, arrives: 600)
         let transfer = walking("transfer", departs: 600, arrives: 780)
         let second = transit("second", departs: 1_080, arrives: 1_800)
-        let refreshed = ActiveRouteRealtimeMapper.apply(
+        let refreshed = RouteRealtimeMapper.apply(
             ["first": run(departure: 300, arrival: 420, of: first)],
             to: route([first, transfer, second])
         )
         let next = try #require(refreshed.transitLegs.last)
-        #expect(next.transferWarning == ActiveRouteRealtimeMapper.connectionMissWarning)
+        #expect(next.transferWarning == RouteRealtimeMapper.connectionMissWarning)
     }
 
     @Test func recoveredConnectionClearsItsWarning() throws {
         let first = transit("first", departs: 0, arrives: 600)
         let transfer = walking("transfer", departs: 600, arrives: 720)
         var second = transit("second", departs: 1_500, arrives: 2_100)
-        second.transferWarning = ActiveRouteRealtimeMapper.connectionMissWarning
-        let refreshed = ActiveRouteRealtimeMapper.apply(
+        second.transferWarning = RouteRealtimeMapper.connectionMissWarning
+        let refreshed = RouteRealtimeMapper.apply(
             ["first": run(departure: 0, arrival: 0, of: first)],
             to: route([first, transfer, second])
         )
@@ -125,11 +125,11 @@ struct ActiveRouteRealtimeMapperTests {
     @Test func shortButPossibleConnectionIsTight() throws {
         let first = transit("first", departs: 0, arrives: 600)
         let second = transit("second", departs: 900, arrives: 1_500)
-        let refreshed = ActiveRouteRealtimeMapper.apply(
+        let refreshed = RouteRealtimeMapper.apply(
             ["first": run(departure: 0, arrival: 180, of: first)],
             to: route([first, second])
         )
-        #expect(refreshed.transitLegs.last?.transferWarning == ActiveRouteRealtimeMapper.tightTransferWarning)
+        #expect(refreshed.transitLegs.last?.transferWarning == RouteRealtimeMapper.tightTransferWarning)
     }
 
     // MARK: - Fixtures
@@ -176,7 +176,7 @@ struct ActiveRouteRealtimeMapperTests {
     }
 
     /// Live times for a leg's run, as delays in seconds at boarding and alighting.
-    private func run(departure: TimeInterval, arrival: TimeInterval, of leg: RoutePlan.Leg) -> ActiveRouteTripTimings {
+    private func run(departure: TimeInterval, arrival: TimeInterval, of leg: RoutePlan.Leg) -> RouteTripTimings {
         let scheduledDeparture = leg.scheduledDepartureTime ?? anchor
         let scheduledArrival = leg.scheduledArrivalTime ?? anchor
         return .init(

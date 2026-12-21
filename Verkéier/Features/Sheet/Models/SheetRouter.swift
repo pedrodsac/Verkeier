@@ -21,8 +21,6 @@ final class SheetRouter {
     /// Set while a trip detail is open (see `SheetRouter+TripDetail.swift`).
     @ObservationIgnored var tripDetailReturn: TripDetailReturn?
     @ObservationIgnored var tripDetailMapDidFit = false
-    /// The sheet height to restore when the expanded active route collapses.
-    @ObservationIgnored var activeRouteReturnDetent: SheetDetent?
     /// The stop a link or intent just asked for, as opposed to the rider.
     @ObservationIgnored var stopOpenedFromLink: String?
 
@@ -114,7 +112,8 @@ extension SheetRouter {
             planPath.prefix { route in
                 if case .routePlaceSearch = route { return false }
                 return true
-            })
+            }
+        )
     }
 
     func expand() {

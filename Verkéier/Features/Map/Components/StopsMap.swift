@@ -12,7 +12,6 @@ struct StopsMap: View {
     @Environment(RoutePlannerModel.self) private var routePlanner
     @Environment(AlertsModel.self) private var alerts
     @Environment(FavouritesModel.self) private var favourites
-    @Environment(ActiveRouteModel.self) private var activeRoute
     @Environment(SheetRouter.self) private var router
     @Environment(\.gtfsService) private var gtfsService
 
@@ -106,8 +105,7 @@ struct StopsMap: View {
         case .lineDetail:
             return lineDetail.selectedLineDetail?.mapOverlay
         default:
-            // The expanded active route draws its path when no other route does.
-            return activeRoute.isExpanded ? activeRoute.route?.option.mapOverlay : nil
+            return nil
         }
     }
 

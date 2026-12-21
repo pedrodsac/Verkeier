@@ -2,13 +2,13 @@ import Foundation
 
 /// Refreshes the transit legs of one route with live data. It reads each run
 /// directly, so it works after the route search that found the route is gone.
-protocol ActiveRouteRealtimeService: Sendable {
+protocol RouteRealtimeService: Sendable {
     /// Whether live data can be read at all, such as when a proxy is configured.
     nonisolated var isAvailable: Bool { get }
     nonisolated func refreshedOption(_ option: RouteOption) async throws -> RouteOption
 }
 
-nonisolated enum ActiveRouteRealtimeError: Error, LocalizedError {
+nonisolated enum RouteRealtimeError: Error, LocalizedError {
     case unavailable
 
     var errorDescription: String? {
@@ -17,23 +17,23 @@ nonisolated enum ActiveRouteRealtimeError: Error, LocalizedError {
 }
 
 /// Used where no live data source exists, such as in tests and previews.
-nonisolated struct UnavailableActiveRouteRealtimeService: ActiveRouteRealtimeService {
+nonisolated struct UnavailableRouteRealtimeService: RouteRealtimeService {
     nonisolated var isAvailable: Bool { false }
 
     nonisolated func refreshedOption(_ option: RouteOption) async throws -> RouteOption {
-        throw ActiveRouteRealtimeError.unavailable
+        throw RouteRealtimeError.unavailable
     }
 }
 
 /// Delays every transit leg by a fixed amount, for previews and tests.
-nonisolated struct FixtureActiveRouteRealtimeService: ActiveRouteRealtimeService {
+nonisolated struct FixtureRouteRealtimeService: RouteRealtimeService {
     var delay: TimeInterval = 120
     var observedAt: Date = .now
 
     nonisolated var isAvailable: Bool { true }
 
     nonisolated func refreshedOption(_ option: RouteOption) async throws -> RouteOption {
-        var timings: [String: ActiveRouteTripTimings] = [:]
+        var timings: [String: RouteTripTimings] = [:]
         for leg in option.transitLegs {
             guard let board = leg.boardingStopSequence, let alight = leg.alightingStopSequence,
                 let departure = leg.scheduledDepartureTime, let arrival = leg.scheduledArrivalTime
@@ -57,12 +57,12 @@ nonisolated struct FixtureActiveRouteRealtimeService: ActiveRouteRealtimeService
                 liveDataAvailable: true
             )
         }
-        return ActiveRouteRealtimeMapper.apply(timings, to: option)
+        return RouteRealtimeMapper.apply(timings, to: option)
     }
 }
 
 /// Live timings for one run, keyed by the stop sequences of the trip.
-nonisolated struct ActiveRouteTripTimings: Hashable, Sendable {
+nonisolated struct RouteTripTimings: Hashable, Sendable {
     nonisolated struct Event: Hashable, Sendable {
         let scheduled: Date
         let realtime: Date?

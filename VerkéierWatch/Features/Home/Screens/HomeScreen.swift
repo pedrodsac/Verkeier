@@ -64,7 +64,7 @@ struct HomeScreen: View {
 
     private func list(at now: Date) -> some View {
         List {
-            if let route = model.activeRoute(at: now) {
+            if let route = model.currentRoute(at: now) {
                 Section {
                     NavigationLink(value: HomeDestination.route) {
                         RouteSummaryCard(route: route, now: now)
@@ -156,7 +156,7 @@ enum HomeDestination: Hashable {
 
 #Preview("With a route") {
     HomeScreen()
-        .watchPreviewEnvironment(payload: WatchPreviewData.payload(withRoute: true))
+        .watchPreviewEnvironment(payload: WatchPreviewData.payload(), route: WatchPreviewData.route(startingIn: -2))
 }
 
 #Preview("First launch") {

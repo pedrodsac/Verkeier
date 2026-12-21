@@ -7,13 +7,13 @@ import MobiliteitKit
 /// their run. Walks after a ride move with that ride's arrival. Connections
 /// are checked again with the new times. Legs without timings keep their
 /// previous values.
-nonisolated enum ActiveRouteRealtimeMapper {
+nonisolated enum RouteRealtimeMapper {
     /// The leg warning ``RouteOption/status(at:)`` reads as a missed connection.
     static let connectionMissWarning = "Connection miss"
     static let tightTransferWarning = "Tight transfer"
 
     /// - Parameter timings: Live timings keyed by transit leg id.
-    static func apply(_ timings: [String: ActiveRouteTripTimings], to option: RouteOption) -> RouteOption {
+    static func apply(_ timings: [String: RouteTripTimings], to option: RouteOption) -> RouteOption {
         var legs = option.plan.legs
         var shift: TimeInterval = 0
         for index in legs.indices {
@@ -50,7 +50,7 @@ nonisolated enum ActiveRouteRealtimeMapper {
         return refreshed
     }
 
-    private static func updatedTransitLeg(_ leg: RoutePlan.Leg, run: ActiveRouteTripTimings) -> RoutePlan.Leg? {
+    private static func updatedTransitLeg(_ leg: RoutePlan.Leg, run: RouteTripTimings) -> RoutePlan.Leg? {
         guard let boardSequence = leg.boardingStopSequence, let alightSequence = leg.alightingStopSequence else {
             return nil
         }

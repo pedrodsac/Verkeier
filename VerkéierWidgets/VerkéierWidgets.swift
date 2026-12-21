@@ -21,7 +21,6 @@ struct VerkéierWidgets: WidgetBundle {
     var body: some Widget {
         DeparturesSummaryWidget()
         DepartureCountdownActivityWidget.Supplemental()
-        RouteActivityWidget.Supplemental()
         TrackDepartureControl()
         StopDeparturesControl()
         NearbyStopsControl()
@@ -36,6 +35,5 @@ struct VerkéierLegacyWidgets: WidgetBundle {
     var body: some Widget {
         DeparturesSummaryWidget()
         DepartureCountdownActivityWidget()
-        RouteActivityWidget()
     }
 }

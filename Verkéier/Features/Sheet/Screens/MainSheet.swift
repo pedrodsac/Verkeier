@@ -12,13 +12,6 @@ struct MainSheet: View {
     @State private var isSearchActive = false
     @State private var focusSearch = false
 
-    /// Whether the sheet only peeks out below the expanded active route.
-    private let isPeeking: Bool
-
-    init(isPeeking: Bool = false) {
-        self.isPeeking = isPeeking
-    }
-
     var body: some View {
         tabView
             // A sheet has its own presentation host. Keep its preferred scheme
@@ -50,17 +43,14 @@ struct MainSheet: View {
     private var tabView: some View {
         TabView(selection: Bindable(router).selectedTab) {
             homeTab
-                .toolbar(tabBarVisibility, for: .tabBar)
                 .tabItem { Label("Home", systemImage: "train.side.front.car") }
                 .tag(SheetTab.home)
 
             planTab
-                .toolbar(tabBarVisibility, for: .tabBar)
                 .tabItem { Label("Plan", systemImage: "arrow.triangle.turn.up.right.diamond") }
                 .tag(SheetTab.plan)
 
             settingsTab
-                .toolbar(tabBarVisibility, for: .tabBar)
                 .tabItem { Label("Settings", systemImage: "gear") }
                 .tag(SheetTab.settings)
         }
@@ -110,14 +100,14 @@ struct MainSheet: View {
                 }
         }
     }
-	
-	private var settingsTab: some View {
-		NavigationStack {
-			SettingsScreen()
-				.navigationTitle("Settings")
-				.toolbarTitleDisplayMode(.inline)
-		}
-	}
+
+    private var settingsTab: some View {
+        NavigationStack {
+            SettingsScreen()
+                .navigationTitle("Settings")
+                .toolbarTitleDisplayMode(.inline)
+        }
+    }
 
     private var tabBarBackground: AnyShapeStyle {
         return AnyShapeStyle(.regularMaterial)
@@ -129,12 +119,6 @@ struct MainSheet: View {
 
     private var shouldShowSearchBar: Bool {
         router.selectedTab == .home && (router.homePath.isEmpty || isSearchRoute)
-    }
-
-    /// The tab bar would cover the peeking sheet's top row, so it hides until
-    /// the sheet grows again.
-    private var tabBarVisibility: Visibility {
-        isPeeking ? .hidden : .visible
     }
 
     private var navigationBarVisibility: Visibility {

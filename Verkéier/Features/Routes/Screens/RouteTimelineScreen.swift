@@ -5,11 +5,8 @@ import SwiftUI
 struct RouteTimelineScreen: View {
     @Environment(RoutePlannerModel.self) private var model
     @Environment(AlertsModel.self) private var alerts
-    @Environment(ActiveRouteModel.self) private var activeRoute
-    @Environment(SheetRouter.self) private var router
-    @Environment(\.liveActivityManager) private var liveActivityManager
     @Environment(\.routeService) private var routeService
-    @Environment(\.activeRouteRealtimeService) private var runRefresher
+    @Environment(\.routeRealtimeService) private var runRefresher
 
     var body: some View {
         ScrollView {
@@ -42,8 +39,6 @@ struct RouteTimelineScreen: View {
                     RouteAlertsSection(alerts: routeAlerts)
                 }
 
-                routeControl(for: selectedOption)
-
                 ShareLink(
                     item: selectedOption.shareText(
                         originTitle: model.originTitle,
@@ -67,34 +62,5 @@ struct RouteTimelineScreen: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// Starts the route, or ends it when it is the active one.
-    @ViewBuilder
-    private func routeControl(for option: RouteOption) -> some View {
-        if activeRoute.isActive(optionID: option.id) {
-            Button(role: .destructive) {
-                Task { await router.endActiveRoute(liveActivityManager: liveActivityManager) }
-            } label: {
-                Label("End route", systemImage: "xmark.circle.fill")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
-        } else if router.canStartSelectedRoute {
-            Button {
-                Task { await router.startSelectedRoute(liveActivityManager: liveActivityManager) }
-            } label: {
-                Label(
-                    activeRoute.isActive ? "Start this route instead" : "Start route",
-                    systemImage: "location.north.fill"
-                )
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .accessibilityHint("Pins the route above the map and keeps its times live")
-        }
     }
 }

@@ -26,7 +26,7 @@ extension RoutePlannerModel {
     /// replaced by a later search.
     func refreshSelectedRouteRealtime(
         using service: any RouteService,
-        runRefresher: any ActiveRouteRealtimeService = UnavailableActiveRouteRealtimeService()
+        runRefresher: any RouteRealtimeService = UnavailableRouteRealtimeService()
     ) async {
         guard let request = routeRealtimeRequest else {
             routeRealtimeLog.debug(
@@ -96,7 +96,7 @@ extension RoutePlannerModel {
     /// Reads every upcoming run of the selected journey and applies its times.
     @discardableResult
     func refreshRunsOfSelectedRoute(
-        using refresher: any ActiveRouteRealtimeService,
+        using refresher: any RouteRealtimeService,
         request: RouteRealtimeRequest
     ) async -> RouteRealtimeRefreshOutcome {
         guard let option = selectedRouteOption, option.id == request.optionID else { return .superseded }

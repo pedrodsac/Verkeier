@@ -14,7 +14,6 @@ struct MapScreen: View {
     @Environment(SearchModel.self) private var search
     @Environment(FavouritesModel.self) private var favourites
     @Environment(AlertsModel.self) private var alerts
-    @Environment(ActiveRouteModel.self) private var activeRoute
     @Environment(SheetRouter.self) private var router
     @Environment(LocationService.self) private var locationService
     @Environment(\.scenePhase) private var scenePhase
@@ -30,29 +29,16 @@ struct MapScreen: View {
     @Environment(\.bikeShareService) private var bikeShareService
     @Environment(\.avlClient) private var avlClient
     @Environment(\.disruptionAlertService) private var disruptionAlertService
-    @Environment(\.liveActivityManager) private var liveActivityManager
-    @Environment(\.activeRouteRealtimeService) private var activeRouteRealtimeService
-    @Environment(\.watchSync) private var watchSync
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: PersistedFavouriteStop.displayOrder) private var savedFavourites: [PersistedFavouriteStop]
 
     @State private var isMainSheetPresented = false
     @State private var isOnboardingPresented = false
-    @State private var mapHeight: CGFloat = 0
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
             StopsMap()
             locationButton
-        }
-        .overlay(alignment: .top) {
-            ActiveRouteBanner(maxExpandedHeight: mapHeight * 0.66)
-        }
-        .onGeometryChange(for: CGFloat.self) {
-            $0.size.height
-        } action: {
-            mapHeight = $0
         }
         .sensoryFeedback(.selection, trigger: stopDetail.selectedStop?.id)
         .sensoryFeedback(.impact(weight: .light), trigger: favourites.favouriteStops.count)
@@ -64,16 +50,11 @@ struct MapScreen: View {
         .task(id: router.liveTripDetailSelection) { await followTripDetail() }
         .task(id: favouriteBoardsRefreshID) { await keepFavouriteBoardsCurrent() }
         .task(id: networkLinesLoadID) { await loadNetworkLines() }
-        .task(id: activeRouteFollowID) {
-            await router.followActiveRoute(using: activeRouteRealtimeService, liveActivityManager: liveActivityManager)
-        }
         .onAppear(perform: appear)
         .onChange(of: isMainSheetPresented) { keepMainSheetPresented() }
         // Watch the stops, not the models: editing a favourite keeps the same objects.
         .onChange(of: savedFavourites.map(\.stop)) { syncSavedFavourites() }
         .onChange(of: locationService.currentLocation) { locationDidChange() }
-        .onChange(of: router.detent) { _, detent in router.sheetDetentDidChange(to: detent) }
-        .onChange(of: activeRoute.route, initial: true) { _, route in watchSync.update(route: route) }
         .onChange(of: router.tripDetailSelection) { _, selection in router.tripDetailSelectionDidChange(to: selection) }
         .onChange(of: tripDetail.snapshot?.instance) { router.fitMapToTripIfNeeded() }
         .onChange(of: preferences.includedRouteModes, initial: true) {
@@ -110,10 +91,7 @@ private extension MapScreen {
                     requestLocation: router.requestLocation
                 )
                 .padding(.trailing, 16)
-                .padding(
-                    .top,
-                    activeRoute.isActive ? ActiveRouteBannerMetrics.reservedHeight(for: dynamicTypeSize) + 8 : 12
-                )
+                .padding(.top, 12)
             }
 
             Spacer()
@@ -121,11 +99,11 @@ private extension MapScreen {
     }
 
     var mainSheet: some View {
-        MainSheet(isPeeking: reservesActiveRoute && router.detent == .minimized)
+        MainSheet()
             .safePresentationPlacement()
             .presentationDetents(
                 sizeClass == .compact
-                    ? SheetDetent.presentationDetents(reservingActiveRoute: reservesActiveRoute)
+                    ? SheetDetent.presentationDetents
                     : [Self.regularWidthPresentationDetent],
                 selection: sheetPresentationDetent
             )
@@ -151,18 +129,9 @@ private extension MapScreen {
         .ignoresSafeArea()
     }
 
-    /// While a route is active, the compact sheet stops below the pinned route.
-    var reservesActiveRoute: Bool {
-        sizeClass == .compact && activeRoute.isActive
-    }
-
     var backgroundInteraction: PresentationBackgroundInteraction {
         guard sizeClass == .compact else { return .enabled }
-        // The pinned route stays usable above the sheet at every height. Name the
-        // custom tallest detent, so UIKit leaves the map undimmed and accessible there.
-        return reservesActiveRoute
-            ? .enabled(upThrough: SheetDetent.activeRouteExpandedPresentationDetent)
-            : .enabled(upThrough: SheetDetent.mediumPresentationDetent)
+        return .enabled(upThrough: SheetDetent.mediumPresentationDetent)
     }
 
     var sheetPresentationDetent: Binding<PresentationDetent> {
@@ -171,7 +140,7 @@ private extension MapScreen {
                 // Regular width (iPad) only supports a single detent, so the
                 // selection must match it or UIKit throws.
                 sizeClass == .compact
-                    ? router.detent.presentationDetent(reservingActiveRoute: reservesActiveRoute)
+                    ? router.detent.presentationDetent
                     : Self.regularWidthPresentationDetent
             },
             set: { presentationDetent in
@@ -200,12 +169,6 @@ private extension MapScreen {
 // MARK: - Lifecycle
 
 private extension MapScreen {
-    /// Restarts following the active route when it changes or the app becomes active.
-    var activeRouteFollowID: String {
-        guard let route = activeRoute.route else { return "none" }
-        return "\(route.id)|\(route.startedAt.timeIntervalSince1970)|\(router.isSceneActive)"
-    }
-
     /// Restarts the favourite board refresh when the favourites change, Home is
     /// shown or hidden, or boards become loadable.
     var favouriteBoardsRefreshID: String {
@@ -240,7 +203,6 @@ private extension MapScreen {
 
     /// Loads what the map and Home show once the map is on screen.
     func loadAppData() async {
-        activeRoute.restore()
         routePlanner.loadRoutePlanner()
         search.loadRecentStops()
         locationService.startUpdatingIfAllowed()

@@ -99,13 +99,5 @@ struct VerkéierShortcuts: AppShortcutsProvider {
             shortTitle: "Stop Tracking",
             systemImageName: "stop.fill"
         )
-        AppShortcut(
-            intent: EndRouteIntent(),
-            phrases: [
-                "End my route in \(.applicationName)"
-            ],
-            shortTitle: "End Route",
-            systemImageName: "flag.checkered"
-        )
     }
 }

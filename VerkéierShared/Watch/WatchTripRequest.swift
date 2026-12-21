@@ -34,10 +34,9 @@ nonisolated struct WatchTripRequest: Codable, Hashable, Sendable {
 
 /// iPhone's answer to a ``WatchTripRequest``.
 nonisolated enum WatchTripReply: Codable, Hashable, Sendable {
-    /// The route iPhone planned and started. It also arrives in the next
-    /// ``WatchSyncPayload``.
+    /// The route iPhone planned. The case keeps its name for older builds.
     case started(WatchRoute)
-    /// No route was started; the message says why, for the rider.
+    /// No route was planned; the message says why, for the rider.
     case failed(String)
 
     /// The reply key. Never rename it: older builds read it.

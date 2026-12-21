@@ -115,7 +115,6 @@
 				Intents/OpenTransitScreenIntent.swift,
 				Intents/TransitIntentHandoff.swift,
 				Intents/WidgetFavouriteStopEntity.swift,
-				RouteActivityAttributes.swift,
 			);
 			target = E8B0B6DA30C9C14F00F7F225 /* VerkeierWatch */;
 		};
@@ -142,7 +141,6 @@
 				Intents/OpenTransitScreenIntent.swift,
 				Intents/TransitIntentHandoff.swift,
 				Intents/WidgetFavouriteStopEntity.swift,
-				RouteActivityAttributes.swift,
 			);
 			target = E8B0B70030C9C16000F7F225 /* VerkeierWatchWidgets */;
 		};

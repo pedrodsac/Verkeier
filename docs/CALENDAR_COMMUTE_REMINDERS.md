@@ -191,7 +191,6 @@ unless forced.
 | `BGAppRefreshTask` `dev.pedrocordeiro.Verkeier.commuteRefresh` | When iOS decides | Request `earliestBeginDate` ≈ trigger − 20 min. Reschedule after every run. Note: the roadmap says GTFS uses `BGAppRefreshTask`, but there is no `BGTaskScheduler` or `UIBackgroundModes` in the current source, so this adds the first one (`fetch` mode + `BGTaskSchedulerPermittedIdentifiers`) |
 | `EKEventStoreChanged` | Calendar edits while the app is running | Replan straight away |
 | Significant location change / `CLMonitor` (optional, phase 3) | Leaving home and similar | Wakes the app in the background. **Needs Always location**, which the app doesn't request today. Make it a separate opt-in with its own explanation |
-| Live Activity updates | During an active route | Out of scope. The rider is already travelling |
 
 The background budget is short (≈ 30 s for app refresh, a few seconds for
 location wakes). The refresh must:
@@ -322,7 +321,6 @@ so there is no separate settings model.
 | Travel abroad | Destination outside coverage, no reminder |
 | Device time zone change | Plan with absolute `Date`s. Use a `UNTimeIntervalNotificationTrigger` computed at schedule time, or a `UNCalendarNotificationTrigger` including `.timeZone` |
 | Low Power Mode / Background App Refresh off | Fewer refreshes. Settings shows "Background App Refresh is off: reminders may use older data" |
-| Active route already started for this destination | Skip the reminder |
 
 ## 9. Tests (Swift Testing)
 

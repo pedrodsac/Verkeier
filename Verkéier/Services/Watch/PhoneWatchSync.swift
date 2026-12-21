@@ -1,10 +1,9 @@
 import Foundation
 import WatchConnectivity
 
-/// Keeps the Apple Watch app current with the rider's favourite stops and the
-/// route they started.
+/// Keeps the Apple Watch app current with the rider's favourite stops.
 ///
-/// Both travel as one ``WatchSyncPayload`` in the WatchConnectivity
+/// They travel as a ``WatchSyncPayload`` in the WatchConnectivity
 /// application context, which the system delivers even when the watch app is
 /// closed and keeps only the latest copy of. The watch fetches departures
 /// itself, so nothing time-critical depends on the phone being nearby.
@@ -12,12 +11,11 @@ import WatchConnectivity
 final class PhoneWatchSync: NSObject {
     static let shared = PhoneWatchSync()
 
-    /// Plans and starts a route when the watch asks for one. Set before
+    /// Plans a route when the watch asks for one. Set before
     /// ``activate()``: a request can be what launched the app.
     var tripHandler: (@MainActor (WatchTripRequest) async -> WatchTripReply)?
 
     private var favourites: [SharedFavouriteStop] = []
-    private var route: WatchRoute?
     private var lastSent: WatchSyncPayload?
     private var session: WCSession? { WCSession.isSupported() ? WCSession.default : nil }
 
@@ -35,16 +33,10 @@ final class PhoneWatchSync: NSObject {
         send()
     }
 
-    /// Sends the route the rider is on, or that there is none.
-    func update(route activeRoute: ActiveRoute?) {
-        route = activeRoute.map(WatchRoute.init)
-        send()
-    }
-
     private func send() {
         guard let session, session.activationState == .activated else { return }
         guard session.isPaired, session.isWatchAppInstalled else { return }
-        let payload = WatchSyncPayload(favourites: favourites, route: route)
+        let payload = WatchSyncPayload(favourites: favourites)
         guard payload != lastSent else { return }
         do {
             try session.updateApplicationContext(payload.applicationContext())

@@ -74,19 +74,13 @@ final class TransitIntentService {
     }
 
     /// Makes the app's intents work. Call once at launch, before any can run.
-    func register(router: SheetRouter) {
+    func register() {
         AppDependencyManager.shared.add(dependency: self)
         LiveActivityIntentActions.trackNextDeparture = { [self] stopID in
             try await trackNextDeparture(fromStopWithID: stopID)
         }
         LiveActivityIntentActions.stopTracking = { [liveActivityManager] in
             await liveActivityManager.endTracking()
-        }
-        LiveActivityIntentActions.endRoute = { [liveActivityManager] in
-            // Launched in the background, the app has not restored the route yet.
-            if !router.models.activeRoute.isActive { router.models.activeRoute.restore() }
-            await router.endActiveRoute(liveActivityManager: liveActivityManager)
-            await liveActivityManager.endRouteTracking()
         }
     }
 }

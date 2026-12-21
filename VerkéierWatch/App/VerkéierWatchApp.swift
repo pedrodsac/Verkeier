@@ -17,8 +17,11 @@ struct VerkéierWatchApp: App {
         #if DEBUG && targetEnvironment(simulator)
         // Simulator only: shows fixture data with a route under way, for UI checks.
         if ProcessInfo.processInfo.arguments.contains("-WatchDemo") {
-            let payload = WatchPreviewData.payload(withRoute: !ProcessInfo.processInfo.arguments.contains("-NoRoute"))
+            let payload = WatchPreviewData.payload()
             home.apply(payload)
+            if !ProcessInfo.processInfo.arguments.contains("-NoRoute") {
+                home.show(startedRoute: WatchPreviewData.route(startingIn: -2))
+            }
             departureService = FixtureWatchDepartureService()
             phoneLink = PreviewWatchPhoneLink(payload)
         }

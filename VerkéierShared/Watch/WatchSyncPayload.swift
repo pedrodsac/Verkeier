@@ -1,18 +1,15 @@
 import Foundation
 
-/// Everything iPhone tells Apple Watch: the rider's favourite stops and the
-/// route they started. Sent as WatchConnectivity application context, so the
+/// Everything iPhone tells Apple Watch: the rider's favourite stops. Sent as WatchConnectivity application context, so the
 /// watch always holds the latest copy, also after a relaunch.
 nonisolated struct WatchSyncPayload: Codable, Hashable, Sendable {
     /// The application-context key. Never rename it: older watch builds read it.
     static let contextKey = "verkeier.sync.v1"
 
     var favourites: [SharedFavouriteStop]
-    var route: WatchRoute?
 
-    init(favourites: [SharedFavouriteStop], route: WatchRoute?) {
+    init(favourites: [SharedFavouriteStop]) {
         self.favourites = favourites
-        self.route = route
     }
 
     /// The payload as a WatchConnectivity application context.

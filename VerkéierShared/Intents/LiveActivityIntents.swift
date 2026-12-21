@@ -10,7 +10,6 @@ enum LiveActivityIntentActions {
     /// Starts tracking the next departure from the stop with this identifier.
     static var trackNextDeparture: ((_ stopID: String) async throws -> Void)?
     static var stopTracking: (() async -> Void)?
-    static var endRoute: (() async -> Void)?
 }
 
 /// Starts a Live Activity for a stop's next departure without opening the app,
@@ -46,24 +45,6 @@ struct StopTrackingDepartureIntent: LiveActivityIntent {
             await stopTracking()
         } else {
             for activity in Activity<DepartureActivityAttributes>.activities {
-                await activity.end(nil, dismissalPolicy: .immediate)
-            }
-        }
-        return .result()
-    }
-}
-
-/// Ends the route the rider started, from its Live Activity, Siri or Shortcuts.
-struct EndRouteIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "End Route"
-    static let description = IntentDescription("Ends the route you started and removes its Live Activity.")
-
-    @MainActor
-    func perform() async throws -> some IntentResult {
-        if let endRoute = LiveActivityIntentActions.endRoute {
-            await endRoute()
-        } else {
-            for activity in Activity<RouteActivityAttributes>.activities {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
         }

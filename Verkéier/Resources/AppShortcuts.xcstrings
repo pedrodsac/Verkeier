@@ -1,50 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "End my route in ${applicationName}" : {
-      "localizations" : {
-        "de" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "Meine Route in ${applicationName} beenden"
-            ]
-          }
-        },
-        "en" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "End my route in ${applicationName}"
-            ]
-          }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "Terminer mon itinéraire dans ${applicationName}"
-            ]
-          }
-        },
-        "lb" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "Meng Route a ${applicationName} ofschléissen"
-            ]
-          }
-        },
-        "pt" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "Terminar a minha rota no ${applicationName}"
-            ]
-          }
-        }
-      }
-    },
     "Get directions with ${applicationName}" : {
       "localizations" : {
         "de" : {

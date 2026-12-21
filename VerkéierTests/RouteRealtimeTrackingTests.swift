@@ -116,7 +116,7 @@ struct RouteRealtimeTrackingTests {
         let scheduled = try #require(model.selectedRouteOption?.transitLegs.first?.departureTime)
         await model.refreshSelectedRouteRealtime(
             using: service,
-            runRefresher: FixtureActiveRouteRealtimeService(delay: 180)
+            runRefresher: FixtureRouteRealtimeService(delay: 180)
         )
         let leg = try #require(model.selectedRouteOption?.transitLegs.first)
         #expect(leg.departureTime == scheduled.addingTimeInterval(180))
@@ -131,7 +131,7 @@ struct RouteRealtimeTrackingTests {
         await model.calculateRoute(using: service, from: nil)
         await model.refreshSelectedRouteRealtime(
             using: service,
-            runRefresher: FixtureActiveRouteRealtimeService(delay: 60)
+            runRefresher: FixtureRouteRealtimeService(delay: 60)
         )
         #expect(model.selectedRouteOption?.transitLegs.first?.delayMinutes == 1)
         #expect(model.unfilteredRouteOptions.first?.transitLegs.first?.delayMinutes == 1)
@@ -144,7 +144,7 @@ struct RouteRealtimeTrackingTests {
         await model.calculateRoute(using: service, from: nil)
         await model.refreshSelectedRouteRealtime(
             using: service,
-            runRefresher: FixtureActiveRouteRealtimeService(delay: 120)
+            runRefresher: FixtureRouteRealtimeService(delay: 120)
         )
         #expect(model.selectedRouteOption?.transitLegs.first?.delayMinutes == 2)
         #expect(model.routeStatusMessage == nil)
@@ -165,7 +165,7 @@ struct RouteRealtimeTrackingTests {
         let model = configuredModel()
         let service = TrackingRouteService(initial: [option("route")], updated: [], returnsNothing: true)
         await model.calculateRoute(using: service, from: nil)
-        await model.refreshSelectedRouteRealtime(using: service, runRefresher: FixtureActiveRouteRealtimeService())
+        await model.refreshSelectedRouteRealtime(using: service, runRefresher: FixtureRouteRealtimeService())
         #expect(model.routeRealtimeUpdatedAt != nil)
         model.clearRoute()
         #expect(model.routeRealtimeUpdatedAt == nil)
@@ -220,7 +220,7 @@ private struct TrackingRouteService: RouteService, RouteRealtimeRefreshing {
     func openInAppleMaps(from: LocationPoint, to: LocationPoint) {}
 }
 
-private struct FailingRunRefresher: ActiveRouteRealtimeService {
+private struct FailingRunRefresher: RouteRealtimeService {
     nonisolated var isAvailable: Bool { true }
     nonisolated func refreshedOption(_ option: RouteOption) async throws -> RouteOption {
         throw URLError(.timedOut)

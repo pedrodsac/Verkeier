@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import Observation
 
-/// The watch's first screen: the route started on iPhone, favourites with
+/// The watch's first screen: the route planned from the watch, favourites with
 /// their next departure, and the stops around the wrist.
 @MainActor @Observable
 final class HomeModel {
@@ -31,11 +31,12 @@ final class HomeModel {
 
     @ObservationIgnored private var favouritesRefreshedAt: Date?
 
-    init(payload: WatchSyncPayload? = nil) {
+    init(payload: WatchSyncPayload? = nil, route: WatchRoute? = nil) {
         if let payload { apply(payload) }
+        self.route = route
     }
 
-    /// Takes the favourites and route iPhone sent.
+    /// Takes the favourites iPhone sent.
     func apply(_ payload: WatchSyncPayload) {
         hasReceivedPhoneData = true
         WatchComplicationStore.saveFavourites(payload.favourites)
@@ -45,17 +46,16 @@ final class HomeModel {
             boards = boards.filter { id, _ in stops.contains { $0.id == id } }
             favouritesRefreshedAt = nil
         }
-        route = payload.route
     }
 
-    /// Takes a route iPhone started for the watch, before the payload carrying it arrives.
+    /// Takes a route iPhone planned for the watch.
     func show(startedRoute: WatchRoute) {
         route = startedRoute
         startedTrips += 1
     }
 
     /// The route, while it has not ended at `now`.
-    func activeRoute(at now: Date) -> WatchRoute? {
+    func currentRoute(at now: Date) -> WatchRoute? {
         guard let route, !route.hasEnded(at: now) else { return nil }
         return route
     }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The route the rider started on iPhone, reduced to what Apple Watch shows:
+/// A route iPhone planned for the watch, reduced to what Apple Watch shows:
 /// every leg in order, with its stops, times and live state.
 ///
 /// The phone sends a new copy whenever live data changes. The watch works

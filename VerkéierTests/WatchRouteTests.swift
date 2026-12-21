@@ -55,22 +55,18 @@ struct WatchRouteTests {
     }
 
     @Test func walksHaveNoLineAndRoundUpToWholeMinutes() {
-        var legs = activeRoute().option.plan.legs
+        var legs = routeOption().plan.legs
         legs[0] = legs[0].replacingTimes(departure: at(1), arrival: at(1.25), liveStatus: nil)
-        var route = activeRoute()
-        route.option = route.option.replacingLegs(legs)
-        let walk = WatchRoute(route).legs[0]
+        let walk = watchRoute(routeOption().replacingLegs(legs)).legs[0]
         #expect(walk.mode == .walk)
         #expect(walk.lineName == nil)
         #expect(walk.durationMinutes == 1)
     }
 
     @Test func cancelledRideIsADisruptionUntilItWouldHaveArrived() {
-        var route = activeRoute()
-        var legs = route.option.plan.legs
+        var legs = routeOption().plan.legs
         legs[1] = legs[1].replacingTimes(departure: at(6), arrival: at(14), liveStatus: .cancelled)
-        route.option = route.option.replacingLegs(legs)
-        let watch = WatchRoute(route)
+        let watch = watchRoute(routeOption().replacingLegs(legs))
         #expect(watch.legs[1].isCancelled)
         #expect(watch.legs[1].delayMinutes == nil)
         #expect(watch.hasDisruption(at: anchor))
@@ -78,24 +74,23 @@ struct WatchRouteTests {
     }
 
     @Test func missedConnectionIsFlagged() {
-        var route = activeRoute()
-        var legs = route.option.plan.legs
-        legs[1].transferWarning = ActiveRouteRealtimeMapper.connectionMissWarning
-        route.option = route.option.replacingLegs(legs)
-        #expect(WatchRoute(route).legs[1].isConnectionAtRisk)
+        var legs = routeOption().plan.legs
+        legs[1].transferWarning = RouteRealtimeMapper.connectionMissWarning
+        #expect(watchRoute(routeOption().replacingLegs(legs)).legs[1].isConnectionAtRisk)
     }
 
-    @Test func routeWithoutARefreshIsStale() {
+    @Test func plannedRouteIsFreshUntilItAges() {
         let route = watchRoute()
-        #expect(route.lastUpdated == nil)
-        #expect(route.isStale(at: anchor))
+        #expect(route.lastUpdated == anchor)
+        #expect(!route.isStale(at: anchor))
+        #expect(route.isStale(at: anchor.addingTimeInterval(WatchRoute.staleAfter + 1)))
     }
 
     @Test func payloadSurvivesTheApplicationContext() throws {
         var favourite = SharedFavouriteStop(id: "hamilius", name: "Luxembourg, Hamilius", locality: "Luxembourg")
         favourite.isTramStop = true
         favourite.liveStationID = "200405035"
-        let payload = WatchSyncPayload(favourites: [favourite], route: watchRoute())
+        let payload = WatchSyncPayload(favourites: [favourite])
         let decoded = WatchSyncPayload(applicationContext: try payload.applicationContext())
         #expect(decoded == payload)
     }
@@ -109,9 +104,16 @@ struct WatchRouteTests {
 
     private func at(_ minutes: Double) -> Date { anchor.addingTimeInterval(minutes * 60) }
 
-    private func watchRoute() -> WatchRoute { WatchRoute(activeRoute()) }
+    private func watchRoute(_ option: RouteOption? = nil) -> WatchRoute {
+        WatchRoute(
+            option: option ?? routeOption(),
+            originTitle: "Home",
+            destinationTitle: "Office",
+            plannedAt: anchor
+        )
+    }
 
-    private func activeRoute() -> ActiveRoute {
+    private func routeOption() -> RouteOption {
         let walkIn = RoutePlan.Leg(
             id: "walk-in",
             mode: .walking,
@@ -143,23 +145,18 @@ struct WatchRouteTests {
             arrivalTime: at(17)
         )
         let legs = [walkIn, tram, walkOut]
-        return ActiveRoute(
-            option: RouteOption(
+        return RouteOption(
+            id: "route",
+            plan: RoutePlan(
                 id: "route",
-                plan: RoutePlan(
-                    id: "route",
-                    origin: walkIn.origin,
-                    destination: walkOut.destination,
-                    expectedTravelTime: nil,
-                    distanceMeters: nil,
-                    legs: legs,
-                    dataSource: .local
-                ),
-                mapOverlay: nil
+                origin: walkIn.origin,
+                destination: walkOut.destination,
+                expectedTravelTime: nil,
+                distanceMeters: nil,
+                legs: legs,
+                dataSource: .local
             ),
-            originTitle: "Home",
-            destinationTitle: "Office",
-            startedAt: anchor
+            mapOverlay: nil
         )
     }
 }

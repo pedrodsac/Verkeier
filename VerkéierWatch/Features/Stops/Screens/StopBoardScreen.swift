@@ -68,5 +68,5 @@ struct StopBoardScreen: View {
         StopBoardScreen(stop: WatchPreviewData.favourites[0], board: WatchPreviewData.board())
     }
     .environment(\.watchDepartureService, FixtureWatchDepartureService())
-    .watchPreviewEnvironment(payload: WatchPreviewData.payload(withRoute: false))
+    .watchPreviewEnvironment(payload: WatchPreviewData.payload())
 }

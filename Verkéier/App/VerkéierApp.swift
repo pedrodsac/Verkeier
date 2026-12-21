@@ -16,7 +16,7 @@ struct VerkéierApp: App {
     private let liveTransitService: any LiveTransitService
     private let routeService: any RouteService
     private let tripDetailService: any TripDetailService
-    private let activeRouteRealtimeService: any ActiveRouteRealtimeService
+    private let routeRealtimeService: any RouteRealtimeService
     private let walkingRouter: any WalkingRouting
     private let bundledRoutingDatasetInstaller: BundledRoutingDatasetInstaller
     private let routingOptimisationService: any RoutingOptimisationService
@@ -78,7 +78,7 @@ struct VerkéierApp: App {
         #endif
         self.routeService = routeService
         self.tripDetailService = routeService
-        self.activeRouteRealtimeService = routeService
+        self.routeRealtimeService = routeService
         let optimisationEnvironment = RoutingOptimisationEnvironment.production(store: transferWalkStore)
         routingOptimisationService =
             optimisationEnvironment.mode == .off
@@ -139,12 +139,6 @@ struct VerkéierApp: App {
             favourite: { [modelContainer] id in
                 let descriptor = FetchDescriptor<PersistedFavouriteStop>(predicate: #Predicate { $0.stopId == id })
                 return try? modelContainer.mainContext.fetch(descriptor).first?.stop
-            },
-            start: { [router, liveActivityManager] route in
-                // Launched in the background, the app has not restored its route yet.
-                router.models.activeRoute.restore()
-                await router.start(route, liveActivityManager: liveActivityManager)
-                PhoneWatchSync.shared.update(route: route)
             }
         )
         PhoneWatchSync.shared.tripHandler = { await watchTrips.reply(to: $0) }
@@ -156,7 +150,7 @@ struct VerkéierApp: App {
             modelContainer: modelContainer,
             liveActivityManager: liveActivityManager
         )
-        .register(router: router)
+        .register()
     }
 
     var body: some Scene {
@@ -189,7 +183,7 @@ struct VerkéierApp: App {
             .environment(\.appConfiguration, configuration)
             .environment(\.routeService, routeService)
             .environment(\.tripDetailService, tripDetailService)
-            .environment(\.activeRouteRealtimeService, activeRouteRealtimeService)
+            .environment(\.routeRealtimeService, routeRealtimeService)
             .environment(\.walkingRouter, walkingRouter)
             .environment(\.routingOptimisationService, routingOptimisationService)
             .environment(\.gtfsService, gtfsService)

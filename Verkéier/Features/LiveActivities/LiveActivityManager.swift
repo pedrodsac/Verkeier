@@ -7,8 +7,6 @@ import Observation
 final class LiveActivityManager {
     private let staleInterval: TimeInterval = 90
     private var trackedActivity: Activity<DepartureActivityAttributes>?
-    /// The started route's activity (see `LiveActivityManager+Route.swift`).
-    var trackedRouteActivity: Activity<RouteActivityAttributes>?
     var trackedDepartureId: String?
     var lastErrorMessage: String?
 
