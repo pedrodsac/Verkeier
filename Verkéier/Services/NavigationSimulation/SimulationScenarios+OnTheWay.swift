@@ -11,6 +11,7 @@ nonisolated extension SimulationScenario {
             trip: .tramToCoque,
             events: [
                 .init(.phase(.riding, after: 45), "Your phone loses its position", .signal(.none)),
+                .init(.next(after: 90), "Still no position: the clock counts the stops"),
                 .init(.phase(.walking, after: 1), "You are off the tram", .signal(.good)),
                 .init(.next(after: 25), "Your position is back", .finish),
             ],

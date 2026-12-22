@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import Verkeier
 
 /// Plays every scenario of the navigation simulator without waiting. A scenario

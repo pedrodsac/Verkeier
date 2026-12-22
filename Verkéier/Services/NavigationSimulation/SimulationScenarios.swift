@@ -25,6 +25,7 @@ nonisolated extension SimulationScenario {
                 .init(.phase(.walking, after: 2), "You change to the bus"),
                 .init(.departure(in: 40), "The bus is here, but you don’t get on", .missRide),
                 .init(.departure(in: -10), "The bus has left without you"),
+                .init(.problem(after: 1), "Navigation notices that you missed it"),
                 .init(.phase(.riding, after: 5), "You are on the next bus"),
                 .init(.stopsLeft(1), "You don’t notice your stop", .stayOn(stops: 1)),
                 .init(.problem(after: 1), "You are past your stop"),
@@ -174,6 +175,7 @@ nonisolated extension SimulationScenario {
             events: [
                 .init(.departure(in: 40), "The bus is here, but you don’t get on", .missRide),
                 .init(.departure(in: -10), "The bus has left without you"),
+                .init(.problem(after: 1), "Navigation notices that you missed it"),
                 .init(.phase(.riding, after: 20), "You are on the 201", .finish),
             ],
             expects: [
@@ -189,6 +191,7 @@ nonisolated extension SimulationScenario {
             trip: .busHome,
             events: [
                 .init(.departure(in: 50), "The bus is late, but live data doesn’t know", .hiddenDelay(.bus211, 300)),
+                .init(.problem(after: 1), "For live data the bus has left"),
                 .init(.problem(after: 14), "Live data finds the bus: 5 minutes late", .delay(.bus211, 300)),
                 .init(.phase(.riding, after: 20), "You are on board", .finish),
             ],

@@ -8,7 +8,14 @@ import SwiftUI
 /// Catalog that translators work from.
 struct NavigationSimulationBar: View {
     @Environment(\.navigationSimulator) private var simulator
-    @AppStorage("navigationSimulationBarIsCollapsed") private var isCollapsed = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @AppStorage("navigationSimulationBarIsCollapsed") private var isCollapsedNormally = false
+    /// Starts folded: the largest text needs the room.
+    @AppStorage("navigationSimulationBarIsCollapsedForLargeText") private var isCollapsedForLargeText = true
+
+    private var isCollapsed: Bool {
+        dynamicTypeSize.isAccessibilitySize ? isCollapsedForLargeText : isCollapsedNormally
+    }
 
     var body: some View {
         if let simulator, let scenario = simulator.playing {
@@ -39,7 +46,13 @@ struct NavigationSimulationBar: View {
 
     private func header(_ simulator: NavigationSimulator, title: String) -> some View {
         Button {
-            withAnimation(.snappy(duration: 0.25)) { isCollapsed.toggle() }
+            withAnimation(.snappy(duration: 0.25)) {
+                if dynamicTypeSize.isAccessibilitySize {
+                    isCollapsedForLargeText.toggle()
+                } else {
+                    isCollapsedNormally.toggle()
+                }
+            }
         } label: {
             HStack(spacing: 6) {
                 Text(verbatim: "Simulated")

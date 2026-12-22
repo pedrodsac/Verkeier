@@ -21,7 +21,7 @@ final class SimulationRun {
     private(set) var now: Date
     /// New moments, one set for every second that had any.
     private(set) var log: [Set<SimulationMoment>] = []
-    private(set) var remark: String?
+    private(set) var remark: String? { didSet { remarkDate = now } }
     /// Nothing changes any more. The last screen stays.
     private(set) var isFinished = false
     /// Off, the viewer makes every tap.
@@ -41,6 +41,7 @@ final class SimulationRun {
 
     private var nextEvent = 0
     private var eventDate: Date
+    private var remarkDate = Date.distantPast
     private var reopensAt: Date?
     private var problem: (id: String, since: Date)?
     private var offer: (id: String, since: Date)?
@@ -110,6 +111,11 @@ final class SimulationRun {
             location.move(to: rider.position, at: now)
         }
         record([.tap(.init(action))])
+        switch action {
+        case .takeAlternative: remark = "You take the offer"
+        case .keepRoute: remark = "You keep your route"
+        default: break
+        }
         service?.send(action)
         note()
     }
@@ -273,7 +279,8 @@ final class SimulationRun {
         let current = SimulationMoment.moments(in: state, at: now)
         let alerts = Set(state.sentAlerts.subtracting(sentAlerts).map(SimulationMoment.alert(id:)))
         let isNewPhase = !showing.contains(.phase(state.phase))
-        if now > eventDate + (isNewPhase ? 2 : 60) { remark = nil }
+        let isStillTrue = rider.isStraying || current.contains(.newPath)
+        if now > remarkDate + (isNewPhase ? 2 : 150), !isStillTrue { remark = nil }
         record(current.subtracting(showing).union(alerts))
         showing = current
         sentAlerts = state.sentAlerts
@@ -315,7 +322,10 @@ extension SimulationRun {
             let next = state.nextRide?.ride.lineName
             return next.map { "You walk to the \($0)" } ?? "You walk to your destination"
         case .waiting: return "You wait for the \(state.step?.ride?.lineName ?? "next ride")"
-        case .riding: return "You ride the \(state.step?.ride?.lineName ?? "")"
+        case .riding:
+            // A joined ride goes on under another number.
+            let leg = state.step?.ride?.leg(afterPassing: state.ride.passedStop)
+            return "You ride the \(leg?.navigationLineName ?? "")"
         case .takingBike: return "You take a bike"
         case .biking: return "You ride the bike"
         case .arrived: return "You have arrived"
