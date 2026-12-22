@@ -16,6 +16,12 @@ struct LocationPermissionButton: View {
                 .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
         }
         .buttonStyle(.plain)
+        // The circle has a fixed size, so the icon stops growing before it fills it.
+        // Touch and hold shows it enlarged at the accessibility text sizes instead.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityShowsLargeContentViewer {
+            Label(accessibilityLabel, systemImage: iconName)
+        }
         .accessibilityLabel(accessibilityLabel)
     }
 

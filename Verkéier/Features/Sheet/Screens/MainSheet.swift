@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct MainSheet: View {
-    private let searchBarContentTopPadding: CGFloat = 80
+    private let minimumSearchBarContentTopPadding: CGFloat = 80
+    private let searchBarContentSpacing: CGFloat = 4
 
     @Environment(AppPreferences.self) private var preferences
     @Environment(SheetRouter.self) private var router
@@ -11,6 +12,7 @@ struct MainSheet: View {
 
     @State private var isSearchActive = false
     @State private var focusSearch = false
+    @State private var searchBarHeight: CGFloat = 0
 
     var body: some View {
         tabView
@@ -64,6 +66,7 @@ struct MainSheet: View {
                     SheetDestinations(route: route)
                 }
         }
+        .environment(\.searchListTopMargin, searchBarContentTopPadding - 5)
         .toolbar(navigationBarVisibility, for: .navigationBar)
         .safeAreaInset(edge: .top, spacing: 0) {
             if shouldShowSearchBar {
@@ -77,8 +80,14 @@ struct MainSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
                 .padding(.horizontal, 8)
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { searchBarHeight = $0 }
             }
         }
+    }
+
+    /// Keeps the first row below the search bar, which grows with the text size.
+    private var searchBarContentTopPadding: CGFloat {
+        max(minimumSearchBarContentTopPadding, searchBarHeight + searchBarContentSpacing)
     }
 
     /// Search results while searching, the dashboard otherwise.
