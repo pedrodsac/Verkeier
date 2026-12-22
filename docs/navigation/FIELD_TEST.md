@@ -88,12 +88,38 @@ xcrun devicectl device install app --device IPHONE \
 Replace `IPHONE` with the iPhone's name. The field test screen itself stays in
 Debug builds.
 
-In the simulator, a trip can be played at any time of the day. Set
+## Watching every situation without going outside
+
+**Settings → Debug → Navigation simulator** plays 28 made-up trips in the real
+navigation screens: every turn, a missed bus, new platforms, cancelled trains, a
+full vel'OH! station, no location, and more. The blue dot, times and vehicles are
+simulated. The Live Activity, alerts and buttons are the real ones.
+
+It works in the simulator and in Debug builds on an iPhone, at home and at any
+time. Release builds for an iPhone do not contain it. A trip of your own that is
+under way or saved is never touched.
+
+The bar marked **Simulated** has, from left to right: pause, jump to the next
+moment, next scenario, speed, and stop. Tap its top edge to make it small.
+
+- **Auto** is slow when something happens and fast while waiting. 1×, 5× and 20×
+  are fixed.
+- **Taps for me**, in the same menu, takes a new route after about six seconds.
+  Tap first to choose yourself, or turn it off.
+
+To start with one at launch, set `NAVIGATION_SCENARIO` in the scheme's environment
+variables to its id from `SimulationScenarios.swift`, such as `everything-wrong`,
+or to `all`.
+
+"See other routes" opens the real planner, with your real location and times.
+
+### A real route in the simulator
+
+A route you planned can also be played, at any time of the day. Set
 `NAVIGATION_PLAYER` to a speed, such as 10, in the scheme's environment variables,
 then start any route. `NAVIGATION_PLAYER_PROBLEM` adds `late`, `platform`,
 `cancelled` or `missed` to the first ride, and `NAVIGATION_PLAYER_ACCESS` pretends
-that location is `denied` or `reduced`. The blue dot stays where the simulator
-is; the grey part of the line shows the played position.
+that location is `denied` or `reduced`.
 
 ## For developers
 

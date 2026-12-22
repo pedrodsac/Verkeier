@@ -332,7 +332,9 @@ Verkéier/Features/Map/Components/ NavigationMapContent, NavigationMapCamera
 Verkéier/Features/Sheet/Models/   SheetRouter+Navigation
 Verkéier/App/
   NavigationGuidanceSetup         connects the service at launch
-  SimulatorNavigationPlayer       plays a trip in the simulator, section 11
+  SimulatorNavigationPlayer       plays a planned route in the simulator, section 11
+Verkéier/Services/NavigationSimulation/, Verkéier/Features/NavigationSimulation/
+                                  made-up trips for every situation, section 11
 VerkéierWidgets/NavigationActivityWidget
 ```
 
@@ -512,11 +514,31 @@ Swift Testing, beside the existing suites. No live network.
 | `NavigationActivityStateTests` | Under 4 KB with the longest real names, how often it updates, stale content |
 | `NavigationTripStoreTests` | Saving, resuming, unreadable files |
 | `InfoPlistTests` | What navigation needs from `Info.plist` |
+| `NavigationSimulationTests`, `NavigationSimulatorTests` | 28 whole trips, each with what must appear and in which order |
 
 Still missing: `NavigationReplayTests`, with trips recorded in Phase 0.
 
-To look at a trip without going outside, use the trip player in the simulator. See
-[Trying navigation itself](FIELD_TEST.md#trying-navigation-itself).
+### The simulator
+
+`SimulationScenario` describes a situation as data: a trip, what happens on it, and
+the moments the rider has to see. `SimulationRun` plays it second by second with the
+real `NavigationGuidanceService`, engine, rerouter and composer. Only `SimulatedWorld`
+(times, platforms, docks) and `SimulatedRider` (positions) are made up. The app shows
+the same scenarios the tests check. See
+[Watching every situation](FIELD_TEST.md#watching-every-situation-without-going-outside).
+
+One test fails when a phase, problem, turn, notice, alert or rider action is never
+shown. Whoever adds one adds a scenario for it too.
+
+The code is inside `#if DEBUG || targetEnvironment(simulator)`, because the scheme
+runs tests in the Release configuration.
+
+### Known gaps
+
+- Nothing notices when the rider gets off too early or boards the wrong vehicle. The
+  scenario `mistakes` shows what happens instead.
+- After a ride without a signal, the path of the next walk starts where the signal
+  was lost, until the first new position. The scenario `tunnel` shows it.
 
 ## 12. Risks
 
