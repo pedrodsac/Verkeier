@@ -327,6 +327,8 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
     case showDepartures(stopId: String)
     case planRoute(destinationName: String)
     case openScreen(TransitScreen)
+    /// The trip under way, from its Live Activity.
+    case openNavigation
 
     static let scheme = "verkeier"
 
@@ -350,6 +352,8 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
                 return nil
             }
             self = .openScreen(screen)
+        case "navigation":
+            self = .openNavigation
         default:
             return nil
         }
@@ -374,6 +378,8 @@ nonisolated enum TransitDeepLink: Equatable, Sendable {
         case .openScreen(let screen):
             components.host = "open"
             components.queryItems = [URLQueryItem(name: "screen", value: screen.rawValue)]
+        case .openNavigation:
+            components.host = "navigation"
         }
 
         return components.url ?? URL(string: "\(Self.scheme)://nearby")!

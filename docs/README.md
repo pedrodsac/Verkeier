@@ -30,6 +30,9 @@
 | Route trace appearance, stop labels, and map shields | `MAP_TRACE_DESIGN.md` |
 | Siri, Shortcuts, Control Center, Spotlight, widgets and Live Activities | `APPLE_INTEGRATION.md` |
 | Calendar-based "time to leave" notifications with live data (phases 1–3 built) | `CALENDAR_COMMUTE_REMINDERS.md` |
+| Step-by-step navigation with a Live Activity (built, field test open) | `navigation/NAVIGATION_PLAN.md`, pictures in `design/navigation/` |
+| Testing location and Live Activity updates on a real iPhone | `navigation/FIELD_TEST.md` |
+| Bike turn-by-turn and full Apple Watch navigation (kept for later) | `navigation/later/` |
 
 ## Two-read orientation
 
@@ -52,6 +55,10 @@ docs/
 ├── FEATURE_ROADMAP.md                             ← comprehensive feature checklist
 ├── APPLE_INTEGRATION.md                           ← Siri, Shortcuts, controls, widgets, Live Activities
 ├── CALENDAR_COMMUTE_REMINDERS.md                  ← calendar "time to leave" reminders
+├── navigation/NAVIGATION_PLAN.md                  ← navigation: decisions, screens, Live Activity, phases
+├── navigation/FIELD_TEST.md                       ← real iPhone test of location and Live Activity
+├── navigation/later/                              ← bike turn-by-turn and Apple Watch, for later
+├── design/navigation/                             ← pictures of every navigation screen and Live Activity
 ├── ROUTE_QUALITY_IMPLEMENTATION_PLAN.md          ← route quality design notes
 ├── ROUTING_FAILURE_PREVENTION_PLAN.md            ← current safeguards, gaps and 49-case regression plan
 ├── ROUTING_FAILURE_PREVENTION_IMPLEMENTATION.md  ← delivered behavior and regression traceability

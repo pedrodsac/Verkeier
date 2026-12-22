@@ -39,6 +39,7 @@ nonisolated enum TransitIntentHandoff: Codable, Equatable, Sendable {
     case openCommute(id: String)
     /// A calendar commute reminder: plan to the event's place, arriving in time.
     case planRouteArrivingBy(name: String, latitude: Double, longitude: Double, arriveBy: Date)
+    case openNavigation
 
     /// Posted in the process that saved a handoff.
     static let didSaveNotification = Notification.Name("TransitIntentHandoffDidSave")
@@ -71,6 +72,8 @@ nonisolated enum TransitIntentHandoff: Codable, Equatable, Sendable {
             self = .planRoute(destinationName: destinationName)
         case .openScreen(let screen):
             self = .openScreen(screen)
+        case .openNavigation:
+            self = .openNavigation
         }
     }
 

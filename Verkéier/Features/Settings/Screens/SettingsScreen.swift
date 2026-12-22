@@ -103,6 +103,18 @@ struct SettingsScreen: View {
 
             Section {
                 NavigationLink {
+                    NavigationSettingsScreen()
+                } label: {
+                    Label {
+                        Text(NavigationText.navigation)
+                    } icon: {
+                        Image(systemName: "arrow.triangle.turn.up.right.diamond")
+                    }
+                }
+            }
+
+            Section {
+                NavigationLink {
                     NetworkMapsScreen()
                 } label: {
                     Label("Network maps", systemImage: "map")
@@ -129,6 +141,22 @@ struct SettingsScreen: View {
                     Label("About & Legal", systemImage: "info.circle")
                 }
             }
+
+            #if DEBUG
+            Section {
+                NavigationLink {
+                    NavigationTestScreen()
+                } label: {
+                    Label {
+                        Text(verbatim: "Navigation field test")
+                    } icon: {
+                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+                    }
+                }
+            } header: {
+                Text(verbatim: "Debug")
+            }
+            #endif
         }
         .symbolRenderingMode(.hierarchical)
     }

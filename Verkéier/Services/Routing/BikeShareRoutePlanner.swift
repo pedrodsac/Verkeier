@@ -1,10 +1,15 @@
 import Foundation
 
 /// One direct vel’OH! alternative, kept outside the transit result budget.
-/// Ride geometry is a pedestrian-path approximation, as documented in DATA_SOURCES.
+/// Rides follow bicycle routing. Only without the installed street map do they
+/// fall back to a pedestrian path, as documented in DATA_SOURCES.
 nonisolated struct BikeShareRoutePlanner: Sendable {
+    /// Metres per second. Moderate, for a city bike with traffic lights.
+    static let ridingSpeed = 15_000.0 / 3_600
+
     let stations: any BikeShareService
     let roads: any RoadRouteProviding
+    var bicycles: any WalkGuidanceProviding = UnavailableWalkGuidanceProvider()
 
     func option(
         from origin: LocationPoint,
@@ -31,7 +36,10 @@ nonisolated struct BikeShareRoutePlanner: Sendable {
                 return (pickup, dropoff)
             }
         }
-        let rides = await paths(pairs.map { (pickups[$0.0].location, returns[$0.1].location) })
+        let rides = await paths(
+            pairs.map { (pickups[$0.0].location, returns[$0.1].location) },
+            by: .bicycle
+        )
         var best: RouteOption?
         // Completion order never determines the winner or changes tie breaking.
         for (index, pair) in pairs.enumerated() {
@@ -59,13 +67,22 @@ nonisolated struct BikeShareRoutePlanner: Sendable {
         return Task.isCancelled ? nil : best
     }
 
-    private func paths(_ pairs: [(LocationPoint, LocationPoint)]) async -> [RoadRoute?] {
+    private func paths(
+        _ pairs: [(LocationPoint, LocationPoint)],
+        by transport: GuidedTransport = .walking
+    ) async -> [RoadRoute?] {
         guard !Task.isCancelled, !pairs.isEmpty else { return Array(repeating: nil, count: pairs.count) }
         return await withTaskGroup(of: (Int, RoadRoute?).self) { group in
             var next = 0
             var results = Array<RoadRoute?>(repeating: nil, count: pairs.count)
             func add(_ index: Int) {
-                group.addTask { (index, await path(from: pairs[index].0, to: pairs[index].1)) }
+                group.addTask {
+                    let (from, to) = pairs[index]
+                    return (
+                        index,
+                        transport == .bicycle ? await ride(from: from, to: to) : await path(from: from, to: to)
+                    )
+                }
             }
             for _ in 0..<min(2, pairs.count) { add(next); next += 1 }
             while let (index, route) = await group.next() {
@@ -93,6 +110,22 @@ nonisolated struct BikeShareRoutePlanner: Sendable {
                 return left == right ? $0.id < $1.id : left < right
             }.prefix(2)
         )
+    }
+
+    /// Walking paths often use stairs, so a ride needs its own path.
+    private func ride(from: LocationPoint, to: LocationPoint) async -> RoadRoute? {
+        do {
+            let guidance = try await bicycles.guidance(from: from, to: to, by: .bicycle)
+            return RoadRoute(
+                coordinates: guidance.path.coordinates,
+                distanceMeters: guidance.path.length,
+                expectedTravelTime: guidance.duration
+            )
+        } catch WalkingRoutingError.datasetUnavailable {
+            return await path(from: from, to: to)
+        } catch {
+            return nil
+        }
     }
 
     private func path(from: LocationPoint, to: LocationPoint) async -> RoadRoute? {
@@ -124,7 +157,7 @@ nonisolated struct BikeShareRoutePlanner: Sendable {
     ) -> RouteOption {
         let accessSeconds = access.expectedTravelTime ?? 0
         let egressSeconds = egress.expectedTravelTime ?? 0
-        let rideSeconds = ceil(ride.distanceMeters / (15_000 / 3_600)) + 120
+        let rideSeconds = ceil(ride.distanceMeters / Self.ridingSpeed) + 120
         let duration = accessSeconds + rideSeconds + egressSeconds
         let start: Date =
             switch time {

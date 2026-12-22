@@ -412,7 +412,10 @@ extension SheetRouter {
     /// Re-checks the timetable before reloading the line, so a pull to refresh can
     /// pick up a newer feed.
     func refreshLineDetail() async {
-        await models.favourites.refreshFeedStatus(using: gtfsService, force: true)
+        // A trip under way is based on the installed timetable.
+        if !models.navigation.isActive {
+            await models.favourites.refreshFeedStatus(using: gtfsService, force: true)
+        }
         await models.lineDetail.loadLineDetail(using: gtfsService)
     }
 }

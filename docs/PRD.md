@@ -87,6 +87,14 @@ The bottom sheet uses a compact contextual header with a section menu, not a lar
 - Show line, destination, stop, countdown/status, delay/cancellation, and last updated/stale state.
 - Use local/app-driven updates only. No backend push in MVP.
 
+### Navigation
+
+- Guide the rider along a chosen route: walking turns, boarding, riding, getting off, changing and bikes.
+- Show one specific instruction at a time, in the app and in the Live Activity, also with the phone locked.
+- Offer a new route after a cancellation, a missed connection or a passed stop. Never switch without asking.
+- Alert with sound and vibration at key moments. Nothing is spoken.
+- Position, paths and new routes stay on the phone.
+
 ### App Intents
 
 Expose:

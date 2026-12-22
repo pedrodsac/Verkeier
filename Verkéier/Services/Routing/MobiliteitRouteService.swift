@@ -23,6 +23,7 @@ struct MobiliteitRouteService: RouteService, WalkingRouteRefining {
         bikeShareService: any BikeShareService = UnavailableBikeShareService(),
         walkingRouter: any WalkingRouting = UnavailableWalkingRouter(),
         roadRouteProvider: (any RoadRouteProviding)? = nil,
+        bicycleRouter: any WalkGuidanceProviding = UnavailableWalkGuidanceProvider(),
         graphPreparation: Task<Void, Never>? = nil,
         realtimeConcurrency: Int = 32,
         snapshotCacheDirectory: URL? = nil
@@ -39,7 +40,7 @@ struct MobiliteitRouteService: RouteService, WalkingRouteRefining {
         self.engine = planner
         self.sessions = AppJourneySessionStore(
             planner: planner,
-            bikePlanner: BikeShareRoutePlanner(stations: bikeShareService, roads: roads)
+            bikePlanner: BikeShareRoutePlanner(stations: bikeShareService, roads: roads, bicycles: bicycleRouter)
         )
         self.walkingRouter = walkingRouter
         self.roadRouteProvider = roads

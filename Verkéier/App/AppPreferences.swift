@@ -107,6 +107,19 @@ final class AppPreferences {
 
     static let reminderLeadTimeOptions = [5, 10, 15, 20]
 
+    /// The moments navigation announces with a sound and a vibration.
+    var navigationAlerts: Set<NavigationAlert.Kind> {
+        didSet { defaults.set(navigationAlerts.map(\.rawValue).sorted(), forKey: Keys.navigationAlerts) }
+    }
+
+    var navigationKeepsScreenOn: Bool {
+        didSet { defaults.set(navigationKeepsScreenOn, forKey: Keys.navigationKeepsScreenOn) }
+    }
+
+    var navigationTurnsMap: Bool {
+        didSet { defaults.set(navigationTurnsMap, forKey: Keys.navigationTurnsMap) }
+    }
+
     init(defaults: UserDefaults = SharedTransitDataStore.userDefaults) {
         self.defaults = defaults
         appearance = AppearancePreference(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
@@ -130,6 +143,11 @@ final class AppPreferences {
         showTramLines = Self.savedBool(forKey: Keys.showTramLines, defaults: defaults)
         let saved = defaults.integer(forKey: Keys.defaultReminderLeadTime)
         defaultReminderLeadTimeMinutes = saved > 0 ? saved : 5
+        navigationAlerts =
+            defaults.stringArray(forKey: Keys.navigationAlerts)
+            .map { Set($0.compactMap(NavigationAlert.Kind.init(rawValue:))) } ?? Set(NavigationAlert.Kind.allCases)
+        navigationKeepsScreenOn = Self.savedBool(forKey: Keys.navigationKeepsScreenOn, defaults: defaults)
+        navigationTurnsMap = Self.savedBool(forKey: Keys.navigationTurnsMap, defaults: defaults)
     }
 
     var defaultRouteFilters: RoutePlannerFilters {
@@ -177,5 +195,8 @@ final class AppPreferences {
         static let showTrainLines = "AppPreferences.showTrainLines"
         static let showTramLines = "AppPreferences.showTramLines"
         static let defaultReminderLeadTime = "AppPreferences.defaultReminderLeadTime"
+        static let navigationAlerts = "AppPreferences.navigationAlerts"
+        static let navigationKeepsScreenOn = "AppPreferences.navigationKeepsScreenOn"
+        static let navigationTurnsMap = "AppPreferences.navigationTurnsMap"
     }
 }

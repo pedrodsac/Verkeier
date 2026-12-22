@@ -22,6 +22,10 @@ SwiftUI Screen → Feature Model → Service Protocol → API Client or Storage
 - `Verkéier/Services/Transit/` owns GTFS installation and offline queries,
   plus the app adapter around MobiliteitKit's typed HAFAS client.
 - `Verkéier/Services/Routing/` plans transit journeys and walking routes.
+- `Verkéier/Services/Navigation/` guides the rider along a chosen route. One pure
+  function, `NavigationEngine.reduce`, decides every step;
+  `NavigationGuidanceService` feeds it positions, paths and live times, also with
+  the screen off. See [the plan](navigation/NAVIGATION_PLAN.md).
 - `Verkéier/Services/AVL/` reads Ville de Luxembourg disruption messages.
 - `Verkéier/Services/Location/` and `Verkéier/Services/Notifications/` isolate
   platform APIs.

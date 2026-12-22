@@ -267,7 +267,7 @@ actor LocalFirstWalkingRouter: WalkingRouting {
         )
     }
 
-    private func withLocalRouter<Value: Sendable>(
+    func withLocalRouter<Value: Sendable>(
         dataset selectedDataset: RoutingDataset? = nil,
         _ operation: @Sendable (ValhallaWalkingRouter) async throws -> Value
     ) async throws -> Value {

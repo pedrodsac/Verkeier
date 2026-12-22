@@ -3,6 +3,8 @@ import SwiftUI
 
 struct AboutScreen: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(NavigationModel.self) private var navigation
+    @Environment(\.navigationGuidance) private var navigationGuidance
     @State private var showDeleteConfirm = false
 
     private var versionText: String {
@@ -85,6 +87,8 @@ struct AboutScreen: View {
         KnownStopStore.shared.clearAll()
         FavouriteStopMirror.clearAll()
         IntentDonations.deleteAll()
+        navigation.end(using: navigationGuidance)
+        NavigationTripStore.standard.clear()
     }
 }
 

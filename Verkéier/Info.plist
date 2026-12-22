@@ -57,7 +57,12 @@
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>If you turn on Update When You Move for calendar reminders, Verkéier uses your location in the background while a reminder is pending, to replan your route from where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Verkéier uses your location to show nearby public transport stops on the map.</string>
+	<string>Verkéier uses your location to show nearby public transport stops on the map and to guide you along a route.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>Navigation</key>
+		<string>Your exact position is needed to tell you when to turn and when to get off.</string>
+	</dict>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSUserActivityTypes</key>
@@ -69,6 +74,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>location</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>

@@ -2,6 +2,7 @@ import SwiftUI
 
 private enum EnvironmentDependencyDefaults {
     static let liveActivityManager = LiveActivityManager()
+    static let navigationGuidance = UnavailableNavigationGuidance()
     static let departureReminderService = DepartureReminderService()
     static let disruptionAlertService = DisruptionAlertService()
     static let commuteReminderService = CommuteReminderService(
@@ -24,6 +25,7 @@ extension EnvironmentValues {
     @Entry var routeRealtimeService: any RouteRealtimeService = UnavailableRouteRealtimeService()
     @Entry var walkingRouter: any WalkingRouting = UnavailableWalkingRouter()
     @Entry var routingOptimisationService: any RoutingOptimisationService = UnavailableRoutingOptimisationService()
+    @Entry var navigationGuidance: any NavigationGuiding = EnvironmentDependencyDefaults.navigationGuidance
     @Entry var avlClient: any AVLClient = LiveAVLClient(
         feedURL: AppConfiguration.current.avlMessagesURL
     )

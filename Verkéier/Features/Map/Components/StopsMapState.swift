@@ -16,6 +16,9 @@ struct StopsMapState: Equatable {
     /// Train and tram lines drawn under everything else, filtered by `networkLineModes`.
     var networkLines = TransitNetworkLines.empty
     var networkLineModes: Set<TransportMode> = []
+    /// The trip under way, with its own camera.
+    var navigation: NavigationMapState?
+    var navigationInsets = UIEdgeInsets.zero
 
     /// The token owns camera commands. Reading a viewport must not recenter it.
     static func == (lhs: Self, rhs: Self) -> Bool {
@@ -30,5 +33,7 @@ struct StopsMapState: Equatable {
             && lhs.hideMapPins == rhs.hideMapPins
             && lhs.networkLines == rhs.networkLines
             && lhs.networkLineModes == rhs.networkLineModes
+            && lhs.navigation == rhs.navigation
+            && lhs.navigationInsets == rhs.navigationInsets
     }
 }

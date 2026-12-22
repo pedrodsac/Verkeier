@@ -3,6 +3,8 @@ import Foundation
 /// Opens what Siri, Shortcuts, controls, widgets, deep links and Spotlight ask for.
 extension SheetRouter {
     func handle(_ handoff: TransitIntentHandoff) {
+        // The rest of the app is behind the navigation screen.
+        if handoff != .openNavigation { models.navigation.isMinimised = models.navigation.isActive }
         switch handoff {
         case .showNearbyStops, .openScreen(.nearby):
             showHome()
@@ -26,6 +28,8 @@ extension SheetRouter {
                 to: LocationPoint(name: name, latitude: latitude, longitude: longitude),
                 arrivingBy: arriveBy
             )
+        case .openNavigation:
+            showNavigation()
         case let .search(query):
             search(for: query)
         }

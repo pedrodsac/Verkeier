@@ -7,6 +7,8 @@ struct StopsMapView: UIViewRepresentable {
     let selectStop: (Stop) -> Void
     let selectStopGroup: ([Stop], [BikeShareStation]) -> Void
     let regionDidChange: (MKCoordinateRegion) -> Void
+    /// The rider moved the map while it followed them.
+    var riderDidMoveMap: () -> Void = {}
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
@@ -24,6 +26,7 @@ struct StopsMapView: UIViewRepresentable {
         context.coordinator.selectStop = selectStop
         context.coordinator.selectStopGroup = selectStopGroup
         context.coordinator.regionDidChange = regionDidChange
+        context.coordinator.riderDidMoveMap = riderDidMoveMap
         context.coordinator.selectedStopId = state.selectedStopId
         context.coordinator.favouriteStopIds = state.favouriteStopIds
         context.coordinator.alertStopIds = state.alertStopIds
@@ -48,6 +51,7 @@ struct StopsMapView: UIViewRepresentable {
                 guard let mapView = view.mapView else { return }
                 view.coordinator.networkContent.refreshAppearance(in: mapView)
                 view.coordinator.routeContent.refreshAppearance(in: mapView)
+                view.coordinator.navigationContent.refreshAppearance(in: mapView)
             }
             registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) {
                 (view: MapContainerView, _: UITraitCollection) in
@@ -93,7 +97,11 @@ struct StopsMapView: UIViewRepresentable {
 
             mapView?.frame = bounds
             applyStateIfPossible()
-            if let mapView { coordinator.routeContent.layout(in: mapView) }
+            if let mapView {
+                coordinator.routeContent.layout(in: mapView)
+                // The same place needs another camera after a rotation.
+                moveWithRider(state, in: mapView)
+            }
         }
 
         private func applyStateIfPossible() {
@@ -112,8 +120,11 @@ struct StopsMapView: UIViewRepresentable {
             }
 
             if appliedCameraUpdateToken != state.cameraUpdateToken {
-                coordinator.isApplyingRegion = true
-                mapView.setRegion(state.region, animated: appliedCameraUpdateToken != nil)
+                // While navigation moves the map, nothing else does.
+                if appliedCameraUpdateToken == nil || (state.navigation?.camera ?? .free) == .free {
+                    coordinator.isApplyingRegion = true
+                    mapView.setRegion(state.region, animated: appliedCameraUpdateToken != nil)
+                }
                 appliedCameraUpdateToken = state.cameraUpdateToken
             }
 
@@ -142,11 +153,22 @@ struct StopsMapView: UIViewRepresentable {
             if previous?.routeOverlay != state.routeOverlay {
                 coordinator.routeContent.sync(state.routeOverlay, in: mapView)
             }
+            coordinator.navigationContent.sync(state.navigation, in: mapView)
+            moveWithRider(state, in: mapView)
             if visibilityChanged || previous?.bikeShareStations != state.bikeShareStations {
                 let bikes = showsPins ? state.bikeShareStations.map(BikeShareMapAnnotation.init) : []
                 coordinator.syncBikeShareAnnotations(bikes, in: mapView)
             }
             appliedState = state
+        }
+
+        private func moveWithRider(_ state: StopsMapState?, in mapView: MKMapView) {
+            let camera = coordinator.navigationCamera
+            let wasFollowing = camera.isFollowing
+            camera.apply(state?.navigation?.camera, insets: state?.navigationInsets ?? .zero, in: mapView)
+            guard wasFollowing, !camera.isFollowing else { return }
+            // The app was not told where navigation took the map. Its stops load now.
+            Task { [coordinator] in coordinator.regionDidChange(mapView.region) }
         }
     }
 
@@ -165,6 +187,9 @@ struct StopsMapView: UIViewRepresentable {
         private var bikeShareAnnotationsByKey: [String: BikeShareMapAnnotation] = [:]
         let routeContent = RouteMapContent()
         let networkContent = NetworkLineContent()
+        let navigationContent = NavigationMapContent()
+        let navigationCamera = NavigationMapCamera()
+        var riderDidMoveMap: () -> Void = {}
         private var walkRing: MKCircle?
         // ponytail: fixed 10-min ring at ~80 m/min; add a walk-time picker to vary it.
         private let walkRingRadiusMeters: CLLocationDistance = 800
@@ -241,8 +266,16 @@ struct StopsMapView: UIViewRepresentable {
             routeContent.scheduleLayout(in: mapView)
         }
 
+        func mapView(_ mapView: MKMapView, regionWillChangeAnimated _: Bool) {
+            guard navigationCamera.isFollowing else { return }
+            // MapKit does not say who moves the map, but its gestures do.
+            let gestures = mapView.subviews.first?.gestureRecognizers ?? []
+            if gestures.contains(where: { [.began, .changed, .ended].contains($0.state) }) { riderDidMoveMap() }
+        }
+
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated _: Bool) {
             routeContent.layout(in: mapView)
+            if navigationCamera.isFollowing { return }
             if isApplyingRegion {
                 isApplyingRegion = false
                 return
@@ -271,6 +304,7 @@ struct StopsMapView: UIViewRepresentable {
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if let view = routeContent.view(for: annotation, in: mapView) { return view }
+            if let view = navigationContent.view(for: annotation, in: mapView) { return view }
 
             if let annotation = annotation as? BikeShareMapAnnotation {
                 let identifier = "BikeShareMapAnnotation"
@@ -326,6 +360,7 @@ struct StopsMapView: UIViewRepresentable {
             }
 
             return routeContent.renderer(for: polyline, traits: mapView.traitCollection)
+                ?? navigationContent.renderer(for: polyline, traits: mapView.traitCollection)
                 ?? MKOverlayRenderer(overlay: overlay)
         }
 

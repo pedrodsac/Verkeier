@@ -18,6 +18,13 @@ struct RouteTimelineScreen: View {
         }
         .navigationTitle("Selected route")
         .toolbarTitleDisplayMode(.inline)
+        .toolbar {
+            if let option = model.selectedRouteOption {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationStartButton(option: option)
+                }
+            }
+        }
     }
 
     private var content: some View {

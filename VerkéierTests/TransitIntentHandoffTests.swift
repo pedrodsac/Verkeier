@@ -55,6 +55,12 @@ struct TransitIntentHandoffTests {
         #expect(TransitIntentHandoff(url: url) == .openFavouriteStop(stopId: "a"))
     }
 
+    @Test func tappingTheTripOpensNavigation() {
+        let link = TransitDeepLink.openNavigation
+        #expect(TransitDeepLink(url: link.url) == link)
+        #expect(TransitIntentHandoff(url: link.url) == .openNavigation)
+    }
+
     // MARK: Home Screen quick actions
 
     @Test func quickActionsStartWithTheFirstFavourites() {

@@ -35,7 +35,7 @@ Activities and the Home Screen icon.
 | Phrases | Ten App Shortcuts, the system's limit | `VerkéierShortcuts.swift`, `AppShortcuts.xcstrings` |
 | Apple Intelligence | `system.searchInApp` (iOS 27); the stop on screen, also for Handoff | `SearchInAppIntent.swift`, `StopUserActivity.swift` |
 | Control Center, Lock Screen, Action button | Track Departure and Departures (choose a favourite), Nearby Stops, Plan Route, Search Stops, Service Alerts | `VerkéierWidgets/Controls/` |
-| Live Activities | Stop and End buttons; Apple Watch and CarPlay layouts | `VerkéierWidgets/` |
+| Live Activities | A tracked departure, and the trip being navigated; buttons; Apple Watch and CarPlay layouts | `VerkéierWidgets/` |
 | Widgets | Small, medium, large, and the three Lock Screen sizes | `DeparturesSummaryWidget.swift`, `DeparturesCompactViews.swift` |
 | Home Screen icon | Favourites and main screens as quick actions | `HomeScreenQuickActions.swift` |
 | Suggestions | Stops opened, departures tracked and commutes planned in the app are donated | `IntentDonations.swift` |
@@ -53,7 +53,10 @@ Activities and the Home Screen icon.
   rider's data must clear it, `KnownStopStore` and the donations (`AboutScreen`).
 - **Controls never show a time.** The system redraws them when it likes, so a
   departure time would go stale. They show the stop's name.
-- **Timetable times are never tracked.** A Live Activity needs a live departure.
+- **Timetable times are never tracked.** A tracked departure needs live data.
+  Navigation is the exception: a trip has to go on without it, so its card shows
+  a timetable time in white, and only a live time in green or amber.
+- **One Live Activity at a time.** Starting navigation ends departure tracking.
 - Strings in `VerkéierShared` need an entry in both the app's and the widgets'
   catalog.
 

@@ -14,6 +14,7 @@ struct MapScreen: View {
     @Environment(SearchModel.self) private var search
     @Environment(FavouritesModel.self) private var favourites
     @Environment(AlertsModel.self) private var alerts
+    @Environment(NavigationModel.self) private var navigation
     @Environment(SheetRouter.self) private var router
     @Environment(LocationService.self) private var locationService
     @Environment(\.scenePhase) private var scenePhase
@@ -38,11 +39,17 @@ struct MapScreen: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             StopsMap()
-            locationButton
+            if navigation.isOnScreen {
+                NavigationScreen()
+                    .transition(.opacity)
+            } else {
+                locationButton
+            }
         }
         .sensoryFeedback(.selection, trigger: stopDetail.selectedStop?.id)
         .sensoryFeedback(.impact(weight: .light), trigger: favourites.favouriteStops.count)
         .sheet(isPresented: $isMainSheetPresented) { mainSheet }
+        .sheet(item: Bindable(navigation).sheet) { navigationSheet($0) }
         .fullScreenCover(isPresented: onboardingPresentationBinding, onDismiss: onboardingDidDismiss) {
             onboarding
         }
@@ -52,6 +59,7 @@ struct MapScreen: View {
         .task(id: networkLinesLoadID) { await loadNetworkLines() }
         .onAppear(perform: appear)
         .onChange(of: isMainSheetPresented) { keepMainSheetPresented() }
+        .onChange(of: navigation.isOnScreen, initial: true) { navigationDidAppearOrLeave() }
         // Watch the stops, not the models: editing a favourite keeps the same objects.
         .onChange(of: savedFavourites.map(\.stop)) { syncSavedFavourites() }
         .onChange(of: locationService.currentLocation) { locationDidChange() }
@@ -84,6 +92,11 @@ private extension MapScreen {
 
     var locationButton: some View {
         VStack {
+            if let instruction = navigation.instruction {
+                NavigationMinimisedBar(instruction: instruction, expand: router.showNavigation)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 4)
+            }
             HStack {
                 Spacer()
                 LocationPermissionButton(
@@ -96,6 +109,25 @@ private extension MapScreen {
 
             Spacer()
         }
+    }
+
+    func navigationSheet(_ sheet: NavigationModel.Sheet) -> some View {
+        Group {
+            switch sheet {
+            case .allSteps:
+                NavigationStepsScreen()
+                    .presentationDetents([.medium, .large])
+                    .presentationBackground(Color(uiColor: .systemGroupedBackground))
+                    .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+            case .end:
+                NavigationEndScreen()
+                    .presentationBackground(Color(uiColor: .systemGroupedBackground))
+            }
+        }
+        .environment(preferences)
+        .featureModels(router.models)
+        .environment(router)
+        .environment(router.locationService)
     }
 
     var mainSheet: some View {
@@ -174,7 +206,13 @@ private extension MapScreen {
     var favouriteBoardsRefreshID: String {
         let canLoadBoards = liveTransitService.isConfigured || favourites.gtfsFeedStatus.isReady
         let stopIDs = favourites.favouriteStops.map(\.id).joined(separator: "|")
-        return "\(stopIDs)|\(router.selectedTab == .home)|\(canLoadBoards)"
+        return "\(stopIDs)|\(router.selectedTab == .home)|\(canLoadBoards)|\(isOutOfSight)"
+    }
+
+    /// Navigation keeps the app running with the screen off. Nothing behind it
+    /// has to stay up to date then.
+    var isOutOfSight: Bool {
+        navigation.isOnScreen || (navigation.isActive && !router.isSceneActive)
     }
 
     /// Reloads the network lines when a feed is installed or updated, once any are wanted.
@@ -190,7 +228,7 @@ private extension MapScreen {
     }
 
     func appear() {
-        if !isMainSheetPresented, !isOnboardingPresented {
+        if !isMainSheetPresented, !isOnboardingPresented, !navigation.isOnScreen {
             if hasCompletedOnboarding {
                 isMainSheetPresented = true
             } else {
@@ -211,7 +249,8 @@ private extension MapScreen {
         routePlanner.loadRoutePlanner()
         search.loadRecentStops()
         locationService.startUpdatingIfAllowed()
-        await favourites.refreshFeedStatus(using: gtfsService)
+        // A new timetable would replace the one the trip under way is based on.
+        if !navigation.isActive { await favourites.refreshFeedStatus(using: gtfsService) }
         (routeService as? MobiliteitRouteService)?.prepareForRouting()
         await map.loadBikeShareStations(using: bikeShareService)
         await map.loadStops(
@@ -232,7 +271,7 @@ private extension MapScreen {
     }
 
     func keepFavouriteBoardsCurrent() async {
-        guard router.selectedTab == .home else { return }
+        guard router.selectedTab == .home, !isOutOfSight else { return }
         await favourites.keepBoardsCurrent(using: liveTransitService, gtfsService: gtfsService)
     }
 
@@ -251,8 +290,17 @@ private extension MapScreen {
     }
 
     func keepMainSheetPresented() {
-        if !isMainSheetPresented, hasCompletedOnboarding, !isOnboardingPresented {
+        if !isMainSheetPresented, hasCompletedOnboarding, !isOnboardingPresented, !navigation.isOnScreen {
             isMainSheetPresented = true
+        }
+    }
+
+    /// Navigation has its own card, so the main sheet leaves while it is open.
+    func navigationDidAppearOrLeave() {
+        if navigation.isOnScreen {
+            isMainSheetPresented = false
+        } else {
+            keepMainSheetPresented()
         }
     }
 

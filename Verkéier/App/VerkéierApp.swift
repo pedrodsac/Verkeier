@@ -26,6 +26,7 @@ struct VerkéierApp: App {
     @State private var departureReminderService = DepartureReminderService()
     @State private var disruptionAlertService = DisruptionAlertService()
     @State private var commuteReminderService: CommuteReminderService
+    private let navigationGuidance: NavigationGuidanceService
 
     init() {
         let configuration = AppConfiguration.current
@@ -68,6 +69,7 @@ struct VerkéierApp: App {
             bikeShareService: bikeShareService,
             walkingRouter: walkingRouter,
             roadRouteProvider: LocalFirstRoadRouteProvider(walkingRouter: walkingRouter),
+            bicycleRouter: walkingRouter,
             graphPreparation: graphPreparation,
             snapshotCacheDirectory: MobiliteitGTFSService.routingSnapshotCacheDirectory
         )
@@ -133,6 +135,14 @@ struct VerkéierApp: App {
         )
         _router = State(initialValue: router)
         let liveActivityManager = LiveActivityManager()
+        navigationGuidance = Self.makeNavigationGuidance(
+            model: featureModels.navigation,
+            routeService: routeService,
+            bikeShareService: bikeShareService,
+            paths: walkingRouter,
+            liveActivityManager: liveActivityManager
+        )
+        navigationGuidance.resume()
         _liveActivityManager = State(initialValue: liveActivityManager)
         let watchTrips = WatchTripPlanner(
             routeService: routeService,
@@ -191,10 +201,14 @@ struct VerkéierApp: App {
             .environment(\.bikeShareService, bikeShareService)
             .environment(\.avlClient, avlClient)
             .environment(\.liveActivityManager, liveActivityManager)
+            .environment(\.navigationGuidance, navigationGuidance)
             .environment(\.departureReminderService, departureReminderService)
             .environment(\.disruptionAlertService, disruptionAlertService)
             .environment(\.commuteReminderService, commuteReminderService)
             .commuteReminderRefresh()
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                navigationGuidance.appDidBecomeActive()
+            }
             .environment(preferences)
             .featureModels(featureModels)
             .environment(router)

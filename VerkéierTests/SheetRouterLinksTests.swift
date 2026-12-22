@@ -146,6 +146,25 @@ struct SheetRouterLinksTests {
         #expect(router.models.routePlanner.routeDestination == nil)
     }
 
+    @Test func linksMakeRoomForWhatTheyOpen() {
+        let router = router()
+        let navigation = router.models.navigation
+        let player = NavigationPlayer()
+        navigation.update(player.state, at: player.now, usesMiles: false, turnsMap: true)
+        router.handle(.openScreen(.alerts))
+        #expect(navigation.isActive)
+        #expect(!navigation.isOnScreen)
+        router.handle(.openNavigation)
+        #expect(navigation.isOnScreen)
+    }
+
+    @Test func navigationLinksWithoutATripDoNothing() {
+        let router = router()
+        router.handle(.openNavigation)
+        #expect(!router.models.navigation.isOnScreen)
+        #expect(router.homePath.isEmpty)
+    }
+
     // MARK: - Fixtures
 
     private func router() -> SheetRouter {

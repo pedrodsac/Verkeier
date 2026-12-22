@@ -12,6 +12,7 @@ struct StopsMap: View {
     @Environment(RoutePlannerModel.self) private var routePlanner
     @Environment(AlertsModel.self) private var alerts
     @Environment(FavouritesModel.self) private var favourites
+    @Environment(NavigationModel.self) private var navigation
     @Environment(SheetRouter.self) private var router
     @Environment(\.gtfsService) private var gtfsService
 
@@ -29,11 +30,14 @@ struct StopsMap: View {
                 routeOverlay: mapRouteOverlay,
                 hideMapPins: shouldHideMapPins,
                 networkLines: map.networkLines,
-                networkLineModes: preferences.networkLineModes
+                networkLineModes: preferences.networkLineModes,
+                navigation: navigationMap,
+                navigationInsets: navigationInsets
             ),
             selectStop: { router.show([.stopDetail($0)]) },
             selectStopGroup: { router.openStopGroup($0, bikeShareStations: $1) },
-            regionDidChange: { map.regionDidChange($0, using: gtfsService) }
+            regionDidChange: { map.regionDidChange($0, using: gtfsService) },
+            riderDidMoveMap: { navigation.camera = .free }
         )
         .ignoresSafeArea()
         .accessibilityLabel("Luxembourg transit map")
@@ -93,10 +97,26 @@ struct StopsMap: View {
     }
 
     var shouldHideMapPins: Bool {
-        isShowingRouteDetail || mapRouteOverlay != nil
+        navigation.isOnScreen || isShowingRouteDetail || mapRouteOverlay != nil
+    }
+
+    /// The trip under way. In the bar it stays on the map until the rider opens
+    /// another route or line.
+    private var navigationMap: NavigationMapState? {
+        navigation.isOnScreen || openedRouteOverlay == nil ? navigation.map : nil
+    }
+
+    private var navigationInsets: UIEdgeInsets {
+        guard navigation.isOnScreen else { return .zero }
+        let insets = navigation.visibleInsets
+        return .init(top: insets.top, left: insets.leading, bottom: insets.bottom, right: 0)
     }
 
     var mapRouteOverlay: RouteMapOverlay? {
+        navigation.isOnScreen ? navigation.map?.rest : openedRouteOverlay
+    }
+
+    private var openedRouteOverlay: RouteMapOverlay? {
         switch router.activePath.last {
         case .routeTimeline:
             return routePlanner.routeMapOverlay

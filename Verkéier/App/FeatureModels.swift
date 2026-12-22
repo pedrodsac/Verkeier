@@ -13,6 +13,7 @@ struct FeatureModels {
     let search: SearchModel
     let favourites: FavouritesModel
     let alerts: AlertsModel
+    let navigation: NavigationModel
 
     init(routePlanner: RoutePlannerModel? = nil) {
         map = MapModel()
@@ -23,6 +24,7 @@ struct FeatureModels {
         search = SearchModel()
         favourites = FavouritesModel()
         alerts = AlertsModel()
+        navigation = NavigationModel()
     }
 }
 
@@ -37,5 +39,6 @@ extension View {
             .environment(models.search)
             .environment(models.favourites)
             .environment(models.alerts)
+            .environment(models.navigation)
     }
 }

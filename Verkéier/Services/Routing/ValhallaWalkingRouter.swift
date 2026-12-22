@@ -94,6 +94,47 @@ actor ValhallaWalkingRouter: WalkingRouting {
         }
     }
 
+    /// A path with its turns, for navigation. Points inside a small closed-off area
+    /// need a second search that accepts it, as the short walking search does.
+    func guidance(
+        from origin: LocationPoint,
+        to destination: LocationPoint,
+        by transport: GuidedTransport
+    ) throws -> WalkGuidance {
+        func path(minimumReachability: Int, avoiding avoided: [RouteMapCoordinate] = []) throws -> WalkGuidance {
+            let request = try WalkGuidanceRequest.json(
+                from: origin,
+                to: destination,
+                by: transport,
+                minimumReachability: minimumReachability,
+                avoiding: avoided
+            )
+            return try WalkGuidanceBuilder.guidance(
+                from: Data(engine.route(rawRequest: request).utf8),
+                for: transport
+            )
+        }
+        do {
+            var guidance = try path(minimumReachability: 50)
+            guard transport == .bicycle else { return guidance }
+            // No bicycle setting keeps Valhalla off short stairs and lifts, so ask
+            // again without the ones it used.
+            var avoided: [RouteMapCoordinate] = []
+            for _ in 0..<Self.stairSearchLimit {
+                let stairs = guidance.turns.filter(\.kind.needsCarrying)
+                guard !stairs.isEmpty else { break }
+                avoided += stairs.compactMap { guidance.path.coordinate(at: $0.distance + 2) }
+                guard let other = try? path(minimumReachability: 50, avoiding: avoided) else { break }
+                guidance = other
+            }
+            return guidance
+        } catch {
+            return try path(minimumReachability: 0)
+        }
+    }
+
+    private static let stairSearchLimit = 5
+
     /// Decodes Valhalla's documented six-decimal encoded path format.
     nonisolated static func decodePolyline6(_ shape: String) throws -> [RouteMapCoordinate] {
         var coordinates: [RouteMapCoordinate] = []
