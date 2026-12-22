@@ -58,12 +58,14 @@ final class SimulationRun {
         eventDate = now
         world = SimulatedWorld(builder: .init(trip: scenario.trip, start: now))
         world.searchTime = surroundings.searchTime
-        store = NavigationTripStore(
-            url: URL.temporaryDirectory.appending(path: "NavigationSimulation/\(UUID().uuidString).json")
-        )
+        store = NavigationTripStore(url: Self.savedTrips.appending(path: "\(UUID().uuidString).json"))
         location = SimulatedLocation(background: surroundings.background)
         rider = SimulatedRider(at: RouteMapCoordinate(world.builder.option.plan.origin))
     }
+
+    /// Apart from the rider's own trip.
+    private static let savedTrips = URL.temporaryDirectory.appending(path: "NavigationSimulation")
+    static func clearSavedTrips() { try? FileManager.default.removeItem(at: savedTrips) }
 
     var state: NavigationState? { service?.state }
     /// Where the map shows the rider. Nil without location.

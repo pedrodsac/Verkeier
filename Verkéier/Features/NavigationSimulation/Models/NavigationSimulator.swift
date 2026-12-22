@@ -155,10 +155,11 @@ final class NavigationSimulator: NavigationGuiding {
         if id == "all" { playAll() } else if let scenario = SimulationScenario.named(id) { play(scenario) }
     }
 
-    /// Ends the Live Activity of a simulation that was cut off with the app.
+    /// Removes what a simulation left behind that was cut off with the app.
     func clearLeftovers() {
         guard defaults.bool(forKey: Self.isPlayingKey) else { return }
         defaults.set(false, forKey: Self.isPlayingKey)
+        SimulationRun.clearSavedTrips()
         if guidance.state == nil { surroundings.presenter.end(nil, linger: 0) }
     }
 

@@ -12,18 +12,13 @@ struct NavigationSimulationBar: View {
 
     var body: some View {
         if let simulator, let scenario = simulator.playing {
-            VStack(alignment: .leading, spacing: 6) {
-                header(simulator)
+            VStack(alignment: .leading, spacing: 4) {
+                header(simulator, title: scenario.title)
                 if !isCollapsed {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: simulator.caption)
-                            .font(.subheadline.weight(.semibold))
-                            .accessibilityIdentifier("simulation-caption")
-                        Text(verbatim: scenario.title)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
+                    Text(verbatim: simulator.caption)
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("simulation-caption")
                     NavigationSimulationControls(simulator: simulator)
                 }
             }
@@ -42,7 +37,7 @@ struct NavigationSimulationBar: View {
         }
     }
 
-    private func header(_ simulator: NavigationSimulator) -> some View {
+    private func header(_ simulator: NavigationSimulator, title: String) -> some View {
         Button {
             withAnimation(.snappy(duration: 0.25)) { isCollapsed.toggle() }
         } label: {
@@ -53,13 +48,15 @@ struct NavigationSimulationBar: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(.orange, in: .capsule)
-                if let progress = simulator.progress {
-                    Text(verbatim: progress)
+                    .fixedSize()
+                if !isCollapsed {
+                    Text(verbatim: [simulator.progress, title].compactMap(\.self).joined(separator: " · "))
                         .font(.caption)
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
                 }
-                if !isCollapsed { Spacer(minLength: 0) }
                 Image(systemName: isCollapsed ? "chevron.down" : "chevron.up")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)

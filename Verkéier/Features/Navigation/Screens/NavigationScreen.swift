@@ -100,7 +100,7 @@ struct NavigationScreen: View {
     }
 
     private var mapTools: some View {
-        HStack(alignment: .top) {
+        HStack(alignment: .top, spacing: 12) {
             #if DEBUG || targetEnvironment(simulator)
             NavigationSimulationBar()
             #endif
