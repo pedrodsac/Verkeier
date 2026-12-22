@@ -6,6 +6,7 @@ import Testing
 @MainActor
 struct RouteWalkingVisibilityTests {
     private let anchor = Date(timeIntervalSince1970: 1_800_000_000)
+    private var deadline: Date { anchor.addingTimeInterval(3_600) }
 
     @Test("Walking alone is shown when it arrives earlier and takes less time than every ride")
     func fasterWalkReplacesTransit() async {
@@ -26,7 +27,7 @@ struct RouteWalkingVisibilityTests {
         #expect(model.routeOptions.map(\.id) == [bus.id, walk.id])
     }
 
-    @Test("Walking is hidden when any bus or tram arrives as soon or sooner", arguments: [1_199.0, 1_200.0, 1_500.0])
+    @Test("Walking is hidden when any bus or tram arrives sooner", arguments: [1_200.0, 1_500.0])
     func walkingMustBeatEarliestArrival(walkingDuration: TimeInterval) async {
         let bus = option("bus", duration: 1_800)
         let tram = option("tram", mode: .tram, duration: 1_199)
@@ -36,12 +37,70 @@ struct RouteWalkingVisibilityTests {
         #expect(model.selectedRouteOptionID != walk.id)
     }
 
-    @Test("An equal duration keeps transit even when walking arrives first")
-    func equalDurationKeepsTransit() async {
+    @Test("Walking alone is shown when a ride takes exactly as long", arguments: [0.0, 300.0])
+    func equalDurationShowsOnlyWalking(busDeparture: TimeInterval) async {
         let walk = option("walk", mode: .walking, duration: 900)
-        let bus = option("bus", departure: 300, duration: 900)
-        let model = await calculate([bus, walk], recommended: walk.id)
+        let bus = option("bus", departure: busDeparture, duration: 900)
+        let model = await calculate([bus, walk], recommended: bus.id)
+        #expect(model.routeOptions.map(\.id) == [walk.id])
+        #expect(model.selectedRouteOptionID == walk.id)
+    }
+
+    @Test("Arrive by: walking alone is shown when every ride takes longer, even one that arrives earlier")
+    func arriveByFasterWalkReplacesTransit() async {
+        let walk = option("walk", mode: .walking, departure: 3_000, duration: 600)
+        let early = option("early", departure: 1_500, duration: 1_200)
+        let late = option("late", departure: 2_100, duration: 1_200)
+        let model = await calculate([early, late, walk], recommended: walk.id, time: .arriveBy(deadline))
+        #expect(model.routeOptions.map(\.id) == [walk.id])
+        #expect(model.selectedRouteOptionID == walk.id)
+    }
+
+    @Test("Arrive by: a longer walk that leaves after every ride stays alongside them")
+    func arriveByLaterDepartureWithLongerDuration() async {
+        let walk = option("walk", mode: .walking, departure: 1_800, duration: 1_800)
+        let bus = option("bus", departure: 600, duration: 900)
+        let model = await calculate([bus, walk], recommended: walk.id, time: .arriveBy(deadline))
         #expect(model.routeOptions.map(\.id) == [bus.id, walk.id])
+    }
+
+    @Test("Arrive by: walking is hidden when a ride leaves later and still arrives in time")
+    func arriveBySlowerWalkIsHidden() async {
+        let walk = option("walk", mode: .walking, departure: 1_800, duration: 1_800)
+        let bus = option("bus", departure: 2_400, duration: 900)
+        let model = await calculate([bus, walk], recommended: bus.id, time: .arriveBy(deadline))
+        #expect(model.routeOptions.map(\.id) == [bus.id])
+    }
+
+    @Test("A bike slower than walking is hidden even when a ride is quicker")
+    func slowerBikeIsHiddenBesideTransit() async {
+        let bus = option("bus", duration: 600)
+        let walk = option("walk", mode: .walking, duration: 900)
+        let bike = option("bike", mode: .bicycle, duration: 1_000)
+        let model = await calculate([bus, walk], supplemental: [bike], recommended: bus.id)
+        #expect(model.routeOptions.map(\.id) == [bus.id])
+        #expect(model.supplementalRouteOptions.isEmpty)
+        #expect(model.unfilteredSupplementalRouteOptions.map(\.id) == [bike.id])
+    }
+
+    @Test("Without transit, walking stays and a bike joins it only when quicker",
+          arguments: [(600.0, true), (900.0, false), (1_000.0, false)])
+    func bikeWithoutTransitMustBeatWalking(bikeDuration: TimeInterval, showsBike: Bool) async {
+        let walk = option("walk", mode: .walking, duration: 900)
+        let bike = option("bike", mode: .bicycle, duration: bikeDuration)
+        let model = await calculate([walk], supplemental: [bike], recommended: bike.id)
+        #expect(model.routeOptions.map(\.id) == [walk.id])
+        #expect(model.supplementalRouteOptions.map(\.id) == (showsBike ? [bike.id] : []))
+        #expect(model.selectedRouteOptionID == (showsBike ? bike.id : walk.id))
+    }
+
+    @Test("Arrive by: a bike that takes longer than walking is hidden")
+    func arriveBySlowerBikeIsHidden() async {
+        let walk = option("walk", mode: .walking, departure: 2_700, duration: 900)
+        let bike = option("bike", mode: .bicycle, departure: 2_600, duration: 1_000)
+        let model = await calculate([walk], supplemental: [bike], recommended: walk.id, time: .arriveBy(deadline))
+        #expect(model.routeOptions.map(\.id) == [walk.id])
+        #expect(model.supplementalRouteOptions.isEmpty)
     }
 
     @Test("The comparison uses realtime arrival and complete door-to-door duration")
@@ -92,7 +151,7 @@ struct RouteWalkingVisibilityTests {
         #expect(model.selectedRouteOptionID == walk.id)
     }
 
-    @Test("A slower walking refinement restores hidden transit alongside a bike alternative")
+    @Test("A slower walking refinement restores hidden transit and bike alternatives")
     func refinementRestoresAlternatives() async throws {
         let bus = option("bus", duration: 1_200)
         let walk = option("walk", mode: .walking, duration: 600)
@@ -103,7 +162,7 @@ struct RouteWalkingVisibilityTests {
         let model = configuredModel()
         await model.calculateRoute(using: service, from: nil)
         #expect(model.routeOptions.map(\.id) == [walk.id])
-        #expect(model.supplementalRouteOptions.map(\.id) == [bike.id])
+        #expect(model.supplementalRouteOptions.isEmpty)
         #expect(model.hasPendingWalkingRefinements)
 
         continuation.yield(.option(option("walk", mode: .walking, duration: 1_800)))
@@ -161,9 +220,13 @@ struct RouteWalkingVisibilityTests {
         #expect(model.routeStatusMessage == "No later routes were found.")
     }
 
-    private func calculate(_ options: [RouteOption], recommended: String) async -> RoutePlannerModel {
+    private func calculate(_ options: [RouteOption], supplemental: [RouteOption] = [], recommended: String,
+        time: RoutePlanningTime? = nil
+    ) async -> RoutePlannerModel {
         let model = configuredModel()
-        await model.calculateRoute(using: WalkingVisibilityFixture(options: options, recommended: recommended), from: nil)
+        if let time { model.routePlanningTime = time }
+        await model.calculateRoute(using: WalkingVisibilityFixture(options: options, supplemental: supplemental,
+            recommended: recommended), from: nil)
         return model
     }
 

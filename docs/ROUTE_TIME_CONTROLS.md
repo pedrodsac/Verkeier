@@ -14,6 +14,13 @@ available to existing consumers.
   recommended journey has the latest feasible departure.
 - **Initial search:** show up to six useful transit alternatives. Direct walking
   and bike comparisons do not consume transit slots.
+- **Walking the whole way:** when no public transport route has a shorter
+  door-to-door duration than walking, only the walk is shown, without the public
+  transport routes. When a ride is shorter but walking still arrives before every
+  ride, or leaves after every ride for an arrive-by search, the walk is listed
+  with them. Otherwise it is hidden. A vel'OH! route is shown only when it is
+  shorter than walking; it never hides the walk or public transport routes.
+  `RouteOptionVisibility` applies these rules.
 - **Earlier / Later:** add up to six useful transit alternatives, preserving
   the current valid selection. Departure searches browse departure boundaries;
   arrive-by searches browse destination-arrival boundaries. Later arrivals can

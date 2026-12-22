@@ -83,14 +83,15 @@ struct RouteOptionVisibilityTests {
         #expect(busWins.supplemental.map(\.id) == [slowBike.id])
     }
 
-    @Test("A walking recommendation keeps the separate bike alternative")
-    func walkingRecommendationPreservesBike() {
+    @Test("A walking recommendation keeps a bike alternative only when it is quicker than walking",
+          arguments: [(599.0, true), (600.0, false), (900.0, false)])
+    func walkingRecommendationKeepsQuickerBike(bikeArrival: TimeInterval, showsBike: Bool) {
         let bus = option("bus", departure: 600, arrival: 1_800)
         let walk = option("walk", mode: .walking, departure: 0, arrival: 600)
-        let bike = option("bike", mode: .bicycle, departure: 0, arrival: 900)
+        let bike = option("bike", mode: .bicycle, departure: 0, arrival: bikeArrival)
         let visible = RouteOptionVisibility.visibleOptions(primary: [bus, walk], supplemental: [bike], at: anchor)
         #expect(visible.primary.map(\.id) == [walk.id])
-        #expect(visible.supplemental.map(\.id) == [bike.id])
+        #expect(visible.supplemental.map(\.id) == (showsBike ? [bike.id] : []))
     }
 
     @Test("Walking that departs later and arrives at the same time hides transit")
