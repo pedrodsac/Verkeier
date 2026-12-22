@@ -52,10 +52,10 @@ struct RouteTimelineScreen: View {
                 .controlSize(.large)
                 .tint(.primary)
             } else {
-                CompactUnavailableCard(
-                    title: "No route selected",
-                    message: "Choose a route option to see its step-by-step timeline.",
-                    systemImage: "point.topleft.down.curvedto.point.bottomright.up"
+                ContentUnavailableView(
+                    "No route selected",
+                    systemImage: "point.topleft.down.curvedto.point.bottomright.up",
+                    description: Text("Choose a route option to see its step-by-step timeline.")
                 )
             }
 

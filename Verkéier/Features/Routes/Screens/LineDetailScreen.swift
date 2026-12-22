@@ -95,17 +95,18 @@ struct LineDetailScreen: View {
                 }
                 .listStyle(.insetGrouped)
             } else if let route = model.selectedLineDetailRoute {
-                CompactUnavailableCard(
-                    title: "Line details unavailable",
-                    message: model.selectedLineDetailErrorMessage
-                        ?? "No GTFS timetable details are available for \(route.shortName).",
-                    systemImage: "tram.fill"
+                ContentUnavailableView(
+                    "Line details unavailable",
+                    systemImage: "tram.fill",
+                    description: Text(
+                        model.selectedLineDetailErrorMessage
+                            ?? "No GTFS timetable details are available for \(route.shortName).")
                 )
             } else {
-                CompactUnavailableCard(
-                    title: "No line selected",
-                    message: "Choose a line from stop detail to open its timetable and stop sequence.",
-                    systemImage: "tram.fill"
+                ContentUnavailableView(
+                    "No line selected",
+                    systemImage: "tram.fill",
+                    description: Text("Choose a line from stop detail to open its timetable and stop sequence.")
                 )
             }
         }

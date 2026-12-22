@@ -157,17 +157,21 @@ private extension HomeScreen {
             if map.isLoadingNearbyStops, nearbyStops.isEmpty {
                 DepartureLoadingCard(title: "Finding nearby stops")
             } else if let errorMessage = map.nearbyStopsErrorMessage {
-                CompactUnavailableCard(
-                    title: "Nearby stops unavailable",
-                    message: errorMessage,
-                    systemImage: "location.slash"
-                )
+                pagedListSection([0], isStatus: true) { _ in
+                    StatusRow(
+                        title: "Nearby stops unavailable",
+                        message: errorMessage,
+                        systemImage: "location.slash"
+                    )
+                }
             } else if nearbyStops.isEmpty {
-                CompactUnavailableCard(
-                    title: "No nearby stops",
-                    message: "Use search to find and save a stop.",
-                    systemImage: "mappin.slash"
-                )
+                pagedListSection([0], isStatus: true) { _ in
+                    StatusRow(
+                        title: "No nearby stops",
+                        message: "Use search to find and save a stop.",
+                        systemImage: "mappin.slash"
+                    )
+                }
             } else {
                 pagedListSection(Array(nearbyStops.prefix(6))) { stop in
                     stopNavigationRow(stop, routes: map.nearbyStopRoutes[stop.id] ?? [])
@@ -205,9 +209,10 @@ private extension HomeScreen {
     func pagedListSection<Item, Row: View>(
         _ items: [Item],
         favorite: Bool = false,
+        isStatus: Bool = false,
         @ViewBuilder row: @escaping (Item) -> Row
     ) -> some View {
-        PagedListSection(items: items, row: row, favorite: favorite)
+        PagedListSection(items: items, row: row, favorite: favorite, isStatus: isStatus)
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)

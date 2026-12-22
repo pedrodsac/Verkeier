@@ -22,10 +22,10 @@ struct StopDetailScreen: View {
             if let selectedStop = model.selectedStop {
                 board(for: selectedStop)
             } else {
-                CompactUnavailableCard(
-                    title: "No stop selected",
-                    message: "Choose a marker, favourite, nearby stop, or search result.",
-                    systemImage: "bus"
+                ContentUnavailableView(
+                    "No stop selected",
+                    systemImage: "bus",
+                    description: Text("Choose a marker, favourite, nearby stop, or search result.")
                 )
                 .listRowInsets(cardRowInsets)
                 .listRowBackground(Color.clear)
@@ -129,15 +129,12 @@ private extension StopDetailScreen {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
         } else if departures.isEmpty {
-            CompactUnavailableCard(
+            StatusRow(
                 title: model.departuresErrorMessage == nil ? "No departures" : "Departures unavailable",
                 message: model.departuresErrorMessage ?? "No live departures are available for this stop.",
                 systemImage: model.departuresErrorMessage == nil
                     ? "clock.badge.exclamationmark" : "wifi.exclamationmark"
             )
-            .listRowInsets(cardRowInsets)
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
         } else {
             let lastOfDayIDs = lastServiceDepartureIDs(in: departures)
             let trackedDepartureId = liveActivityManager.trackedDepartureId

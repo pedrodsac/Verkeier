@@ -24,15 +24,37 @@ struct RoutePlannerScreen: View {
     var context: Context = .tab
 
     var body: some View {
-        ScrollView {
-            content
-                .safeAreaPadding(.horizontal, 16)
-                .padding(.bottom, context == .tab ? 12 : 0)
-        }
-        .refreshable { await router.refreshRoutes() }
+        container
         .navigationTitle(context == .tab ? "Plan" : "Directions")
         .toolbarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
+    }
+
+    /// Whether there are route results, or one on the way, to scroll through.
+    /// Without a destination, or when routing failed, the content is short, so a
+    /// plain stack lets the message centre in the space below the endpoints.
+    private var needsScrolling: Bool {
+        let failed =
+            model.routeErrorMessage != nil && model.routeOptions.isEmpty
+            && model.supplementalRouteOptions.isEmpty
+        return model.hasDestination && !failed
+    }
+
+    @ViewBuilder
+    private var container: some View {
+        if needsScrolling {
+            ScrollView {
+                content
+                    .safeAreaPadding(.horizontal, 16)
+                    .padding(.bottom, context == .tab ? 12 : 0)
+            }
+            .refreshable { await router.refreshRoutes() }
+        } else {
+            content
+                .safeAreaPadding(.horizontal, 16)
+                .padding(.bottom, context == .tab ? 12 : 0)
+                .frame(maxHeight: .infinity)
+        }
     }
 
     // MARK: - Toolbar
@@ -94,7 +116,9 @@ struct RoutePlannerScreen: View {
                 .tint(.primary)
             }
 
-            Spacer(minLength: 0)
+            if needsScrolling {
+                Spacer(minLength: 0)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .task(id: [
@@ -181,11 +205,7 @@ struct RoutePlannerScreen: View {
 
         // Error
         if let errorMessage = model.routeErrorMessage, model.routeOptions.isEmpty {
-            CompactUnavailableCard(
-                title: "Route unavailable",
-                message: errorMessage,
-                systemImage: "tram.fill"
-            )
+            centeredMessage("Route unavailable", systemImage: "tram.fill", description: Text(errorMessage))
         }
 
         // Empty — no route selected yet; offer quick destination picks
@@ -224,12 +244,31 @@ struct RoutePlannerScreen: View {
 
     // MARK: - Empty state
 
+    /// A message centred in the free space. At the medium detent there's no room
+    /// for it, so only the space remains.
+    private func centeredMessage(
+        _ title: LocalizedStringKey,
+        systemImage: String,
+        description: Text
+    ) -> some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+
+            if router.detent != .medium {
+                ContentUnavailableView(title, systemImage: systemImage, description: description)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .frame(maxHeight: .infinity)
+    }
+
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 12) {
-            CompactUnavailableCard(
-                title: "No destination selected",
-                message: "Choose a destination above to see public transport options.",
-                systemImage: "point.topleft.down.curvedto.point.bottomright.up"
+            centeredMessage(
+                "No destination selected",
+                systemImage: "point.topleft.down.curvedto.point.bottomright.up",
+                description: Text("Choose a destination above to see public transport options.")
             )
 
             // Quick-pick chips from favourites + nearby
@@ -257,6 +296,7 @@ struct RoutePlannerScreen: View {
                 }
             }
         }
+        .frame(maxHeight: .infinity)
     }
 
     // MARK: - Results section

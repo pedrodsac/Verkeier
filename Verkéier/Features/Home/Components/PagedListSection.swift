@@ -15,12 +15,23 @@ struct PagedListSection<Item, Row: View>: View {
     /// The height of a page with three rows.
     @ScaledMetric(relativeTo: .body) private var fullPageHeight: CGFloat = 200
 
-    let favorite: Bool
+    /// The height of a page with one two-line status row.
+    @ScaledMetric(relativeTo: .body) private var statusRowHeight: CGFloat = 96
 
-    init(items: [Item], @ViewBuilder row: @escaping (Item) -> Row, favorite: Bool = false) {
+    let favorite: Bool
+    /// Sizes the page for a two-line status row instead of a stop row.
+    let isStatus: Bool
+
+    init(
+        items: [Item],
+        @ViewBuilder row: @escaping (Item) -> Row,
+        favorite: Bool = false,
+        isStatus: Bool = false
+    ) {
         self.items = items
         self.row = row
         self.favorite = favorite
+        self.isStatus = isStatus
     }
 
     private var pages: [[Item]] {
@@ -44,7 +55,8 @@ struct PagedListSection<Item, Row: View>: View {
     /// Fits the fullest page, so one or two items leave no empty space below.
     /// `@ScaledMetric` lets this grow alongside Dynamic Type.
     private var pageHeight: CGFloat {
-        fullPageHeight * CGFloat(min(items.count, 3)) / 3
+        if isStatus { return statusRowHeight }
+        return fullPageHeight * CGFloat(min(items.count, 3)) / 3
     }
 
     var body: some View {
