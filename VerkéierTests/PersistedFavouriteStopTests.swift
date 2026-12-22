@@ -85,6 +85,47 @@ struct PersistedFavouriteStopTests {
         #expect(favourite.displayLabel == new.displayName)
     }
 
+    @Test("A station identifier with a comma in the stop's name survives saving")
+    func identifiersKeepTheirCommas() {
+        let gare = "A=1@O=Luxembourg, Gare Centrale routière@X=6133025@Y=49599879@U=82@L=300034009@"
+        let saved = PersistedFavouriteStop(stop: makeStop("hafas:\(gare)", hafasStationIDs: [gare])).stop
+
+        #expect(saved.hafasStationIDs == [gare])
+        #expect(saved.liveStationID == gare)
+        #expect(saved.platformIds == ["hafas:\(gare)"])
+    }
+
+    @Test("Several saved identifiers stay separate")
+    func severalIdentifiersStaySeparate() {
+        let ids = ["A=1@O=Luxembourg, Hamilius@L=200405020@", "200405021", "A=1@O=Esch, Rue A, B@L=1@", "200405022"]
+        let favourite = PersistedFavouriteStop(stop: makeStop("a", hafasStationIDs: ids))
+
+        #expect(favourite.stop.hafasStationIDs == ids)
+    }
+
+    @Test("Favourites saved by earlier versions get their full identifiers back")
+    func earlierFavouritesAreRepaired() {
+        let favourite = PersistedFavouriteStop(stop: makeStop("a"))
+        favourite.hafasStationIDsRawValue = "A=1@O=Luxembourg, Hamilius@L=200405020@"
+        #expect(favourite.stop.liveStationID == "A=1@O=Luxembourg, Hamilius@L=200405020@")
+
+        // Removed and saved again from its cut copy, which had lost the space.
+        favourite.hafasStationIDsRawValue = "A=1@O=Luxembourg,Hamilius@L=200405020@"
+        #expect(favourite.stop.liveStationID == "A=1@O=Luxembourg,Hamilius@L=200405020@")
+    }
+
+    @Test("Favourites without a station identifier keep using the timetable one")
+    func missingIdentifiersFallBack() {
+        let favourite = PersistedFavouriteStop(stop: makeStop("000200405020", gtfsStopID: "000200405020"))
+        #expect(favourite.stop.hafasStationIDs.isEmpty)
+        #expect(favourite.stop.liveStationID == "000200405020")
+
+        favourite.platformIdsRawValue = nil
+        favourite.hafasStationIDsRawValue = nil
+        #expect(favourite.stop.platformIds == ["000200405020"])
+        #expect(favourite.stop.hafasStationIDs.isEmpty)
+    }
+
     private func makeStop(_ id: String, gtfsStopID: String? = nil, hafasStationIDs: [String] = []) -> Stop {
         Stop(
             id: id,

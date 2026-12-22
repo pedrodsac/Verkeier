@@ -129,14 +129,36 @@ nonisolated struct Stop: Codable, Hashable, Identifiable {
         location = try container.decode(LocationPoint.self, forKey: .location)
         modes = try container.decode([TransportMode].self, forKey: .modes)
         dataSource = try container.decode(DataSource.self, forKey: .dataSource)
-        platformIds = try Self.normalizedPlatformIds(
-            container.decodeIfPresent([String].self, forKey: .platformIds),
+        // Recent stops opened from a favourite were once saved with their
+        // identifiers cut at commas.
+        platformIds = Self.normalizedPlatformIds(
+            Self.rejoiningCutIdentifiers(
+                try container.decodeIfPresent([String].self, forKey: .platformIds) ?? []
+            ),
             fallbackId: id
         )
         gtfsStopID = try container.decodeIfPresent(String.self, forKey: .gtfsStopID)
         hafasStationIDs = Self.normalizedIdentifiers(
-            try container.decodeIfPresent([String].self, forKey: .hafasStationIDs) ?? []
+            Self.rejoiningCutIdentifiers(
+                try container.decodeIfPresent([String].self, forKey: .hafasStationIDs) ?? []
+            )
         )
+    }
+
+    /// Puts HAFAS identifiers that were cut at their commas back together.
+    ///
+    /// A HAFAS identifier contains the stop's name, which often has a comma:
+    /// `A=1@O=Luxembourg, Hamilius@L=200405020@`. It always ends with `@`, so
+    /// a piece that doesn't is continued by the next one. Identifiers without
+    /// an `@`, such as GTFS stop IDs, are left alone.
+    nonisolated static func rejoiningCutIdentifiers(_ pieces: [String]) -> [String] {
+        pieces.reduce(into: []) { identifiers, piece in
+            if let last = identifiers.last, last.contains("@"), !last.hasSuffix("@") {
+                identifiers[identifiers.count - 1] = "\(last),\(piece)"
+            } else {
+                identifiers.append(piece)
+            }
+        }
     }
 
     private nonisolated static func normalizedPlatformIds(_ ids: [String]?, fallbackId: String) -> [String] {

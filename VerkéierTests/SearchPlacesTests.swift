@@ -38,6 +38,25 @@ struct SearchPlacesTests {
         #expect(plannerStore.recordRecentStop(address).map(\.id) == ["a"])
     }
 
+    @Test func recentStopsSavedWithCutIdentifiersAreRepaired() throws {
+        let defaults = try #require(UserDefaults(suiteName: "SearchPlaces-\(UUID())"))
+        let plannerStore = RoutePlannerStore(defaults: defaults)
+        // Opening a favourite used to record it like this.
+        let cut = Stop(
+            id: "hafas:A=1@O=Luxembourg, Hamilius@L=200405020@",
+            name: "Luxembourg, Hamilius",
+            location: LocationPoint(latitude: 49.61, longitude: 6.13),
+            dataSource: .atpOpenAPI,
+            platformIds: ["hafas:A=1@O=Luxembourg", "Hamilius@L=200405020@"],
+            hafasStationIDs: ["A=1@O=Luxembourg", "Hamilius@L=200405020@"]
+        )
+        plannerStore.saveRecentStops([cut])
+
+        let repaired = try #require(plannerStore.recentStops().first)
+        #expect(repaired.hafasStationIDs == ["A=1@O=Luxembourg,Hamilius@L=200405020@"])
+        #expect(repaired.platformIds == ["hafas:A=1@O=Luxembourg,Hamilius@L=200405020@"])
+    }
+
     private func stop(_ id: String) -> Stop {
         Stop(
             id: id,

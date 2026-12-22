@@ -112,21 +112,19 @@ final class PersistedFavouriteStop {
     }
 
     private var platformIds: [String] {
-        guard let platformIdsRawValue else { return [stopId] }
-        let ids =
-            platformIdsRawValue
-            .split(separator: ",")
-            .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+        let ids = Self.identifiers(in: platformIdsRawValue)
         return ids.isEmpty ? [stopId] : ids
     }
 
     private var hafasStationIDs: [String] {
-        guard let hafasStationIDsRawValue else { return [] }
-        return
-            hafasStationIDsRawValue
-            .split(separator: ",")
-            .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }
+        Self.identifiers(in: hafasStationIDsRawValue)
+    }
+
+    /// Reads comma-separated identifiers, keeping commas that belong to one.
+    private static func identifiers(in rawValue: String?) -> [String] {
+        let pieces = (rawValue ?? "").split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+        return Stop.rejoiningCutIdentifiers(pieces)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
     }
 
