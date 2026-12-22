@@ -1,8 +1,22 @@
 import SwiftUI
 
+/// Follows the route that is offered.
+struct NavigationTakeButton: View {
+    let option: NavigationProblemPresentation.Option
+    let send: (NavigationAction) -> Void
+
+    var body: some View {
+        Button(option.takeTitle) { send(.takeAlternative(id: option.id)) }
+            .buttonStyle(.navigation(.primary))
+            .accessibilityIdentifier("navigation-take")
+    }
+}
+
 /// What went wrong, another route, and the choice between both.
 struct NavigationProblemView: View {
     let problem: NavigationProblemPresentation
+    /// Off when the sheet keeps that button in view below this one.
+    let showsTakeButton: Bool
     let send: (NavigationAction) -> Void
     let showOtherRoutes: () -> Void
 
@@ -29,9 +43,7 @@ struct NavigationProblemView: View {
 
             if let option = problem.option {
                 optionCard(option)
-                Button(option.takeTitle) { send(.takeAlternative(id: option.id)) }
-                    .buttonStyle(.navigation(.primary))
-                    .accessibilityIdentifier("navigation-take")
+                if showsTakeButton { NavigationTakeButton(option: option, send: send) }
             } else if let status = problem.status {
                 HStack(spacing: 12) {
                     if problem.isSearching { ProgressView() }

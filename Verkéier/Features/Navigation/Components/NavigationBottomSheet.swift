@@ -5,27 +5,31 @@ struct NavigationBottomSheet: View {
     @Environment(NavigationModel.self) private var model
     @Environment(SheetRouter.self) private var router
     @Environment(\.navigationGuidance) private var guidance
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.verticalSizeClass) private var heightClass
 
     /// Leaves the map visible above a long list of stops.
     let maximumBodyHeight: CGFloat
+    /// The card scrolls together with the instruction. Nothing stays in place then.
+    var isInScrollView = false
 
     var body: some View {
         VStack(spacing: 10) {
             handle
-            HeightLimit(maximum: maximumBodyHeight) {
+            HeightLimit(maximum: bodyHeight, ideal: isShort ? 60 : nil) {
                 ScrollView {
                     details
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollIndicators(.hidden)
             }
-            if model.problem == nil {
+            if let problem = model.problem {
+                if pinsTakeButton, let option = problem.option { NavigationTakeButton(option: option, send: send) }
+            } else {
                 if let button = model.content.button, button.isPinned { riderButton(button) }
                 if model.content.showsSteps { backAndNext }
             }
-            if model.content.summary == nil {
-                NavigationTripFooter(content: model.content, prefersOneRow: true) { model.sheet = .end }
-            }
+            if model.content.summary == nil, !isShort { footer }
         }
         .padding(.horizontal, 12)
         .padding(.top, 8)
@@ -35,6 +39,18 @@ struct NavigationBottomSheet: View {
             in: .rect(cornerRadius: 38, style: .continuous)
         )
         .shadow(color: .black.opacity(0.2), radius: 15, y: 4)
+    }
+
+    /// Where a problem is higher than the card, the way out must not need scrolling.
+    private var pinsTakeButton: Bool { !isInScrollView && (textSize.isAccessibilitySize || heightClass == .compact) }
+
+    /// A problem on a landscape phone: the text gives way to the button.
+    private var isShort: Bool { !isInScrollView && heightClass == .compact && model.problem != nil }
+
+    private var bodyHeight: CGFloat { isInScrollView && model.problem != nil ? .infinity : maximumBodyHeight }
+
+    private var footer: some View {
+        NavigationTripFooter(content: model.content, prefersOneRow: true) { model.sheet = .end }
     }
 
     /// Opens all steps with a tap or a pull upwards.
@@ -64,9 +80,10 @@ struct NavigationBottomSheet: View {
                     router.showHome()
                 }
             } else if let problem = model.problem {
-                NavigationProblemView(problem: problem, send: send) {
+                NavigationProblemView(problem: problem, showsTakeButton: !pinsTakeButton, send: send) {
                     router.showOtherRoutes()
                 }
+                if isShort { footer }
             } else {
                 step
             }
@@ -170,13 +187,15 @@ private struct NavigationArrivedView: View {
 /// space it is offered.
 struct HeightLimit: Layout {
     let maximum: CGFloat
+    /// Enough where space is short. It still grows to the limit when there is more.
+    var ideal: CGFloat?
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
         guard let subview = subviews.first else { return .zero }
         let ideal = subview.sizeThatFits(.init(width: proposal.width, height: nil))
         return CGSize(
             width: proposal.width ?? ideal.width,
-            height: min(ideal.height, maximum, proposal.height ?? maximum)
+            height: min(ideal.height, maximum, proposal.height ?? self.ideal ?? maximum)
         )
     }
 

@@ -51,7 +51,7 @@ struct NavigationScreen: View {
             // Large text needs more than a landscape phone is high.
             ViewThatFits(in: .vertical) {
                 column(proxy)
-                ScrollView { column(proxy) }
+                ScrollView { column(proxy, isInScrollView: true) }
                     .scrollIndicators(.hidden)
                     .scrollClipDisabled()
             }
@@ -69,11 +69,14 @@ struct NavigationScreen: View {
         .onDisappear { model.mapInsets.leading = 0 }
     }
 
-    private func column(_ proxy: GeometryProxy) -> some View {
+    private func column(_ proxy: GeometryProxy, isInScrollView: Bool = false) -> some View {
         VStack(spacing: 10) {
             panel
             Spacer(minLength: 0)
-            card(maximumBodyHeight: heightClass == .compact ? 220 : proxy.size.height * 0.5)
+            card(
+                maximumBodyHeight: heightClass == .compact ? 220 : proxy.size.height * 0.5,
+                isInScrollView: isInScrollView
+            )
         }
     }
 
@@ -90,8 +93,8 @@ struct NavigationScreen: View {
         }
     }
 
-    private func card(maximumBodyHeight: CGFloat) -> some View {
-        NavigationBottomSheet(maximumBodyHeight: maximumBodyHeight)
+    private func card(maximumBodyHeight: CGFloat, isInScrollView: Bool = false) -> some View {
+        NavigationBottomSheet(maximumBodyHeight: maximumBodyHeight, isInScrollView: isInScrollView)
             .onGeometryChange(for: CGFloat.self) {
                 $0.size.height
             } action: {
