@@ -91,30 +91,5 @@ nonisolated extension SimulationScenario {
             ]
         ),
     ]
-
-    /// Navigation has no rule for these mistakes yet. This is what it does today.
-    static let open: [SimulationScenario] = [
-        .init(
-            id: "mistakes",
-            group: .open,
-            title: "Off too early, and on the wrong bus",
-            summary: "Navigation doesn’t notice either mistake at once",
-            trip: .mistakes,
-            events: [
-                .init(.stopsLeft(3), "You are about to get off one stop too early", .getOffEarly(stops: 1)),
-                .init(.stopsLeft(1), "You walk the rest. Nothing tells you that you got off too early"),
-                .init(.phase(.walking, after: 3), "You reached the right stop on foot"),
-                .init(.phase(.waiting, after: 10), "You will get on bus 7 instead of the 211", .boardWrong(.bus7)),
-                .init(.departure(in: 0), "You are on the wrong bus. Nothing tells you"),
-                .init(.problem(after: 1), "Navigation only knows that the 211 has left"),
-                .init(.phase(.walking, after: 30), "You go back to the station", .finish),
-            ],
-            expects: [
-                .phase(.riding), .nextStop, .phase(.walking), .phase(.waiting), .boardNow,
-                .problem(.missedRide), .offer(.missedRide), .tap(.take), .phase(.walking),
-            ],
-            opensAt: .phase(.riding)
-        )
-    ]
 }
 #endif

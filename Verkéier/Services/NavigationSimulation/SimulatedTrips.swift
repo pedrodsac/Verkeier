@@ -69,20 +69,25 @@ nonisolated extension SimulatedTrip {
         return trip
     }()
 
-    /// The same trip with time to make mistakes. Bus 7 leaves from the same
-    /// station shortly before the 211.
-    static let mistakes = {
-        var trip = tramAndBus
-        trip.parts[3] = .ride(.bus211, from: 0, to: 2, wait: 9 * 60)
+    /// Only the bus, but bus 7 leaves from the same station shortly before it.
+    static let wrongBus = {
         let bus7 = SimulatedLine.bus7
         let back = SimulatedWalk(
             from: bus7.stops[3].point,
             to: SimulatedLine.bus211.stops[0].point,
             line: bus7.path.slice(from: bus7.along[2], to: bus7.along[3]).reversed()
         )
-        trip.waysOut = [[.walk(back), .ride(.bus211, from: 0, to: 2), .walk(.mierchenToHome)]]
-        trip.otherLines = [(bus7, 29 * 60)]
-        return trip
+        return SimulatedTrip(
+            id: "wrongBus",
+            parts: [
+                .walk(.toBusStation),
+                .ride(.bus211, from: 0, to: 2, wait: 4 * 60),
+                .walk(.mierchenToHome),
+            ],
+            waysOut: [[.walk(back), .ride(.bus211, from: 0, to: 2), .walk(.mierchenToHome)]],
+            otherLines: [(bus7, 3 * 60)],
+            platforms: ["bus211": "5"]
+        )
     }()
 
     /// Only the bus. It is the same one, and another line follows it sooner.
@@ -107,6 +112,8 @@ nonisolated extension SimulatedTrip {
         waysOut: [
             [.ride(.tramBack, from: 4, to: 5), .walk(.toCoque)],
             [.walk(.toTheater), .ride(.tram, from: 0, to: 4), .walk(.toCoque)],
+            // Got off one stop early.
+            [.walk(.europaparlamentToCoque)],
         ],
         otherLines: [(.tramBack, 10 * 60)],
         platforms: ["tram": "1", "tramBack": "2"]

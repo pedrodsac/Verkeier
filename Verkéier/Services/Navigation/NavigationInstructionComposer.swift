@@ -9,6 +9,7 @@ nonisolated struct NavigationInstructionComposer: Sendable {
         var instruction =
             switch state.step {
             case .walk: walking(state, at: now)
+            case let .ride(ride) where state.problem?.kind.isOffRide == true: offRide(ride, state: state, at: now)
             case let .ride(ride):
                 state.phase == .riding ? riding(ride, state: state, at: now) : waiting(ride, state: state, at: now)
             case let .bike(bike): biking(bike, state: state, at: now)
@@ -154,7 +155,7 @@ nonisolated struct NavigationInstructionComposer: Sendable {
 
     // MARK: Riding
 
-    private func riding(_ ride: NavigationRide, state: NavigationState, at now: Date) -> NavigationInstruction {
+    func riding(_ ride: NavigationRide, state: NavigationState, at now: Date) -> NavigationInstruction {
         let passed = state.ride.passedStop
         let current = ride.leg(afterPassing: passed)
         let getOff = text(NavigationText.getOff(at: ride.alightingStop.name))

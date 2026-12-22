@@ -12,7 +12,6 @@ nonisolated struct SimulationScenario: Identifiable, Sendable {
         case changing = "Changing"
         case bikes = "Bike and funicular"
         case app = "Location and app"
-        case open = "Not handled yet"
     }
 
     let id: String

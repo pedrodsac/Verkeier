@@ -54,6 +54,13 @@ nonisolated extension SimulatedWalk {
             .init(.left, 233),
         ]
     )
+    /// The last stop on foot, along the tram.
+    static let europaparlamentToCoque = SimulatedWalk(
+        from: SimulatedLine.tram.stops[3].point,
+        to: toCoque.destination,
+        line: SimulatedLine.tram.path.slice(from: SimulatedLine.tram.along[3], to: SimulatedLine.tram.along[4])
+            + toCoque.path.coordinates
+    )
     static let toWalferdange = SimulatedWalk(
         from: .init(name: "Rue de Dommeldange", latitude: 49.663693, longitude: 6.133554),
         to: SimulatedLine.regionalExpress.stops[0].point,

@@ -9,11 +9,12 @@ nonisolated extension NavigationInstructionComposer {
             switch problem.search {
             case .searching: isStation ? NavigationText.searchingStation : NavigationText.searchingRoute
             case .nothingFound: isStation ? NavigationText.noStation : NavigationText.noRoute
-            case .found: nil
+            case .postponed, .found: nil
             }
         let keep: LocalizedStringResource =
             switch problem.kind {
             case .passedStop: NavigationText.notOn(problem.subjectMode)
+            case .leftEarly, .otherVehicle: NavigationText.isOn(problem.subject, mode: problem.subjectMode)
             case .stationFull: NavigationText.keep(problem.place)
             case .missedConnection, .cancelled, .missedRide: NavigationText.keepRoute
             }
@@ -40,6 +41,8 @@ nonisolated extension NavigationInstructionComposer {
             )
         case .missedRide: NavigationText.hasLeft(problem.subject, mode: problem.subjectMode)
         case .passedStop: NavigationText.passed(problem.place)
+        case .leftEarly: NavigationText.leftEarly
+        case .otherVehicle: NavigationText.isNotOn(problem.subject, mode: problem.subjectMode)
         case .stationFull: NavigationText.isFull(problem.place)
         }
     }
@@ -57,11 +60,49 @@ nonisolated extension NavigationInstructionComposer {
             return problem.subjectTime.map { NavigationText.left(problem.place, at: format.clock($0)) }
         case .passedStop:
             return state.step?.ride.map { NavigationText.getOffNext($0.alightingStop.name) }
+        case .leftEarly:
+            return NavigationText.yourStop(problem.place)
+        case .otherVehicle:
+            return problem.search == .postponed ? NavigationText.getOffNext : nil
         case .stationFull:
             return NavigationText.noDocksLeft
         case .cancelled:
             return nil
         }
+    }
+
+    // MARK: Not on the ride
+
+    /// The rider got off too early, or sits in another vehicle.
+    func offRide(_ ride: NavigationRide, state: NavigationState, at now: Date) -> NavigationInstruction {
+        guard let problem = state.problem else { return riding(ride, state: state, at: now) }
+        if problem.search == .postponed {
+            let sentence = text(NavigationText.isNot(problem.subject, mode: problem.subjectMode))
+            return make(
+                .turnBack,
+                value: text(NavigationText.getOff),
+                sentence: sentence,
+                tone: .act,
+                short: text(NavigationText.shortNow),
+                summary: sentence
+            )
+        }
+        let isRiding = state.phase == .riding
+        let value =
+            isRiding
+            ? text(NavigationText.stops(ride.stopsLeft(afterPassing: state.ride.passedStop)))
+            : time(of: ride, at: now).clock
+        let sentence = text(title(of: problem))
+        var instruction = make(
+            .line(name: problem.subject, mode: problem.subjectMode),
+            value: value,
+            sentence: sentence,
+            tone: .cancelled,
+            short: value,
+            summary: sentence
+        )
+        instruction.isValueStruck = true
+        return instruction
     }
 
     // MARK: The way out

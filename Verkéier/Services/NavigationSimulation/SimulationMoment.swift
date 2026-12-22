@@ -30,6 +30,8 @@ nonisolated enum SimulationMoment: Hashable, Sendable {
     case searching
     case offer(NavigationProblem.Kind)
     case noOffer(NavigationProblem.Kind)
+    /// In another vehicle. The way out is looked for afterwards.
+    case getOff
     // Around the screen
     case alert(NavigationAlert.Kind)
     case tap(SimulationTap)
@@ -65,6 +67,7 @@ nonisolated extension SimulationMoment {
         if let problem = state.problem {
             moments.insert(.problem(problem.kind))
             switch problem.search {
+            case .postponed: moments.insert(.getOff)
             case .searching: moments.insert(.searching)
             case .nothingFound: moments.insert(.noOffer(problem.kind))
             case .found: moments.insert(.offer(problem.kind))
@@ -100,7 +103,7 @@ nonisolated extension SimulationMoment {
         _ state: NavigationState,
         showing instruction: NavigationInstruction
     ) -> Set<SimulationMoment> {
-        guard let ride = state.step?.ride else { return [] }
+        guard let ride = state.step?.ride, state.problem?.kind.isOffRide != true else { return [] }
         if ride.isUnscheduled { return [.funicular] }
         if state.platformChange != nil { return [.platformChange] }
         if instruction.tone == .act { return [.boardNow] }
@@ -108,7 +111,7 @@ nonisolated extension SimulationMoment {
     }
 
     private static func riding(_ state: NavigationState) -> Set<SimulationMoment> {
-        guard let ride = state.step?.ride else { return [] }
+        guard let ride = state.step?.ride, state.problem?.kind.isOffRide != true else { return [] }
         if state.ride.isStopNear { return [.nextStop] }
         var moments: Set<SimulationMoment> = []
         if ride.numberChange(after: state.ride.passedStop)?.stopIndex == state.ride.passedStop + 1 {

@@ -152,10 +152,13 @@ nonisolated extension NavigationState {
         switch phase {
         case .arrived: return nil
         case .walking, .biking: return .init(accuracy: .best, distance: 0)
+        case .waiting where problem?.kind.isOffRide == true: return .init(accuracy: .tenMeters, distance: 0)
         case .waiting, .takingBike: return .init(accuracy: .tenMeters, distance: 15)
         case .riding:
             // Getting off shows in positions that stand still.
-            guard let step = step?.ride, !ride.isStopNear else { return .init(accuracy: .tenMeters, distance: 0) }
+            guard let step = step?.ride, !ride.isStopNear, problem?.kind.isOffRide != true else {
+                return .init(accuracy: .tenMeters, distance: 0)
+            }
             // Far from the stop a rough position is enough. Near it, or when only
             // the clock is known and time is running out, it is not.
             let left = ride.along.map { step.alightingStop.along - $0 } ?? .infinity

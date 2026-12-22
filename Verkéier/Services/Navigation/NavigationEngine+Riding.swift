@@ -18,7 +18,7 @@ nonisolated extension NavigationReducer {
             isMoving(fix, along: ride) || isCarried(fix, along: ride)
         else {
             state.ride.fastFixes = 0
-            return
+            return checkVehicle(fix, ride: ride)
         }
         state.ride.fastFixes += 1
         if state.ride.fastFixes >= tuning.boardedFixes {
@@ -64,13 +64,14 @@ nonisolated extension NavigationReducer {
             return
         }
         let limit = ride.hasLiveDeparture ? tuning.missedAfterReport : tuning.missedWithoutReport
-        if late >= limit || (state.ride.isDenied && late >= 0) { raiseMissedRide(ride) }
+        // In another vehicle, the rider first has to get off.
+        if !isOffRide, late >= limit || (state.ride.isDenied && late >= 0) { raiseMissedRide(ride) }
     }
 
     mutating func board() {
         enter(.riding)
         state.ride = .init()
-        if state.problem?.kind == .missedRide || state.problem.map(concernsCurrentRide) == true {
+        if isOffRide || state.problem?.kind == .missedRide || state.problem.map(concernsCurrentRide) == true {
             state.problem = nil
         }
         state.platformChange = nil
@@ -119,6 +120,7 @@ nonisolated extension NavigationReducer {
         noticeStopNear()
         if noticeStayingOnBoard(fix, ride: ride) { return }
         noticeGettingOff(fix, ride: ride, lineOffset: match?.offset)
+        if state.phase == .riding { checkVehicle(fix, ride: ride) }
     }
 
     /// The clock counted stops while there was no position, but the vehicle is
@@ -139,7 +141,7 @@ nonisolated extension NavigationReducer {
     }
 
     mutating func rideTick() {
-        guard let ride = state.step?.ride else { return }
+        guard let ride = state.step?.ride, !isOffRide else { return }
         let isStanding = (state.fix?.speed ?? 1) < 0.5
         let silence = isStanding ? tuning.standingSilence : tuning.rideSilence
         let last = state.ride.matchDate ?? state.phaseStartedAt
@@ -167,7 +169,7 @@ nonisolated extension NavigationReducer {
 
     /// "Next stop" appears when leaving the stop before, or later on long gaps.
     private mutating func noticeStopNear() {
-        guard state.phase == .riding, let ride = state.step?.ride, !state.ride.isStopNear,
+        guard state.phase == .riding, let ride = state.step?.ride, !state.ride.isStopNear, !isOffRide,
             state.ride.passedStop >= ride.stops.count - 2
         else { return }
         let byClock = ride.arrival?.timeIntervalSince(now) ?? 0
@@ -188,7 +190,8 @@ nonisolated extension NavigationReducer {
     // MARK: Getting off
 
     private mutating func noticeGettingOff(_ fix: NavigationFix, ride: NavigationRide, lineOffset: Double?) {
-        guard state.ride.passedStop >= ride.stops.count - 2 else { return }
+        // Someone who got off early can also walk there.
+        guard state.ride.passedStop >= ride.stops.count - 2 || isOffRide else { return }
         let isSlow = (fix.speed ?? 0) < tuning.offVehicleSpeed
         let distance = PathGeometry.meters(from: fix.coordinate, to: ride.alightingStop.coordinate)
         if isSlow, fix.speed != nil, distance <= tuning.offVehicleCloseRadius { return getOff() }
@@ -216,9 +219,6 @@ nonisolated extension NavigationReducer {
         advance()
     }
 
-    // MARK: Staying on
-
-    /// Still on the vehicle and past the stop.
     /// Without a signal on board, the last position is where the signal was lost.
     /// The next walk begins at the stop instead.
     mutating func forgetOldFix() {
@@ -231,6 +231,9 @@ nonisolated extension NavigationReducer {
         state.phase == .riding && stepIndex == state.stepIndex ? state.ride.passedStop : 0
     }
 
+    // MARK: Staying on
+
+    /// Still on the vehicle and past the stop.
     private mutating func noticeStayingOnBoard(_ fix: NavigationFix, ride: NavigationRide) -> Bool {
         guard state.ride.passedStop >= ride.stops.count - 2, let along = onwardDistance(fix, ride: ride) else {
             return false

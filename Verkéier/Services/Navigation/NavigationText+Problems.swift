@@ -29,6 +29,25 @@ nonisolated extension NavigationText {
     static func getOffNext(_ stop: String) -> LocalizedStringResource {
         .init("Get off at the next stop, \(stop).", table: "Navigation")
     }
+    static let leftEarly = LocalizedStringResource("You got off too early", table: "Navigation")
+    static func yourStop(_ stop: String) -> LocalizedStringResource {
+        .init("Your stop is \(stop).", table: "Navigation")
+    }
+    static func isNotOn(_ line: String, mode: TransportMode) -> LocalizedStringResource {
+        mode == .bus
+            ? .init("You're not on bus \(line)", table: "Navigation")
+            : .init("You're not on \(line)", table: "Navigation")
+    }
+    static let getOff = LocalizedStringResource(
+        "Get off",
+        table: "Navigation",
+        comment: "Large, like a number: the rider sits in another vehicle"
+    )
+    static let getOffNext = LocalizedStringResource("Get off at the next stop.", table: "Navigation")
+    static func isNot(_ line: String, mode: TransportMode) -> LocalizedStringResource {
+        mode == .bus
+            ? .init("This isn't bus \(line)", table: "Navigation") : .init("This isn't \(line)", table: "Navigation")
+    }
     static func isFull(_ station: String) -> LocalizedStringResource {
         .init("\(station) is full", table: "Navigation")
     }
@@ -81,6 +100,12 @@ nonisolated extension NavigationText {
         case .train: .init("I'm not on this train", table: "Navigation")
         case .funicular, .bicycle, .walking, .unknown: .init("I'm not on board", table: "Navigation")
         }
+    }
+
+    /// The app is wrong about it.
+    static func isOn(_ line: String, mode: TransportMode) -> LocalizedStringResource {
+        mode == .bus
+            ? .init("I'm on bus \(line)", table: "Navigation") : .init("I'm on \(line)", table: "Navigation")
     }
 
     // MARK: All steps

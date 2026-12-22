@@ -69,6 +69,15 @@ nonisolated struct NavigationTuning: Hashable, Sendable {
     /// How long after getting off a fast move along the line still means "stayed on".
     var stayedOnWindow: TimeInterval = 180
 
+    // Not on the ride
+    /// Farther from the line than a detour through the next street.
+    var otherVehicleDistance = 200.0
+    var otherVehicleTime: TimeInterval = 15
+    var leftEarlyDistance = 100.0
+    var leftEarlyTime: TimeInterval = 60
+    /// Slower than this, the vehicle is in a traffic jam.
+    var leftEarlyPace = 0.5
+
     // Bikes
     var bikeTakenDistance = 100.0
     var bikeTakenSpeed = 9 / 3.6

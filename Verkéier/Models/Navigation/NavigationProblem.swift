@@ -10,10 +10,16 @@ nonisolated struct NavigationProblem: Codable, Hashable, Identifiable, Sendable 
         case passedStop
         /// The ride left without the rider.
         case missedRide
+        /// The rider got off before their stop.
+        case leftEarly
+        /// The rider is not in the vehicle they are supposed to be in.
+        case otherVehicle
         case stationFull
     }
 
     enum Search: Codable, Hashable, Sendable {
+        /// The rider has to get off first. Only then is it clear where to start.
+        case postponed
         case searching
         case nothingFound
         case found(NavigationAlternative)

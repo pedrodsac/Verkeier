@@ -295,6 +295,7 @@ final class SimulationRun {
         guard let state else { return 1 }
         if state.problem?.alternative != nil { return 1 }
         if now < busyUntil || state.problem?.search == .searching { return 2 }
+        if state.problem?.kind.isOffRide == true { return 4 }
         if rider.isStraying { return 3 }
         switch state.phase {
         case .walking:

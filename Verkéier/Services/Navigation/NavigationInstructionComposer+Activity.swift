@@ -39,7 +39,7 @@ nonisolated extension NavigationInstructionComposer {
             problemID: problem.problemID,
             glyph: problem.kind == .cancelled ? .cancelled : .problem,
             title: problem.title,
-            message: problem.option?.sentence ?? problem.status,
+            message: problem.option?.sentence ?? problem.status ?? problem.message,
             option: problem.option.map { .init(id: $0.id, arrival: $0.arrival, takeTitle: $0.takeTitle) },
             keepTitle: text(NavigationText.keep),
             short: problem.kind == .stationFull ? text(NavigationText.shortFull) : text(NavigationText.shortMissed)

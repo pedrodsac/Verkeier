@@ -1553,6 +1553,35 @@
         }
       }
     },
+    "Get off" : {
+      "comment" : "Large, like a number: the rider sits in another vehicle",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aussteigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendez"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klamm eraus"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saia"
+          }
+        }
+      }
+    },
     "Get off at %@" : {
       "localizations" : {
         "de" : {
@@ -1605,6 +1634,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saia na próxima paragem, %@."
+          }
+        }
+      }
+    },
+    "Get off at the next stop." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steig am nächsten Halt aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendez au prochain arrêt."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klamm um nächsten Arrêt eraus."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saia na próxima paragem."
           }
         }
       }
@@ -1833,6 +1890,34 @@
         }
       }
     },
+    "I'm on %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich sitze in %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je suis dans le %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ech sëtzen am %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estou no %@"
+          }
+        }
+      }
+    },
     "I'm on board" : {
       "localizations" : {
         "de" : {
@@ -1857,6 +1942,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estou a bordo"
+          }
+        }
+      }
+    },
+    "I'm on bus %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin im Bus %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je suis dans le bus %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ech sinn am Bus %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estou no autocarro %@"
           }
         }
       }
@@ -4116,6 +4229,62 @@
         }
       }
     },
+    "This isn't %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas le %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat ass net den %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este não é o %@"
+          }
+        }
+      }
+    },
+    "This isn't bus %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht der Bus %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas le bus %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat ass net de Bus %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este não é o autocarro %@"
+          }
+        }
+      }
+    },
     "Time left" : {
       "comment" : "Label below a duration",
       "localizations" : {
@@ -5358,6 +5527,34 @@
         }
       }
     },
+    "You got off too early" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist zu früh ausgestiegen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez quitté le véhicule trop tôt"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bass ze fréi erausgeklommen"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saiu demasiado cedo"
+          }
+        }
+      }
+    },
     "You passed %@" : {
       "localizations" : {
         "de" : {
@@ -5504,6 +5701,62 @@
         }
       }
     },
+    "You're not on %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du sitzt nicht in %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’êtes pas dans le %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du sëtz net am %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não está no %@"
+          }
+        }
+      }
+    },
+    "You're not on bus %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist nicht im Bus %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’êtes pas dans le bus %@"
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bass net am Bus %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não está no autocarro %@"
+          }
+        }
+      }
+    },
     "your destination" : {
       "localizations" : {
         "de" : {
@@ -5640,6 +5893,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A sua paragem"
+          }
+        }
+      }
+    },
+    "Your stop is %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Halt ist %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre arrêt est %@."
+          }
+        },
+        "lb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Däin Arrêt ass %@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sua paragem é %@."
           }
         }
       }

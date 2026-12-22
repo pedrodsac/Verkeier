@@ -4,7 +4,7 @@ import Foundation
 nonisolated extension SimulationScenario {
     /// Every situation navigation knows, in the order they are played.
     static let all: [SimulationScenario] =
-        wholeTrips + walking + boarding + riding + changing + bikesAndFunicular + app + open
+        wholeTrips + walking + boarding + riding + changing + bikesAndFunicular + app
 
     static func named(_ id: String) -> SimulationScenario? { all.first { $0.id == id } }
 }
@@ -197,6 +197,26 @@ nonisolated extension SimulationScenario {
             ],
             expects: [.phase(.waiting), .boardNow, .problem(.missedRide), .late, .boardNow, .phase(.riding)],
             takesOffers: false
+        ),
+        .init(
+            id: "wrong-bus",
+            group: .boarding,
+            title: "On the wrong bus",
+            summary: "You get on bus 7 instead of the 211. “Get off”, then the way back",
+            trip: .wrongBus,
+            events: [
+                .init(.phase(.waiting, after: 10), "You will get on bus 7 instead of the 211", .boardWrong(.bus7)),
+                .init(.departure(in: 35), "You are on the wrong bus"),
+                .init(.problem(after: 1), "Navigation notices that this is not the 211"),
+                .init(.next(after: 48), "You got off at the next stop"),
+                .init(.phase(.walking, after: 5), "You walk back to the station"),
+                .init(.phase(.riding, after: 20), "You are on the right bus", .finish),
+            ],
+            expects: [
+                .phase(.waiting), .problem(.otherVehicle), .getOff, .alert(.problems), .searching,
+                .offer(.otherVehicle), .tap(.take), .phase(.walking), .phase(.waiting), .boardNow, .phase(.riding),
+            ],
+            opensAt: .phase(.waiting)
         ),
     ]
 }

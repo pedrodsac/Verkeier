@@ -77,7 +77,7 @@ nonisolated struct NavigationReducer {
         case let .stations(stations):
             receive(stations)
         case let .alternative(alternative, problemID):
-            guard state.problem?.id == problemID else { return }
+            guard let problem = state.problem, problem.id == problemID, problem.search != .postponed else { return }
             state.problem?.search = alternative.map(NavigationProblem.Search.found) ?? .nothingFound
         case let .action(action):
             perform(action)
@@ -292,6 +292,8 @@ nonisolated struct NavigationReducer {
         case let .keepRoute(problemID):
             guard let problem = state.problem, problem.id == problemID else { return }
             state.acceptedProblems[problemID] = problem.severity
+            // "I'm on bus 211"
+            if problem.kind == .otherVehicle, state.phase == .waiting { board() }
             state.problem = nil
         }
     }

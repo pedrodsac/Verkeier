@@ -73,7 +73,7 @@ struct NavigationSimulationTests {
         }
         var known: [SimulationMoment] = [
             .twoTurns, .straight, .turnAround, .newPath, .late, .platformChange, .boardNow, .funicular, .tight,
-            .nextStop, .staysOn, .countsByClock, .searching, .noOffer(.cancelled), .appClosed, .appReopened,
+            .nextStop, .staysOn, .countsByClock, .searching, .noOffer(.cancelled), .getOff, .appClosed, .appReopened,
         ]
         known += NavigationState.Phase.allCases.map { .phase($0) }
         known += NavigationProblem.Kind.allCases.flatMap { [.problem($0), .offer($0)] }

@@ -32,6 +32,23 @@ nonisolated extension SimulationScenario {
             ]
         ),
         .init(
+            id: "off-early",
+            group: .riding,
+            title: "Off too early",
+            summary: "You get off one stop before yours, and walk on",
+            trip: .tramToCoque,
+            events: [
+                .init(.stopsLeft(2), "You will get off one stop too early", .getOffEarly(stops: 1)),
+                .init(.next(after: 82), "You are off the tram, one stop too early"),
+                .init(.problem(after: 1), "Navigation notices that you are on foot"),
+            ],
+            expects: [
+                .phase(.riding), .problem(.leftEarly), .offer(.leftEarly), .tap(.take), .phase(.walking),
+                .phase(.arrived),
+            ],
+            opensAt: .phase(.riding)
+        ),
+        .init(
             id: "past-stop",
             group: .riding,
             title: "Past your stop, and back",

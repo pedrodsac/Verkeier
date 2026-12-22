@@ -63,6 +63,14 @@ nonisolated struct NavigationState: Codable, Hashable, Sendable {
         /// Fast positions beyond the stop of the ride before.
         var onwardFixes = 0
         var nearStopSince: Date?
+        /// Since when the rider is no faster than on foot, and where that began.
+        var slowSince: Date?
+        var slowFrom: RouteMapCoordinate?
+        /// Fast and far from the ride's line: since when, and the last time.
+        var farSince: Date?
+        var farDate: Date?
+        /// Where the search began after leaving another vehicle.
+        var searchedFrom: RouteMapCoordinate?
         /// Time to get ready: the stop is the next one, and close.
         var isStopNear = false
         /// The rider said they are not on this vehicle.

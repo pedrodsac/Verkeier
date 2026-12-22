@@ -104,7 +104,7 @@ nonisolated extension NavigationReducer {
 
     // MARK: Raising
 
-    private mutating func raise(_ problem: NavigationProblem) {
+    mutating func raise(_ problem: NavigationProblem) {
         if let accepted = state.acceptedProblems[problem.id],
             problem.severity < accepted + tuning.problemReturns
         {
@@ -124,7 +124,7 @@ nonisolated extension NavigationReducer {
             return
         }
         state.problem = problem
-        search(for: problem)
+        if problem.search == .searching { search(for: problem) }
         alert("problem-\(problem.id)-\(Int(problem.severity / tuning.problemReturns))", .problems)
     }
 
@@ -134,6 +134,8 @@ nonisolated extension NavigationReducer {
         var index = state.stepIndex
         var goal = NavigationSearch.Goal.route
         switch state.step {
+        case .ride where problem.kind.isOffRide:
+            origin = state.fix?.point
         case let .ride(ride) where state.phase == .riding:
             origin = LocationPoint(ride.alightingStop)
             departure = max(now, ride.alightingStop.time ?? ride.arrival ?? now)
@@ -155,8 +157,10 @@ nonisolated extension NavigationReducer {
             return
         }
         guard let origin else { return }
+        // After another vehicle, the planned one may still come.
+        let isRunLost = problem.kind != .passedStop && problem.kind != .otherVehicle
         let lostRuns = state.trip.steps.dropFirst(state.stepIndex).compactMap(\.ride)
-            .filter { ride in problem.kind != .passedStop && problem.id.hasSuffix(ride.firstLeg.id) }
+            .filter { isRunLost && problem.id.hasSuffix($0.firstLeg.id) }
             .flatMap(\.legs).compactMap(\.tripInstance)
         effects.append(
             .search(
@@ -206,7 +210,7 @@ nonisolated extension NavigationProblem.Kind {
     /// checked again with every change.
     var endsWithStep: Bool {
         switch self {
-        case .passedStop, .missedRide, .stationFull: true
+        case .passedStop, .missedRide, .leftEarly, .otherVehicle, .stationFull: true
         case .missedConnection, .cancelled: false
         }
     }
