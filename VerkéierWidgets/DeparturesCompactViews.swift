@@ -224,6 +224,26 @@ extension SharedWidgetDeparture {
     LiveDeparturesEntry(date: .now, stop: nil, board: nil)
 }
 
+#Preview("Medium", as: .systemMedium) {
+    DeparturesSummaryWidget()
+} timeline: {
+    LiveDeparturesEntry.sample
+    LiveDeparturesEntry(date: .now, stop: nil, board: nil)
+}
+
+#Preview("Large", as: .systemLarge) {
+    DeparturesSummaryWidget()
+} timeline: {
+    LiveDeparturesEntry.sample
+    // Few departures left, and a board old enough to be stale.
+    LiveDeparturesEntry(
+        date: .now.addingTimeInterval(23 * 60),
+        stop: LiveDeparturesEntry.sample.stop,
+        board: LiveDeparturesEntry.sample.board
+    )
+    LiveDeparturesEntry(date: .now, stop: nil, board: nil)
+}
+
 #Preview("Rectangular", as: .accessoryRectangular) {
     DeparturesSummaryWidget()
 } timeline: {

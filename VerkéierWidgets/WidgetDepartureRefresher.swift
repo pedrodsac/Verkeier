@@ -14,9 +14,9 @@ nonisolated struct WidgetDepartureRefresher: Sendable {
     /// shared with it.
     static let minimumRefreshInterval: TimeInterval = 30
 
-    /// The board window. The widget shows three rows, so it needs far less
-    /// than the app's 24-hour board, and a short window keeps the response
-    /// within the extension's memory limit.
+    /// The board window. Even the large widget shows only about nine rows, so
+    /// it needs far less than the app's 24-hour board, and a short window
+    /// keeps the response within the extension's memory limit.
     static let boardWindowMinutes = 180
 
     static let sourceLabel = "mobiliteit.lu OpenAPI"

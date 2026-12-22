@@ -36,7 +36,7 @@ Activities and the Home Screen icon.
 | Apple Intelligence | `system.searchInApp` (iOS 27); the stop on screen, also for Handoff | `SearchInAppIntent.swift`, `StopUserActivity.swift` |
 | Control Center, Lock Screen, Action button | Track Departure and Departures (choose a favourite), Nearby Stops, Plan Route, Search Stops, Service Alerts | `VerkéierWidgets/Controls/` |
 | Live Activities | Stop and End buttons; Apple Watch and CarPlay layouts | `VerkéierWidgets/` |
-| Widgets | Small, and the three Lock Screen sizes | `DeparturesCompactViews.swift` |
+| Widgets | Small, medium, large, and the three Lock Screen sizes | `DeparturesSummaryWidget.swift`, `DeparturesCompactViews.swift` |
 | Home Screen icon | Favourites and main screens as quick actions | `HomeScreenQuickActions.swift` |
 | Suggestions | Stops opened, departures tracked and commutes planned in the app are donated | `IntentDonations.swift` |
 | Discovery | Siri and Shortcuts in Settings; "Verkeier" as an alternative app name | `SettingsScreen.swift`, `Info.plist` |

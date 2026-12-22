@@ -75,40 +75,55 @@ struct LiveDeparturesEntry: TimelineEntry {
 }
 
 extension LiveDeparturesEntry {
-    /// Example departures for the widget gallery and previews.
+    /// Example departures for the widget gallery and previews, enough to fill
+    /// the large widget.
     static var sample: LiveDeparturesEntry {
-        LiveDeparturesEntry(
-            date: .now,
+        let now = Date.now
+        return LiveDeparturesEntry(
+            date: now,
             stop: SharedFavouriteStop(id: "preview", name: "Hamilius", locality: "Centre"),
             board: SharedDepartureBoard(
                 stopId: "preview",
                 departures: [
-                    SharedWidgetDeparture(
-                        id: "preview-1",
-                        lineName: "16",
-                        destination: "Findel, Airport",
-                        scheduledDeparture: .now.addingTimeInterval(4 * 60),
-                        realtimeDeparture: .now.addingTimeInterval(5 * 60),
-                        delayMinutes: 1,
-                        platform: "2",
-                        isCancelled: false,
-                        sourceLabel: "mobiliteit.lu OpenAPI"
-                    ),
-                    SharedWidgetDeparture(
-                        id: "preview-2",
-                        lineName: "T1",
-                        destination: "Luxexpo",
-                        scheduledDeparture: .now.addingTimeInterval(8 * 60),
-                        realtimeDeparture: nil,
-                        delayMinutes: nil,
-                        platform: "1",
-                        isCancelled: false,
-                        sourceLabel: "mobiliteit.lu OpenAPI"
-                    )
+                    sampleDeparture("16", to: "Findel, Airport", in: 4, delay: 1, platform: "2", from: now),
+                    sampleDeparture("T1", to: "Luxexpo", in: 8, platform: "1", kind: .tram, from: now),
+                    sampleDeparture("4", to: "Leudelange, Gare", in: 11, delay: 0, platform: "3", from: now),
+                    sampleDeparture("T1", to: "Stadion", in: 13, delay: 0, platform: "2", kind: .tram, from: now),
+                    sampleDeparture("21", to: "Neudorf, Kierfecht", in: 16, delay: 3, platform: "4", from: now),
+                    sampleDeparture("T1", to: "Luxexpo", in: 18, platform: "1", kind: .tram, from: now),
+                    sampleDeparture("10", to: "Steinsel, Kierch", in: 22, delay: 0, platform: "1", from: now),
+                    sampleDeparture("16", to: "Findel, Airport", in: 24, delay: 0, platform: "2", from: now),
+                    sampleDeparture("T1", to: "Stadion", in: 26, platform: "2", kind: .tram, from: now),
+                    sampleDeparture("4", to: "Leudelange, Gare", in: 31, platform: "3", from: now),
                 ],
-                updatedAt: .now,
+                updatedAt: now,
                 sourceSummary: "mobiliteit.lu OpenAPI"
             )
+        )
+    }
+
+    /// A departure planned `minutes` after `now`, with live data when `delay` is given.
+    private static func sampleDeparture(
+        _ lineName: String,
+        to destination: String,
+        in minutes: Int,
+        delay: Int? = nil,
+        platform: String,
+        kind: LineKind = .bus,
+        from now: Date
+    ) -> SharedWidgetDeparture {
+        let scheduled = now.addingTimeInterval(TimeInterval(minutes * 60))
+        return SharedWidgetDeparture(
+            id: "preview-\(minutes)",
+            lineName: lineName,
+            destination: destination,
+            scheduledDeparture: scheduled,
+            realtimeDeparture: delay.map { scheduled.addingTimeInterval(TimeInterval($0 * 60)) },
+            delayMinutes: delay,
+            platform: platform,
+            isCancelled: false,
+            sourceLabel: "mobiliteit.lu OpenAPI",
+            lineKind: kind
         )
     }
 }

@@ -105,6 +105,7 @@ Feasible MVP widgets:
 
 - Small favourite stop widget
 - Medium departures launcher widget
+- Large departure board widget for one stop
 - Lock-screen / Dynamic Island Live Activity countdown
 
 Widgets must communicate that live departures require opening the app unless a Live Activity is actively tracking a departure.

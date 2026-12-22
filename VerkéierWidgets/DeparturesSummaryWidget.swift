@@ -18,13 +18,18 @@ struct DeparturesSummaryWidget: Widget {
         .configurationDisplayName("Live Departures")
         .description("See the next departures from a favourite stop.")
         .supportedFamilies([
-            .systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline,
+            .systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryCircular, .accessoryInline,
         ])
         .contentMarginsDisabled()
     }
 }
 
+/// The medium and large sizes: the stop above a list of departures.
 struct LiveDeparturesWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    /// The least a row of the large size needs, growing with the text size.
+    @ScaledMetric(relativeTo: .caption) private var minimumRowHeight = 33
+
     let entry: LiveDeparturesEntry
 
     var body: some View {
@@ -112,13 +117,26 @@ struct LiveDeparturesWidgetView: View {
                 title: "No departures available",
                 detail: "Open Verkéier to refresh live data."
             )
+        } else if family == .systemLarge {
+            // As many rows as fit: the widget's height depends on the iPhone,
+            // and a row's on the text size.
+            GeometryReader { proxy in
+                let capacity = max(1, Int(proxy.size.height / (minimumRowHeight + 1)))
+                rows(limit: capacity, height: proxy.size.height / CGFloat(capacity) - 1)
+            }
         } else {
-            VStack(spacing: 0) {
-                ForEach(Array(entry.departures.prefix(3).enumerated()), id: \.element.id) { index, departure in
-                    DepartureRow(departure: departure, referenceDate: entry.date)
-                    if index < min(entry.departures.count, 3) - 1 {
-                        Divider().padding(.leading, 46)
-                    }
+            rows(limit: 3, height: 33)
+        }
+    }
+
+    private func rows(limit: Int, height: CGFloat) -> some View {
+        let departures = entry.departures.prefix(limit)
+        return VStack(spacing: 0) {
+            ForEach(Array(departures.enumerated()), id: \.element.id) { index, departure in
+                DepartureRow(departure: departure, referenceDate: entry.date)
+                    .frame(height: height)
+                if index < departures.count - 1 {
+                    Divider().padding(.leading, 46)
                 }
             }
         }
@@ -158,7 +176,6 @@ private struct DepartureRow: View {
             .monospacedDigit()
             .fixedSize()
         }
-        .frame(height: 33)
         .accessibilityElement(children: .combine)
     }
 
