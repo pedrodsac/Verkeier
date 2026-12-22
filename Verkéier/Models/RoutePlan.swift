@@ -82,6 +82,8 @@ nonisolated struct RoutePlan: Codable, Hashable, Identifiable, Sendable {
         /// Includes boarding, intermediate visits, and alighting in travel order.
         var mapStops: [RouteStopOccurrence]? = nil
         var routeShortName: String? = nil
+        /// Operator train number for a train ride, e.g. `"2104"`; `nil` otherwise.
+        var trainNumber: String? = nil
 
         init(
             id: String,
@@ -236,4 +238,14 @@ enum RouteLegLiveStatus: String, Codable, Hashable, Sendable {
 /// Explicit predictions and extrapolations must remain distinguishable to riders.
 nonisolated enum RouteTimingSource: String, Codable, Hashable, Sendable {
     case scheduled, observed, estimated
+}
+
+extension RoutePlan.Leg {
+    /// The text inside a transit leg's line badge: the line, followed by the
+    /// train number for a train ride (`"IC 2104"`).
+    nonisolated var badgeName: String? {
+        guard let routeName else { return nil }
+        guard let trainNumber else { return routeName }
+        return "\(routeName) \(trainNumber)"
+    }
 }

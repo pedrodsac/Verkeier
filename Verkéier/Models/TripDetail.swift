@@ -50,7 +50,7 @@ nonisolated struct TripDetailSelection: Hashable, Sendable {
         self.instance = instance
         boardingSequence = boarding
         alightingSequence = alighting
-        lineName = leg.routeName ?? leg.mode.displayName
+        lineName = leg.badgeName ?? leg.mode.displayName
         routeShortName = leg.routeShortName
         headsign = leg.headsign
         mode = leg.mode

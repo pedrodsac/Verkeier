@@ -26,7 +26,30 @@ nonisolated enum HafasDepartureReading {
 
     static func lineName(of departure: HafasDeparture) -> String {
         let product = departure.product
-        return product?.line ?? departure.name ?? product?.name ?? product?.categoryShort ?? "Service"
+        // ATP can omit a train's line while naming its category (`catOut`
+        // "TER" beside the name "TER88743"); the category is then the line.
+        let trainCategory = lineKind(productClass: product?.productClass) == .train ? product?.category : nil
+        return product?.line ?? trainCategory ?? departure.name ?? product?.name ?? product?.categoryShort
+            ?? "Service"
+    }
+
+    /// A train's number, e.g. `"4715"`, or `nil` for anything but a train.
+    ///
+    /// ATP sends it as `Product.num` and inside the product name ("RB 4715",
+    /// "TER88611").
+    // TODO: Read `Product.num` once MobilitéitKit decodes it, instead of the name.
+    static func trainNumber(of departure: HafasDeparture) -> String? {
+        let product = departure.product
+        guard lineKind(productClass: product?.productClass) == .train else { return nil }
+        if let number = departure.trainNumber?.trimmingCharacters(in: .whitespaces), !number.isEmpty {
+            return number
+        }
+        guard let name = product?.name ?? departure.name else { return nil }
+        for prefix in [product?.category, product?.line].compactMap(\.self) where name.hasPrefix(prefix) {
+            let number = name.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces)
+            if !number.isEmpty, number.allSatisfy(\.isNumber) { return number }
+        }
+        return nil
     }
 
     static func destination(of departure: HafasDeparture) -> String {

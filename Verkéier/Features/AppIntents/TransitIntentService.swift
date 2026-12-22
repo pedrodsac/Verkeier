@@ -234,6 +234,7 @@ extension Departure {
             destination: scheduled.destination,
             scheduledDeparture: scheduled.departureDate,
             platform: scheduled.platform,
+            trainNumber: scheduled.trainNumber,
             dataSource: .gtfs,
             mode: scheduled.mode
         )

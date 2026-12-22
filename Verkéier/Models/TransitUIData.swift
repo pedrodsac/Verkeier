@@ -22,6 +22,8 @@ struct OfflineScheduleDeparture: Identifiable, Equatable, Sendable {
     let departureDate: Date
     let platform: String?
     let mode: TransportMode
+    /// GTFS `trip_short_name` of a train, normalised for display.
+    var trainNumber: String? = nil
 }
 
 extension String {

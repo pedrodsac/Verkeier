@@ -29,11 +29,16 @@ protocol GTFSService: Sendable {
     func transferRules(from stop: Stop) async -> [GTFSTransferRule]
     func routeShape(for tripID: String) async -> [RouteMapCoordinate]
     func routeShapes(for tripIDs: [String]) async -> [String: [RouteMapCoordinate]]
+    /// Display train numbers (GTFS `trip_short_name`) keyed by trip ID; trips
+    /// without one are left out.
+    func trainNumbers(forTripIDs tripIDs: [String]) async -> [String: String]
     /// The installed feed's lines for `modes`, reduced to what the map should draw.
     func networkLines(for modes: Set<TransportMode>) async -> [TransitNetworkLine]
 }
 
 extension GTFSService {
+    func trainNumbers(forTripIDs _: [String]) async -> [String: String] { [:] }
+
     func refreshIfNeeded(
         force: Bool,
         progress _: @escaping @Sendable (GTFSRefreshProgress) -> Void

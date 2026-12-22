@@ -248,6 +248,8 @@ struct MobiliteitLiveTransitService: LiveTransitService {
         let notes = source.notes.values.compactMap { note in
             note.textLong ?? note.textNormal ?? note.textShort ?? note.value
         }
+        let mode = modes(productClass: product?.productClass).first
+        let trainNumber = Departure.displayTrainNumber(HafasDepartureReading.trainNumber(of: source))
         let journeyID = source.journeyReference?.reference
         let generatedID = [
             stop.id, journeyID ?? "", lineName, destination, source.plannedDate ?? "", source.plannedTime ?? "",
@@ -264,6 +266,7 @@ struct MobiliteitLiveTransitService: LiveTransitService {
             realtimeDeparture: realtime,
             delayMinutes: delay,
             platform: HafasDepartureReading.platform(of: source),
+            trainNumber: trainNumber,
             operatorName: product?.operatorName,
             isCancelled: source.cancelled ?? false,
             isStatusUnknown: source.prognosisType?.uppercased() == "UNKNOWN",
@@ -271,7 +274,7 @@ struct MobiliteitLiveTransitService: LiveTransitService {
             lastUpdated: updatedAt,
             journeyReference: journeyID,
             serviceNote: notes.isEmpty ? nil : notes.joined(separator: " · "),
-            mode: modes(productClass: product?.productClass).first
+            mode: mode
         )
     }
 

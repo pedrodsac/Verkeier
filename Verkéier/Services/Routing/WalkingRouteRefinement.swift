@@ -193,6 +193,7 @@ extension RouteOption {
             updated.nativeWalkingRange = leg.nativeWalkingRange
             updated.mapStops = leg.mapStops
             updated.routeShortName = leg.routeShortName
+            updated.trainNumber = leg.trainNumber
             return updated
         }
 

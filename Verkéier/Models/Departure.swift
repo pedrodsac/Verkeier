@@ -25,6 +25,9 @@ struct Departure: Codable, Hashable, Sendable {
     let delayMinutes: Int?
     /// Platform or quay label, when published.
     let platform: String?
+    /// Operator train number for a train, e.g. `"2104"`, without leading
+    /// zeros; `nil` for buses and trams, or when the feed omits it.
+    let trainNumber: String?
     /// Operating company name, when published.
     let operatorName: String?
     /// `true` when the trip has been cancelled.
@@ -66,6 +69,7 @@ struct Departure: Codable, Hashable, Sendable {
         realtimeDeparture: Date? = nil,
         delayMinutes: Int? = nil,
         platform: String? = nil,
+        trainNumber: String? = nil,
         operatorName: String? = nil,
         isCancelled: Bool = false,
         isStatusUnknown: Bool = false,
@@ -87,6 +91,7 @@ struct Departure: Codable, Hashable, Sendable {
         self.realtimeDeparture = realtimeDeparture
         self.delayMinutes = delayMinutes
         self.platform = platform
+        self.trainNumber = trainNumber
         self.operatorName = operatorName
         self.isCancelled = isCancelled
         self.isStatusUnknown = isStatusUnknown

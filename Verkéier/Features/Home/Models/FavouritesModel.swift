@@ -323,6 +323,7 @@ private extension OfflineScheduleDeparture {
             destination: destination,
             scheduledDeparture: departureDate,
             platform: platform,
+            trainNumber: trainNumber,
             dataSource: .gtfs,
             mode: mode
         )

@@ -354,6 +354,9 @@ actor MobiliteitGTFSService: GTFSService {
                 limit: limit
             )
         else { return [] }
+        let trainNumbers = await trainNumbers(
+            forTripIDs: departures.filter { Self.mode(routeType: $0.route.type) == .train }.map(\.tripID)
+        )
         return departures.compactMap { departure in
             let destination = departure.headsign ?? departure.route.longName ?? "Unknown destination"
             // Some feeds publish an arrival/departure time at a trip's final
@@ -368,9 +371,22 @@ actor MobiliteitGTFSService: GTFSService {
                 destination: destination,
                 departureDate: time,
                 platform: departure.platformCode,
-                mode: Self.mode(routeType: departure.route.type)
+                mode: Self.mode(routeType: departure.route.type),
+                trainNumber: trainNumbers[departure.tripID]
             )
         }
+    }
+
+    func trainNumbers(forTripIDs tripIDs: [String]) async -> [String: String] {
+        loadInstalledFeedIfNeeded()
+        guard let store else { return [:] }
+        var numbers: [String: String] = [:]
+        for tripID in tripIDs where numbers[tripID] == nil {
+            if let number = Departure.displayTrainNumber(try? await store.trip(id: tripID)?.shortName) {
+                numbers[tripID] = number
+            }
+        }
+        return numbers
     }
 
     func lineDetail(for route: TransitRoute, directionID: String?, at date: Date) async -> LineDetail? {

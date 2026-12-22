@@ -180,6 +180,7 @@ extension RoutePlan.Leg {
         updated.requiredTotalTransferSeconds = requiredTotalTransferSeconds
         updated.continuesInSeatFromTripID = continuesInSeatFromTripID
         updated.tripInstance = tripInstance
+        updated.trainNumber = trainNumber
         updated.transitInstanceKey = transitInstanceKey
         updated.boardingStopSequence = boardingStopSequence
         updated.alightingStopSequence = alightingStopSequence

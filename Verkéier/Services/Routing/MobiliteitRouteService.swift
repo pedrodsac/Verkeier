@@ -155,8 +155,20 @@ struct MobiliteitRouteService: RouteService, WalkingRouteRefining {
             calculation.canLoadLater = false
             return calculation
         }
+        let trainTripIDs = result.journeys.flatMap(\.legs).compactMap { leg -> String? in
+            guard case let .transit(transit) = leg, Self.mode(forGTFSRouteType: transit.route.type) == .train
+            else { return nil }
+            return transit.tripID
+        }
+        let trainNumbers = await gtfsService?.trainNumbers(forTripIDs: Array(Set(trainTripIDs))) ?? [:]
         let options = result.journeys.map {
-            option(from: $0, origin: origin, destination: destination, result: result)
+            option(
+                from: $0,
+                origin: origin,
+                destination: destination,
+                result: result,
+                trainNumbers: trainNumbers
+            )
         }
         var calculation = RouteCalculation(options: options, selectedOptionID: result.recommendedJourneyID?.value)
         calculation.supplementalOptions = supplemental
@@ -197,7 +209,8 @@ struct MobiliteitRouteService: RouteService, WalkingRouteRefining {
         from journey: MobiliteitKit.Journey,
         origin: LocationPoint,
         destination: LocationPoint,
-        result planningResult: JourneyPlanningResult
+        result planningResult: JourneyPlanningResult,
+        trainNumbers: [String: String]
     ) -> RouteOption {
         let legs = journey.legs.enumerated().flatMap { nativeIndex, leg -> [RoutePlan.Leg] in
             switch leg {
@@ -258,6 +271,7 @@ struct MobiliteitRouteService: RouteService, WalkingRouteRefining {
                     result.transferWarning = risk == .tight ? "Tight transfer" : "Connection miss"
                 }
                 result.routeShortName = transit.route.shortName
+                result.trainNumber = trainNumbers[transit.tripID]
                 result.mapStops = ([transit.board] + transit.intermediateStops + [transit.alight])
                     .enumerated().map { index, event in
                         RouteStopOccurrence(

@@ -42,7 +42,7 @@ struct RouteRibbon: View {
         switch leg.transportKind {
         case .transit:
             LineBadge(
-                name: leg.routeName ?? leg.mode.displayName,
+                name: leg.badgeName ?? leg.mode.displayName,
                 mode: leg.mode,
                 status: RouteLineStatus(leg: leg)
             )

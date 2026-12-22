@@ -19,7 +19,7 @@ struct DepartureRow: View {
                 Image(systemName: transportIcon)
                     .font(.caption.weight(.bold))
                     .accessibilityHidden(true)
-                Text(departure.lineName)
+                Text(departure.badgeName)
                     .font(.headline.weight(.bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.72)

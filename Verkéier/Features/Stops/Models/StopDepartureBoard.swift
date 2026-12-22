@@ -32,6 +32,7 @@ struct StopDepartureBoard {
                         destination: departure.destination,
                         scheduledDeparture: departure.departureDate,
                         platform: departure.platform,
+                        trainNumber: departure.trainNumber,
                         dataSource: .gtfs,
                         mode: departure.mode
                     )
