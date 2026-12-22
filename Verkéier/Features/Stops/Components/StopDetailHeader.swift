@@ -13,7 +13,10 @@ struct StopDetailHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if !availablePlatforms.isEmpty {
+            // A menu picker gets its own list row (with a divider) in `StopDetailScreen`.
+            if !availablePlatforms.isEmpty,
+                !PlatformFilterPicker.usesMenu(platformCount: availablePlatforms.count)
+            {
                 PlatformFilterPicker(
                     platforms: availablePlatforms,
                     selectedPlatform: selectedPlatform,

@@ -75,6 +75,17 @@ struct StopDetailScreen: View {
 private extension StopDetailScreen {
     @ViewBuilder
     func board(for selectedStop: Stop) -> some View {
+        if hasPlatformMenu {
+            PlatformFilterPicker(
+                platforms: model.availablePlatforms,
+                selectedPlatform: model.selectedDeparturePlatform,
+                selectPlatform: selectDeparturePlatform
+            )
+            .listRowInsets(chipsRowInsets)
+            .listRowBackground(Color.clear)
+            .safeAreaPadding(.horizontal, 16)
+        }
+
         StopDetailHeader(
             routes: model.selectedStopRoutes,
             selectedLine: model.selectedDepartureLine,
@@ -86,7 +97,8 @@ private extension StopDetailScreen {
         )
         .listRowInsets(chipsRowInsets)
         .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
+        // Keep the top edge visible under a menu picker row so it keeps its divider.
+        .listRowSeparator(.hidden, edges: hasPlatformMenu ? .bottom : .all)
         .safeAreaPadding(.horizontal, 16)
 
         if let liveActivityErrorMessage = liveActivityManager.lastErrorMessage {
@@ -157,6 +169,7 @@ private extension StopDetailScreen {
                     .background { courseLink(for: departure, at: selectedStop) }
                     .opacity(0.55)
                     .listRowInsets(departureRowInsets)
+                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             }
 
             ForEach(model.upcomingDepartures, id: \.id) { departure in
@@ -173,6 +186,7 @@ private extension StopDetailScreen {
                 )
                 .background { courseLink(for: departure, at: selectedStop) }
                 .listRowInsets(departureRowInsets)
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             }
         }
     }
@@ -213,6 +227,10 @@ private extension StopDetailScreen {
             }
             .tint(isFavourite ? .yellow : nil)
         }
+    }
+
+    var hasPlatformMenu: Bool {
+        PlatformFilterPicker.usesMenu(platformCount: model.availablePlatforms.count)
     }
 
     var chipsRowInsets: EdgeInsets { EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0) }
