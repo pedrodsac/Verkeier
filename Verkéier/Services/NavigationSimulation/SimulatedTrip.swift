@@ -98,13 +98,17 @@ nonisolated struct SimulatedTrip: Sendable {
 
     private var everyPart: [Part] { parts + waysOut.flatMap(\.self) }
 
+    /// Every line once, however many routes use it.
     var lines: [SimulatedLine] {
-        everyPart.compactMap { part in
-            switch part {
-            case let .ride(line, _, _, _), let .continues(line, _): line
-            case .walk, .bike, .funicular: nil
-            }
-        } + otherLines.map(\.line)
+        let lines =
+            everyPart.compactMap { part -> SimulatedLine? in
+                switch part {
+                case let .ride(line, _, _, _), let .continues(line, _): line
+                case .walk, .bike, .funicular: nil
+                }
+            } + otherLines.map(\.line)
+        var seen: Set<String> = []
+        return lines.filter { seen.insert($0.id).inserted }
     }
 
     var walks: [SimulatedWalk] {
