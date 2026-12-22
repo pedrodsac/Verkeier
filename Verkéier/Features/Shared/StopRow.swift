@@ -11,19 +11,18 @@ struct StopRow: View {
     var routes: [TransitRoute] = []
     var walkingEstimate: OfflineWalkingEstimate?
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: iconName ?? stop.modes.primaryMode.symbolName)
-                .font(.subheadline)
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(transitColor.gradient, in: Circle())
-                .accessibilityHidden(true)
+            StopRowMarker(symbolName: iconName ?? stop.modes.primaryMode.symbolName, color: transitColor)
+                // Leaves the name most of the row at the largest sizes.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(title ?? stop.displayName)
                     .foregroundStyle(.primary)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                     .minimumScaleFactor(0.7)
 
                 HStack(spacing: 6) {
@@ -102,6 +101,24 @@ struct StopRow: View {
 
     private var servesNightBus: Bool {
         routes.contains { $0.isNightService }
+    }
+}
+
+/// The round icon at the start of a stop row. The circle grows with its symbol.
+private struct StopRowMarker: View {
+    let symbolName: String
+    let color: Color
+
+    @ScaledMetric(relativeTo: .subheadline) private var scaledDiameter: CGFloat = 32
+
+    var body: some View {
+        let diameter = max(32, scaledDiameter)
+        Image(systemName: symbolName)
+            .font(.subheadline)
+            .foregroundStyle(.white)
+            .frame(width: diameter, height: diameter)
+            .background(color.gradient, in: Circle())
+            .accessibilityHidden(true)
     }
 }
 

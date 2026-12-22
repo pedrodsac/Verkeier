@@ -11,6 +11,9 @@ struct PagedListSection<Item, Row: View>: View {
     /// Leaves 16pt of the next inset-grouped section visible after accounting
     /// for that list's own 16pt leading margin.
     private let pagePeekWidth: CGFloat = 16
+    /// The height each page's list needs, by page index. Rows don't scale in
+    /// step with the text, so a scaled height alone cuts off the last one.
+    @State private var contentHeights: [Int: CGFloat] = [:]
 
     /// The height of a page with three rows.
     @ScaledMetric(relativeTo: .body) private var fullPageHeight: CGFloat = 200
@@ -47,6 +50,13 @@ struct PagedListSection<Item, Row: View>: View {
         fullPageHeight * CGFloat(min(items.count, 3)) / 3
     }
 
+    /// The tallest page's measured height, or an estimate until there is one.
+    /// Rows stop shrinking below the default text size, so the estimate does too.
+    private var fittedPageHeight: CGFloat {
+        let measuredHeights = contentHeights.filter { pages.indices.contains($0.key) }.values
+        return measuredHeights.max() ?? max(pageHeight, 200 * CGFloat(min(items.count, 3)) / 3)
+    }
+
     var body: some View {
         ScrollView(.horizontal) {
             // The overlap reclaims the inner lists' adjoining 16pt margins:
@@ -58,6 +68,11 @@ struct PagedListSection<Item, Row: View>: View {
                         Section {
                             ForEach(pages[index].indices, id: \.self) { itemIndex in
                                 row(pages[index][itemIndex])
+                                    .background {
+                                        if itemIndex == 0 {
+                                            ScrollContentHeightReader { contentHeightDidChange(to: $0, page: index) }
+                                        }
+                                    }
                             }
                         }
                         .listRowBackground(favorite ? Color.yellow.opacity(0.12) : nil)
@@ -69,7 +84,8 @@ struct PagedListSection<Item, Row: View>: View {
                     // above its section, leaving a gap below the outer header
                     // and consuming the space reserved for the third row.
                     .contentMargins(.top, 0, for: .scrollContent)
-                    .frame(height: pageHeight)
+                    .contentMargins(.bottom, 3, for: .scrollContent)
+                    .frame(height: fittedPageHeight)
                     .containerRelativeFrame(.horizontal) { width, _ in
                         max(0, width - pageWidthReduction)
                     }
@@ -77,8 +93,15 @@ struct PagedListSection<Item, Row: View>: View {
             }
             .scrollTargetLayout()
         }
-        .frame(height: pageHeight)
+        .frame(height: fittedPageHeight)
         .viewAlignedScrollingByOne()
         .scrollIndicators(.hidden)
+    }
+
+    private func contentHeightDidChange(to height: CGFloat, page index: Int) {
+        // Zero until the list has laid out its rows. Later reports can differ by
+        // a rounding error, which isn't worth another layout.
+        guard height > 0, abs(height - (contentHeights[index] ?? 0)) > 0.5 else { return }
+        contentHeights[index] = height
     }
 }

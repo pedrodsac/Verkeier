@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension EnvironmentValues {
+    /// The room `SearchScreen`'s lists leave for the search bar above them.
+    @Entry var searchListTopMargin: CGFloat = 75
+}
+
 /// Stops and places matching the search, or nearby and recent stops before the rider types.
 struct SearchScreen: View {
     @Environment(SearchModel.self) private var search
@@ -8,6 +13,7 @@ struct SearchScreen: View {
     @Environment(\.gtfsService) private var gtfsService
     @Environment(\.placeSearchService) private var placeSearchService
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.searchListTopMargin) private var searchListTopMargin
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -89,7 +95,7 @@ struct SearchScreen: View {
             content()
         }
         .listStyle(.insetGrouped)
-        .contentMargins(.top, 75, for: .scrollContent)
+        .contentMargins(.top, searchListTopMargin, for: .scrollContent)
     }
 }
 
@@ -98,6 +104,8 @@ private struct SearchSuggestions: View {
     let nearbyStops: [Stop]
     let recentStops: [Stop]
     let isLoadingNearbyStops: Bool
+
+    @Environment(\.searchListTopMargin) private var searchListTopMargin
 
     var body: some View {
         if nearbyStops.isEmpty, recentStops.isEmpty {
@@ -127,7 +135,7 @@ private struct SearchSuggestions: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .contentMargins(.top, 75, for: .scrollContent)
+            .contentMargins(.top, searchListTopMargin, for: .scrollContent)
         }
     }
 
