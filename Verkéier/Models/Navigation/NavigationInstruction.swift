@@ -16,7 +16,7 @@ nonisolated struct NavigationInstruction: Codable, Hashable, Sendable {
     }
 
     /// Something that limits what the app knows.
-    enum Notice: String, Codable, Sendable {
+    enum Notice: String, Codable, CaseIterable, Sendable {
         case weakLocation, noLocation, offline
     }
 

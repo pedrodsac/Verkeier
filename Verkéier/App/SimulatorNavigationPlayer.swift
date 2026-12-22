@@ -39,7 +39,8 @@ final class SimulatorNavigationPlayer: NavigationLocationProviding {
     private var loop: Task<Void, Never>?
     private var onUpdate: ((NavigationLocationUpdate) -> Void)?
 
-    private var position: RouteMapCoordinate?
+    /// Where the map shows the rider.
+    private(set) var position: RouteMapCoordinate?
     private var pathNumber = -1
     private var along = 0.0
     /// The ride the player sits in, which may differ from what the engine thinks.
@@ -130,8 +131,7 @@ final class SimulatorNavigationPlayer: NavigationLocationProviding {
         position = path.coordinate(at: along)
     }
 
-    /// Between two stops with the times of the ride, leaving late from each so it
-    /// stands at stops and drives at a real speed.
+    /// Between two stops with the times of the ride, or evenly without them.
     private func ride(_ ride: NavigationRide, step: Int, state: NavigationState) {
         let current = state.trip.steps.indices.contains(step) ? state.trip.steps[step].ride ?? ride : ride
         guard let departure = current.departure, let arrival = current.arrival, now < arrival else {
@@ -141,15 +141,9 @@ final class SimulatorNavigationPlayer: NavigationLocationProviding {
         }
         let share = now.timeIntervalSince(departure) / max(1, arrival.timeIntervalSince(departure))
         let even = current.path.length * min(1, max(0, share))
-        let times = current.stops.compactMap { stop in stop.time.map { ($0, stop.along) } }
-        var along = even
-        for (start, end) in zip(times, times.dropFirst()) where start.0 <= now && now < end.0 {
-            let time = end.0.timeIntervalSince(start.0)
-            let drive = max(1, min(time, (end.1 - start.1) / 9))
-            let part = max(0, 1 - end.0.timeIntervalSince(now) / drive)
-            along = start.1 + (end.1 - start.1) * part
-        }
-        position = current.path.coordinate(at: along)
+        let stops = current.stops.compactMap { stop in stop.time.map { (leaves: $0, along: stop.along) } }
+        let along = stops.count == current.stops.count ? VehicleMovement.along(stops, at: now) : nil
+        position = current.path.coordinate(at: along ?? even)
     }
 
     // MARK: Location

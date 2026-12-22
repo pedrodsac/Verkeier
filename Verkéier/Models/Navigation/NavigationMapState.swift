@@ -36,4 +36,15 @@ nonisolated struct NavigationMapState: Equatable, Sendable {
     /// Compass degrees the rider moves in, when known.
     var course: Double?
     var camera = Camera.free
+    #if DEBUG || targetEnvironment(simulator)
+    /// Replaces the phone's own position while a trip is simulated.
+    var simulatedRider: SimulatedRiderPosition?
+    #endif
 }
+
+#if DEBUG || targetEnvironment(simulator)
+nonisolated struct SimulatedRiderPosition: Equatable, Sendable {
+    /// Nil when the simulated phone has no location.
+    let coordinate: RouteMapCoordinate?
+}
+#endif

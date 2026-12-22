@@ -19,7 +19,7 @@ nonisolated struct NavigationFix: Codable, Hashable, Sendable {
 /// Everything navigation knows at one moment. It is saved after every step, so
 /// a trip continues after the app was closed.
 nonisolated struct NavigationState: Codable, Hashable, Sendable {
-    enum Phase: String, Codable, Sendable {
+    enum Phase: String, Codable, CaseIterable, Sendable {
         case walking, waiting, riding, takingBike, biking, arrived
     }
 

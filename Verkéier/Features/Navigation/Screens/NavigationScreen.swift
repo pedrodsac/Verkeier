@@ -6,6 +6,9 @@ struct NavigationScreen: View {
     @Environment(NavigationModel.self) private var model
     @Environment(AppPreferences.self) private var preferences
     @Environment(\.gtfsService) private var gtfsService
+    #if DEBUG || targetEnvironment(simulator)
+    @Environment(\.navigationSimulator) private var simulator
+    #endif
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.verticalSizeClass) private var heightClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -23,7 +26,7 @@ struct NavigationScreen: View {
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: model.instruction?.sentence)
         .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: model.problem)
-        .task(id: model.waitingRideID) { await model.loadLaterDepartures(using: gtfsService) }
+        .task(id: model.waitingRideID) { await model.loadLaterDepartures(using: timetable) }
         .onChange(of: preferences.navigationKeepsScreenOn, initial: true) { _, keepsOn in
             UIApplication.shared.isIdleTimerDisabled = keepsOn
         }
@@ -36,10 +39,7 @@ struct NavigationScreen: View {
     private func tall(_ proxy: GeometryProxy) -> some View {
         VStack(spacing: 12) {
             panel
-            HStack {
-                Spacer()
-                mapButtons
-            }
+            mapTools
             Spacer(minLength: 0)
             followButton
             card(maximumBodyHeight: proxy.size.height * 0.44)
@@ -58,7 +58,7 @@ struct NavigationScreen: View {
             .frame(width: min(360, proxy.size.width * 0.46))
             Spacer(minLength: 0)
             VStack(alignment: .trailing) {
-                mapButtons
+                mapTools
                 Spacer(minLength: 0)
                 followButton
             }
@@ -99,6 +99,16 @@ struct NavigationScreen: View {
             }
     }
 
+    private var mapTools: some View {
+        HStack(alignment: .top) {
+            #if DEBUG || targetEnvironment(simulator)
+            NavigationSimulationBar()
+            #endif
+            Spacer(minLength: 0)
+            mapButtons
+        }
+    }
+
     private var mapButtons: some View {
         VStack(spacing: 10) {
             NavigationMapButton(title: NavigationText.shrink, symbol: "chevron.down") {
@@ -131,6 +141,14 @@ struct NavigationScreen: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("navigation-follow")
         }
+    }
+
+    private var timetable: any GTFSService {
+        #if DEBUG || targetEnvironment(simulator)
+        simulator?.timetable ?? gtfsService
+        #else
+        gtfsService
+        #endif
     }
 
     /// A new instruction is read out. A distance that only shrinks is not.

@@ -2,7 +2,7 @@ import Foundation
 
 /// Something that breaks the route being followed.
 nonisolated struct NavigationProblem: Codable, Hashable, Identifiable, Sendable {
-    enum Kind: String, Codable, Sendable {
+    enum Kind: String, Codable, CaseIterable, Sendable {
         /// The next ride leaves before the rider can reach it.
         case missedConnection
         case cancelled

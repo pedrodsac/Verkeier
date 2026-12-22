@@ -45,6 +45,11 @@ final class NavigationModel {
         return insets
     }
 
+    #if DEBUG || targetEnvironment(simulator)
+    /// Where the simulated rider is. Nil outside a simulation.
+    @ObservationIgnored var simulatedRider: SimulatedRiderPosition?
+    #endif
+
     @ObservationIgnored private var turnsMap = true
     @ObservationIgnored private var composer = NavigationInstructionComposer()
     @ObservationIgnored private var now = Date.distantPast
@@ -93,7 +98,11 @@ final class NavigationModel {
 
     private func updateMap() {
         guard let state else { return }
-        set(\.map, NavigationMapBuilder(turnsMap: turnsMap).map(for: state, camera: isMinimised ? .free : camera))
+        var map = NavigationMapBuilder(turnsMap: turnsMap).map(for: state, camera: isMinimised ? .free : camera)
+        #if DEBUG || targetEnvironment(simulator)
+        map.simulatedRider = simulatedRider
+        #endif
+        set(\.map, map)
     }
 
     private func sheetDidChange(from old: Sheet?) {

@@ -27,6 +27,9 @@ struct VerkéierApp: App {
     @State private var disruptionAlertService = DisruptionAlertService()
     @State private var commuteReminderService: CommuteReminderService
     private let navigationGuidance: NavigationGuidanceService
+    #if DEBUG || targetEnvironment(simulator)
+    private let navigationSimulator: NavigationSimulator
+    #endif
 
     init() {
         let configuration = AppConfiguration.current
@@ -143,6 +146,15 @@ struct VerkéierApp: App {
             liveActivityManager: liveActivityManager
         )
         navigationGuidance.resume()
+        #if DEBUG || targetEnvironment(simulator)
+        navigationSimulator = Self.makeNavigationSimulator(
+            frontOf: navigationGuidance,
+            model: featureModels.navigation,
+            paths: walkingRouter,
+            liveActivityManager: liveActivityManager
+        )
+        navigationSimulator.clearLeftovers()
+        #endif
         _liveActivityManager = State(initialValue: liveActivityManager)
         let watchTrips = WatchTripPlanner(
             routeService: routeService,
@@ -201,13 +213,22 @@ struct VerkéierApp: App {
             .environment(\.bikeShareService, bikeShareService)
             .environment(\.avlClient, avlClient)
             .environment(\.liveActivityManager, liveActivityManager)
+            #if DEBUG || targetEnvironment(simulator)
+            .environment(\.navigationGuidance, navigationSimulator)
+            .environment(\.navigationSimulator, navigationSimulator)
+            .task { navigationSimulator.playRequested() }
+            #else
             .environment(\.navigationGuidance, navigationGuidance)
+            #endif
             .environment(\.departureReminderService, departureReminderService)
             .environment(\.disruptionAlertService, disruptionAlertService)
             .environment(\.commuteReminderService, commuteReminderService)
             .commuteReminderRefresh()
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 navigationGuidance.appDidBecomeActive()
+                #if DEBUG || targetEnvironment(simulator)
+                navigationSimulator.appDidBecomeActive()
+                #endif
             }
             .environment(preferences)
             .featureModels(featureModels)

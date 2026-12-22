@@ -45,6 +45,11 @@ final class NavigationGuidanceService: NavigationGuiding {
     /// Lets the trip player set its clock to the route, or go on from a saved trip.
     var willStart: ((RouteOption, NavigationState?) -> Void)?
     #endif
+    #if DEBUG || targetEnvironment(simulator)
+    /// Answers are still on their way. The simulator waits for them before it
+    /// lets more time pass.
+    var isWorking: Bool { !work.isEmpty }
+    #endif
 
     private let services: Services
     private let preferences: AppPreferences

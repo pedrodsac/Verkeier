@@ -97,7 +97,11 @@ private extension MapScreen {
                     .padding(.horizontal, 12)
                     .padding(.top, 4)
             }
-            HStack {
+            HStack(alignment: .top) {
+                #if DEBUG || targetEnvironment(simulator)
+                NavigationSimulationBar()
+                    .padding([.leading, .top], 12)
+                #endif
                 Spacer()
                 LocationPermissionButton(
                     authorizationStatus: locationService.authorizationStatus,
@@ -239,7 +243,8 @@ private extension MapScreen {
         map.centerOnLaunch(
             location: locationService.currentLocation,
             isAuthorized: [.authorizedAlways, .authorizedWhenInUse].contains(
-                locationService.authorizationStatus)
+                locationService.authorizationStatus
+            )
         )
         openPendingHandoff()
     }

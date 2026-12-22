@@ -50,6 +50,9 @@ extension VerkéierApp {
         guidance.willStart = { player?.prepare(for: $0, from: $1) }
         #endif
         guidance.onChange = { [weak model] state, now in
+            #if targetEnvironment(simulator)
+            if let player { model?.simulatedRider = .init(coordinate: player.position) }
+            #endif
             model?.update(
                 state,
                 at: now,
@@ -66,3 +69,38 @@ extension VerkéierApp {
         return guidance
     }
 }
+
+#if DEBUG || targetEnvironment(simulator)
+extension VerkéierApp {
+    /// Stands in front of the real guidance, for test builds. Its trips run in a
+    /// guidance of their own, with everything but the street map made up.
+    static func makeNavigationSimulator(
+        frontOf guidance: NavigationGuidanceService,
+        model: NavigationModel,
+        paths: any WalkGuidanceProviding,
+        liveActivityManager: LiveActivityManager
+    ) -> NavigationSimulator {
+        let simulator = NavigationSimulator(
+            guidance: guidance,
+            model: model,
+            preferences: .shared,
+            surroundings: .init(
+                streetMap: paths,
+                // Keeps the app running with the screen locked.
+                background: CoreNavigationLocationService(),
+                presenter: NavigationActivityPresenter { await liveActivityManager.endTracking() },
+                feedback: NavigationFeedback(),
+                isAppActive: { UIApplication.shared.applicationState == .active },
+                searchTime: .seconds(2.5)
+            )
+        )
+        NavigationIntentActions.takeAlternative = { [weak simulator] id in
+            simulator?.send(.takeAlternative(id: id))
+        }
+        NavigationIntentActions.keepRoute = { [weak simulator] problemID in
+            simulator?.send(.keepRoute(problemID: problemID))
+        }
+        return simulator
+    }
+}
+#endif

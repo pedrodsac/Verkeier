@@ -142,8 +142,18 @@ struct SettingsScreen: View {
                 }
             }
 
-            #if DEBUG
+            #if DEBUG || targetEnvironment(simulator)
             Section {
+                NavigationLink {
+                    NavigationSimulationScreen()
+                } label: {
+                    Label {
+                        Text(verbatim: "Navigation simulator")
+                    } icon: {
+                        Image(systemName: "play.rectangle")
+                    }
+                }
+                #if DEBUG
                 NavigationLink {
                     NavigationTestScreen()
                 } label: {
@@ -153,6 +163,7 @@ struct SettingsScreen: View {
                         Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
                     }
                 }
+                #endif
             } header: {
                 Text(verbatim: "Debug")
             }

@@ -19,6 +19,9 @@ final class NavigationMapContent {
     private var lines: [MKPolyline] = []
     private var turnLine: MKPolyline?
     private var goalAnnotation: NavigationGoalAnnotation?
+    #if DEBUG || targetEnvironment(simulator)
+    private let simulatedRider = SimulatedRiderContent()
+    #endif
 
     func sync(_ state: NavigationMapState?, in mapView: MKMapView) {
         if path != state?.path {
@@ -40,6 +43,9 @@ final class NavigationMapContent {
             goal = state?.goal
             replaceGoal(in: mapView)
         }
+        #if DEBUG || targetEnvironment(simulator)
+        if simulatedRider.sync(state, in: mapView) { return }
+        #endif
         (mapView.view(for: mapView.userLocation) as? NavigationRiderView)?
             .show(course: state?.course, on: mapView.camera.heading)
     }
@@ -154,6 +160,9 @@ final class NavigationMapContent {
             view.annotation = annotation
             return view
         }
+        #if DEBUG || targetEnvironment(simulator)
+        if let view = simulatedRider.view(for: annotation) { return view }
+        #endif
         guard let annotation = annotation as? NavigationGoalAnnotation else { return nil }
         let view = MKMarkerAnnotationView(annotation: annotation, reuseIdentifier: nil)
         let mode = annotation.goal.mode
