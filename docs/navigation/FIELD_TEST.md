@@ -100,7 +100,8 @@ time. Release builds for an iPhone do not contain it. A trip of your own that is
 under way or saved is never touched.
 
 The bar marked **Simulated** has, from left to right: pause, jump to the next
-moment, next scenario, speed, and stop. Tap its top edge to make it small.
+moment, next scenario, speed, and stop. Tap its top edge to make it small. It
+starts small when the text size is one of the accessibility sizes.
 
 - **Auto** is slow when something happens and fast while waiting. 1×, 5× and 20×
   are fixed.

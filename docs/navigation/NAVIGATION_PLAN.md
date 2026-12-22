@@ -539,6 +539,11 @@ runs tests in the Release configuration.
   scenario `mistakes` shows what happens instead.
 - After a ride without a signal, the path of the next walk starts where the signal
   was lost, until the first new position. The scenario `tunnel` shows it.
+- On board, the times of the stops are asked for every 30 seconds. When a delay
+  changes, the first stop is right at once and the others follow up to half a minute
+  later. The scenario `keep-route` shows it.
+- With the largest text, the button that takes another route is below the edge of the
+  sheet, and the rider has to scroll to it. The scenario `missed-bus` shows it.
 
 ## 12. Risks
 
