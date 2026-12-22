@@ -189,6 +189,29 @@ struct NavigationEngineRideTests {
         #expect(player.alerts.filter { $0.kind == .yourStop }.count == 2)
     }
 
+    /// The last position is where the tunnel began. The walk begins at the stop.
+    @Test func afterATunnelTheWalkBeginsAtTheStop() throws {
+        var player = NavigationPlayer()
+        player.boardTram()
+        player.wait(until: 961)
+        #expect(player.state.phase == .walking)
+        #expect(player.lastLoad?.name == "Luxexpo")
+        #expect(!player.state.guide.startsAtRider)
+        // The first position starts it again from there.
+        player.fix((-2_290, 60), speed: 1.2)
+        let start = try #require(player.lastLoad)
+        #expect(PathGeometry.meters(from: .init(start), to: Fixtures.point(-2_290, 60)) < 2)
+        #expect(player.state.guide.startsAtRider)
+    }
+
+    @Test func withASignalTheWalkBeginsAtTheRider() {
+        var player = NavigationPlayer()
+        player.boardTram()
+        player.send(.action(.gotOff))
+        #expect(player.lastLoad?.name == nil)
+        #expect(player.state.guide.startsAtRider)
+    }
+
     // MARK: Riding
 
     @Test func stopsCountDownThirtyMetresAfterEachOne() {
@@ -312,6 +335,16 @@ struct NavigationEngineRideTests {
         player.fix((-3_300, 100), speed: 0)
         #expect(player.state.phase == .walking)
         #expect(player.state.problem == nil)
+    }
+
+    /// Live times know the planned stop, not the later one.
+    @Test func liveTimesLeaveTheLaterStopAlone() {
+        var player = ridingWithDetails()
+        player.move(from: (-500, 100), to: (-2_520, 100), speed: 12)
+        #expect(player.state.step?.ride?.arrival == Fixtures.at(1_020))
+        player.send(.live(Fixtures.route(replacing: Fixtures.delayed(Fixtures.tram, by: 60))))
+        #expect(player.state.step?.ride?.arrival == Fixtures.at(1_020))
+        #expect(player.state.step?.ride?.alightingStop.time == Fixtures.at(1_020))
     }
 
     @Test func stayingOnIsNoticedAfterTheStopToo() {

@@ -23,6 +23,8 @@ nonisolated struct NavigationRide: Codable, Hashable, Sendable {
     /// Where the vehicle goes after that, once the run's details are loaded.
     private(set) var onwardStops: [NavigationRideStop] = []
     private(set) var onwardPath: PathGeometry?
+    /// Stops after the planned one, once the rider stayed on. Legs do not know them.
+    private var extraStops: Int?
     /// When the vehicle's stop times were last read.
     private(set) var detailsDate: Date?
 
@@ -89,8 +91,12 @@ nonisolated extension NavigationRide {
     var boardingStop: NavigationRideStop { stops[0] }
     var alightingStop: NavigationRideStop { stops[stops.count - 1] }
     var departure: Date? { firstLeg.departureTime }
-    var arrival: Date? { lastLeg.arrivalTime }
+    var arrival: Date? { extraStops == nil ? lastLeg.arrivalTime : alightingStop.time ?? lastLeg.arrivalTime }
     var isCancelled: Bool { legs.contains { $0.liveStatus == .cancelled } }
+
+    /// The line follows streets or rails. Without a shape in the timetable it goes
+    /// straight from stop to stop, and the vehicle can be far away from it.
+    var hasDrawnLine: Bool { path.coordinates.count > stops.count }
 
     /// The station funicular runs all day without a timetable.
     var isUnscheduled: Bool { firstLeg.mode == .funicular && firstLeg.tripInstance == nil }
@@ -141,21 +147,40 @@ nonisolated extension NavigationRide {
 
 nonisolated extension NavigationRide {
     /// Takes the live times of a refreshed route. Legs keep their place.
-    mutating func update(with refreshed: [String: RoutePlan.Leg]) {
+    mutating func update(with refreshed: [String: RoutePlan.Leg], passedStop: Int = 0, at now: Date) {
         legs = legs.map { refreshed[$0.id] ?? $0 }
-        if stops.count >= 2 {
-            stops[0].time = departure
-            stops[stops.count - 1].time = arrival
-        }
+        alignStops(after: passedStop, at: now)
     }
 
     /// Adds the times of every stop, and where the vehicle goes after the rider's.
-    mutating func update(with details: NavigationRideDetails, at now: Date) {
+    mutating func update(with details: NavigationRideDetails, passedStop: Int = 0, at now: Date) {
         guard details.stopTimes.count == stops.count else { return }
         for index in stops.indices { stops[index].time = details.stopTimes[index] ?? stops[index].time }
         onwardStops = details.onwardStops
         onwardPath = details.onwardPath
         detailsDate = now
+        alignStops(after: passedStop, at: now)
+    }
+
+    /// The legs and the stops get their times from different requests. Stops move
+    /// along with the end of their leg, so one list never shows two delays.
+    private mutating func alignStops(after passed: Int, at now: Date) {
+        guard stops.count >= 2 else { return }
+        stops[0].time = departure
+        for (legIndex, leg) in legs.enumerated() {
+            let last = stops.lastIndex { $0.legIndex == legIndex } ?? 0
+            let end = legIndex == legs.count - 1 ? last - (extraStops ?? 0) : last
+            guard end > passed, let arrival = leg.arrivalTime else { continue }
+            let shift = stops[end].time.map { arrival.timeIntervalSince($0) } ?? 0
+            for index in 1..<max(1, end) where stops[index].legIndex == legIndex {
+                guard let time = stops[index].time else { continue }
+                // A stop that was passed keeps its time, unless that is still to come.
+                if index <= passed, shift >= 0 || time <= now { continue }
+                let earliest = stops[index - 1].time ?? .distantPast
+                stops[index].time = min(arrival, max(earliest, time.addingTimeInterval(shift)))
+            }
+            stops[end].time = arrival
+        }
     }
 
     /// Moves the end of the ride to a later stop, after the rider stayed on.
@@ -171,6 +196,7 @@ nonisolated extension NavigationRide {
                 time: stop.time
             )
         }
+        ride.extraStops = index + 1
         ride.onwardStops = []
         ride.onwardPath = nil
         return NavigationRide(ride, path: PathGeometry(path.coordinates + (onwardPath?.coordinates ?? [])))
@@ -179,6 +205,7 @@ nonisolated extension NavigationRide {
     private init(_ ride: NavigationRide, path: PathGeometry) {
         legs = ride.legs
         stops = ride.stops
+        extraStops = ride.extraStops
         self.path = path
     }
 }

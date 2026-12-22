@@ -72,8 +72,8 @@ nonisolated struct NavigationReducer {
         case .liveFailed:
             state.isLiveFailing = true
         case let .details(details, stepIndex):
-            let now = now
-            state.trip.updateRide(at: stepIndex) { $0.update(with: details, at: now) }
+            let (now, passed) = (now, passedStop(at: stepIndex))
+            state.trip.updateRide(at: stepIndex) { $0.update(with: details, passedStop: passed, at: now) }
         case let .stations(stations):
             receive(stations)
         case let .alternative(alternative, problemID):
@@ -88,6 +88,7 @@ nonisolated struct NavigationReducer {
 
     /// Starts a step. After the last one, the rider has arrived.
     mutating func begin(_ index: Int) {
+        if state.phase == .riding { forgetOldFix() }
         state.stepIndex = index
         state.phaseStartedAt = now
         state.progressDate = now
@@ -230,7 +231,7 @@ nonisolated struct NavigationReducer {
         // A new route may have replaced the one these times were read for.
         guard option.plan.legs.map(\.id) == state.trip.option.plan.legs.map(\.id) else { return }
         let before = state.rideToBoard?.ride
-        state.trip.update(with: option)
+        state.trip.update(with: option, passedStop: passedStop, at: now)
         state.liveDate = now
         state.isLiveFailing = false
         if let before, let after = state.rideToBoard?.ride { compare(before, with: after) }

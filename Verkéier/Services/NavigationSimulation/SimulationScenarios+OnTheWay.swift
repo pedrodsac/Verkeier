@@ -12,10 +12,13 @@ nonisolated extension SimulationScenario {
             events: [
                 .init(.phase(.riding, after: 45), "Your phone loses its position", .signal(.none)),
                 .init(.next(after: 90), "Still no position: the clock counts the stops"),
-                .init(.phase(.walking, after: 1), "You are off the tram", .signal(.good)),
-                .init(.next(after: 25), "Your position is back", .finish),
+                .init(.phase(.walking, after: 1), "Off the tram, still no position. The path starts at your stop"),
+                .init(.next(after: 20), "Your position is back", .signal(.good)),
+                .init(.next(after: 25), "You are on your way", .finish),
             ],
-            expects: [.phase(.riding), .countsByClock, .nextStop, .phase(.walking)],
+            expects: [
+                .phase(.riding), .countsByClock, .nextStop, .phase(.walking), .notice(.weakLocation), .turn(.left),
+            ],
             opensAt: .phase(.waiting)
         ),
         .init(

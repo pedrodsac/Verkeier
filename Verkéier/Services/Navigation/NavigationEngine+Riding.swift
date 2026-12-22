@@ -219,6 +219,18 @@ nonisolated extension NavigationReducer {
     // MARK: Staying on
 
     /// Still on the vehicle and past the stop.
+    /// Without a signal on board, the last position is where the signal was lost.
+    /// The next walk begins at the stop instead.
+    mutating func forgetOldFix() {
+        guard let fix = state.fix, now.timeIntervalSince(fix.time) > tuning.walkSilence else { return }
+        state.fix = nil
+    }
+
+    /// The last stop passed of the ride at `stepIndex`. Its time is history.
+    func passedStop(at stepIndex: Int) -> Int {
+        state.phase == .riding && stepIndex == state.stepIndex ? state.ride.passedStop : 0
+    }
+
     private mutating func noticeStayingOnBoard(_ fix: NavigationFix, ride: NavigationRide) -> Bool {
         guard state.ride.passedStop >= ride.stops.count - 2, let along = onwardDistance(fix, ride: ride) else {
             return false

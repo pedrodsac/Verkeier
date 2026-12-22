@@ -68,6 +68,45 @@ struct NavigationRideDetailsTests {
         #expect(details.stopTimes.dropFirst() == [680, 820, 960].map(Fixtures.at)[...])
     }
 
+    // MARK: Two requests, one list
+
+    private func times(_ ride: NavigationRide) -> [Date?] { ride.stops.map(\.time) }
+
+    private func delayed(_ ride: NavigationRide, by delay: TimeInterval) -> [String: RoutePlan.Leg] {
+        [ride.firstLeg.id: Fixtures.delayed(ride.firstLeg, by: delay)]
+    }
+
+    @Test func aNewDelayMovesEveryStopAhead() throws {
+        var ride = try tram()
+        let details = try #require(NavigationRideDetailsBuilder.details(for: ride, from: snapshot()))
+        ride.update(with: details, at: Fixtures.at(600))
+        ride.update(with: delayed(ride, by: 360), passedStop: 1, at: Fixtures.at(630))
+        // Hamilius has been passed at 620. What comes after is 6 minutes later.
+        #expect(times(ride) == [840, 620, 1_120, 1_260].map(Fixtures.at))
+    }
+
+    @Test func theSameDelayFromBothRequestsCountsOnce() throws {
+        var ride = try tram()
+        let details = try #require(NavigationRideDetailsBuilder.details(for: ride, from: snapshot(delay: 360)))
+        ride.update(with: details, at: Fixtures.at(600))
+        // The list waits for the arrival the rest of the screen shows.
+        #expect(times(ride) == [480, 620, 760, 900].map(Fixtures.at))
+        ride.update(with: delayed(ride, by: 360), at: Fixtures.at(610))
+        #expect(times(ride) == [840, 980, 1_120, 1_260].map(Fixtures.at))
+        ride.update(with: details, at: Fixtures.at(630))
+        #expect(times(ride) == [840, 980, 1_120, 1_260].map(Fixtures.at))
+    }
+
+    /// The delay was wrong: Hamilius has been passed on time.
+    @Test func aDelayThatEndsCorrectsThePassedStopToo() throws {
+        var ride = try tram()
+        let details = try #require(NavigationRideDetailsBuilder.details(for: ride, from: snapshot(delay: 360)))
+        ride.update(with: delayed(ride, by: 360), at: Fixtures.at(590))
+        ride.update(with: details, at: Fixtures.at(600))
+        ride.update(with: delayed(ride, by: 0), passedStop: 1, at: Fixtures.at(650))
+        #expect(times(ride) == [480, 620, 760, 900].map(Fixtures.at))
+    }
+
     @Test func laterStopsFollowTheLineOnwards() throws {
         let details = try #require(NavigationRideDetailsBuilder.details(for: tram(), from: snapshot()))
         #expect(details.onwardStops.map(\.name) == ["Héienhaff", "Findel"])

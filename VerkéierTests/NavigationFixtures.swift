@@ -49,7 +49,8 @@ enum NavigationFixtures {
         departs: TimeInterval,
         arrives: TimeInterval,
         platform: String? = "1",
-        firstSequence: Int = 1
+        firstSequence: Int = 1,
+        isDrawn: Bool = false
     ) -> RoutePlan.Leg {
         var leg = RoutePlan.Leg(
             id: id,
@@ -65,7 +66,7 @@ enum NavigationFixtures {
             arrivalTime: at(arrives),
             scheduledDepartureTime: at(departs),
             scheduledArrivalTime: at(arrives),
-            mapCoordinates: stops.map { point($0.1, $0.2) },
+            mapCoordinates: isDrawn ? drawn(stops) : stops.map { point($0.1, $0.2) },
             platform: platform,
             mapStops: stops.enumerated().map { index, stop in
                 .init(id: "visit-\(index)", stopID: stop.0, name: stop.0, coordinate: point(stop.1, stop.2))
@@ -76,6 +77,13 @@ enum NavigationFixtures {
         leg.boardingStopSequence = firstSequence
         leg.alightingStopSequence = firstSequence + stops.count - 1
         return leg
+    }
+
+    /// A line with a shape in the timetable has more points than stops.
+    private static func drawn(_ stops: [(String, Double, Double)]) -> [RouteMapCoordinate] {
+        zip(stops, stops.dropFirst()).flatMap { start, end in
+            [point(start.1, start.2), point((start.1 + end.1) / 2, (start.2 + end.2) / 2)]
+        } + stops.suffix(1).map { point($0.1, $0.2) }
     }
 
     static let firstWalk = walk(
@@ -89,6 +97,11 @@ enum NavigationFixtures {
     static let tram = ride(
         "tram", line: "T1", mode: .tram, headsign: "Luxembourg, Findel",
         stops: tramStops, departs: 480, arrives: 900
+    )
+    /// The same tram, on a line that follows its rails.
+    static let drawnTram = ride(
+        "tram", line: "T1", mode: .tram, headsign: "Luxembourg, Findel",
+        stops: tramStops, departs: 480, arrives: 900, isDrawn: true
     )
     static let change = walk(
         "walk-2", [(-2_300, 100), (-2_300, -20)],
@@ -185,6 +198,7 @@ struct NavigationPlayer {
     private(set) var alerts: [NavigationAlert] = []
     private(set) var searches: [NavigationSearch] = []
     private(set) var loads = 0
+    private(set) var lastLoad: LocationPoint?
     private(set) var isFinished = false
     /// Every phase the trip went through, as "1 waiting".
     private(set) var phases: [String] = []
@@ -228,6 +242,7 @@ struct NavigationPlayer {
             switch effect {
             case let .loadPath(origin, destination, _, number):
                 loads += 1
+                lastLoad = origin
                 guard answersPaths else { continue }
                 let guidance = paths.map { $0(origin, destination) } ?? planned(from: origin, to: destination)
                 send(.path(guidance, number: number))

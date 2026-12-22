@@ -131,12 +131,13 @@ nonisolated struct NavigationTrip: Codable, Hashable, Identifiable, Sendable {
 
 nonisolated extension NavigationTrip {
     /// Takes new live times. The steps stay the same.
-    mutating func update(with refreshed: RouteOption) {
+    /// `passedStop` tells how far the ride at a step has come.
+    mutating func update(with refreshed: RouteOption, passedStop: (Int) -> Int, at now: Date) {
         option = refreshed
         let legs = Dictionary(refreshed.plan.legs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for index in steps.indices {
             guard var ride = steps[index].ride else { continue }
-            ride.update(with: legs)
+            ride.update(with: legs, passedStop: passedStop(index), at: now)
             steps[index] = .ride(ride)
         }
     }
