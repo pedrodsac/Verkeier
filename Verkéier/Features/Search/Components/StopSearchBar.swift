@@ -18,9 +18,9 @@ struct StopSearchBar: UIViewRepresentable {
     func makeUIView(context: Context) -> UISearchBar {
         let searchBar = UISearchBar()
         searchBar.delegate = context.coordinator
-        searchBar.backgroundImage = UIImage()
-        searchBar.backgroundColor = .clear
-        searchBar.barTintColor = .clear
+        // Minimal draws no bar background. An empty `backgroundImage` only hides it
+        // at normal heights: at large text sizes UIKit draws an opaque box instead.
+        searchBar.searchBarStyle = .minimal
         searchBar.placeholder = placeholder
         searchBar.accessibilityIdentifier = accessibilityIdentifier
         searchBar.searchTextField.accessibilityLabel = accessibilityLabel
