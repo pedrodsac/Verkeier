@@ -90,10 +90,11 @@ Debug builds.
 
 ## Watching every situation without going outside
 
-**Settings → Debug → Navigation simulator** plays 28 made-up trips in the real
-navigation screens: every turn, a missed bus, new platforms, cancelled trains, a
-full vel'OH! station, no location, and more. The blue dot, times and vehicles are
-simulated. The Live Activity, alerts and buttons are the real ones.
+**Settings → Debug → Navigation simulator** plays 29 made-up trips in the real
+navigation screens: every turn, a missed bus, the wrong bus, getting off too early,
+new platforms, cancelled trains, a full vel'OH! station, no location, and more. The
+blue dot, times and vehicles are simulated. The Live Activity, alerts and buttons are
+the real ones.
 
 It works in the simulator and in Debug builds on an iPhone, at home and at any
 time. Release builds for an iPhone do not contain it. A trip of your own that is

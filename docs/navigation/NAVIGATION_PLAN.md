@@ -255,8 +255,26 @@ corrected with recorded trips from Phase 0.
   `StayOn` appears at the last stop before the number changes.
 - **Off the vehicle:** within 80 m of the stop and slower than 7 km/h, or on the
   next walking path and more than 40 m from the line. "I got off" does the same.
+  The next walk starts at the rider, or at the stop when the last position is
+  older than 15 seconds.
 - **Passed the stop:** more than 150 m beyond it on the run's line and faster than
   15 km/h. "I'm not on this tram" undoes it.
+- **Stop times and delays** come from two requests. When the delay changes, every
+  stop ahead moves with the arrival at once. Stops already passed keep their time.
+
+### Not on the ride
+
+- **In another vehicle,** while waiting or riding: more than 200 m plus the
+  location's own error from the ride's line, faster than 15 km/h, for 15 seconds.
+  The screen says "Get off". It cannot be noticed while both lines share a street,
+  and not for a line without a drawn shape.
+- **Off too early:** the vehicle stopped, and for 60 seconds the rider was never
+  faster than 8.5 km/h, but got more than 100 m away. Slower than 0.5 m/s is a
+  traffic jam. Between two stops, the rider must also be off the line.
+- Starting on foot from the first stop means the rider never got on.
+- Stops are not counted meanwhile, and nothing else about this ride is announced.
+- It ends when the rider is back at the boarding stop, rides along the line again,
+  or taps "I'm on bus 211".
 
 ### Bikes
 
@@ -279,14 +297,17 @@ corrected with recorded trips from Phase 0.
 ## 6. When something goes wrong
 
 1. **Detect.** Cancelled leg, spare time below minus 60 seconds in two refreshes
-   in a row, passed stop, missed ride, or full station. Spare time between 0 and
-   2 minutes only turns amber.
+   in a row, passed stop, missed ride, off too early, another vehicle, or full
+   station. Spare time between 0 and 2 minutes only turns amber.
 2. **Search** with the existing `RouteService`, using the rider's transport
    settings:
    - on foot or waiting: from the current position, now;
    - on board, next connection lost: from the stop where they get off, at the
      live arrival time;
-   - passed the stop: from the next stop of the same run.
+   - passed the stop: from the next stop of the same run;
+   - off too early: from the current position, now;
+   - in another vehicle: from where the rider gets off, once they are slow for 10
+     seconds. Driving on takes the offer back.
 3. **Choose** the earliest arrival. On a tie, fewer changes. Drop anything that
    repeats the problem.
 4. **Offer** it with its arrival time and the difference from the old one.
@@ -506,6 +527,7 @@ Swift Testing, beside the existing suites. No live network.
 | `PathGeometryTests` | Matching a position to a line: loops, parallel streets, jumps |
 | `WalkGuidanceBuilderTests` | Joining turns, crossings, no names; real walks; 600 random bike rides without stairs |
 | `NavigationEngineWalkTests`, `...RideTests`, `...BikeTests` | Section 5, alerts once each |
+| `NavigationEngineOffRideTests` | Off too early, another vehicle, and what must not look like it |
 | `NavigationProblemTests`, `NavigationReroutingTests` | Section 6, joining old and new legs |
 | `NavigationRideDetailsTests` | Stops and live times of a ride, joined lines |
 | `NavigationInstructionComposerTests` | Every sentence in five languages, rounding, units |
@@ -514,7 +536,7 @@ Swift Testing, beside the existing suites. No live network.
 | `NavigationActivityStateTests` | Under 4 KB with the longest real names, how often it updates, stale content |
 | `NavigationTripStoreTests` | Saving, resuming, unreadable files |
 | `InfoPlistTests` | What navigation needs from `Info.plist` |
-| `NavigationSimulationTests`, `NavigationSimulatorTests` | 28 whole trips, each with what must appear and in which order |
+| `NavigationSimulationTests`, `NavigationSimulatorTests` | 29 whole trips, each with what must appear and in which order |
 
 Still missing: `NavigationReplayTests`, with trips recorded in Phase 0.
 
@@ -532,18 +554,6 @@ shown. Whoever adds one adds a scenario for it too.
 
 The code is inside `#if DEBUG || targetEnvironment(simulator)`, because the scheme
 runs tests in the Release configuration.
-
-### Known gaps
-
-- Nothing notices when the rider gets off too early or boards the wrong vehicle. The
-  scenario `mistakes` shows what happens instead.
-- After a ride without a signal, the path of the next walk starts where the signal
-  was lost, until the first new position. The scenario `tunnel` shows it.
-- On board, the times of the stops are asked for every 30 seconds. When a delay
-  changes, the first stop is right at once and the others follow up to half a minute
-  later. The scenario `keep-route` shows it.
-- With the largest text, the button that takes another route is below the edge of the
-  sheet, and the rider has to scroll to it. The scenario `missed-bus` shows it.
 
 ## 12. Risks
 
