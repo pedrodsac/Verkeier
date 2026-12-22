@@ -198,6 +198,11 @@ private extension MapScreen {
             }
         }
         syncSavedFavourites()
+        map.centerOnLaunch(
+            location: locationService.currentLocation,
+            isAuthorized: [.authorizedAlways, .authorizedWhenInUse].contains(
+                locationService.authorizationStatus)
+        )
         openPendingHandoff()
     }
 

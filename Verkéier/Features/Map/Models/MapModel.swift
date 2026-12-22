@@ -11,6 +11,7 @@ final class MapModel {
     var visibleMapRegion: MKCoordinateRegion?
     /// Set while waiting for a first location fix the camera should move to.
     var centersOnNextLocation = false
+    private var hasCenteredOnLaunch = false
 
     var selectedStopGroup: [Stop] = []
     var selectedBikeShareStations: [BikeShareStation] = []
@@ -136,6 +137,8 @@ extension MapModel {
 extension MapModel {
     func moveCamera(to region: MKCoordinateRegion) {
         guard let region = sanitized(region) else { return }
+        // Any explicit camera move (a link, a selected stop) wins over a pending recentre.
+        centersOnNextLocation = false
         cameraRegion = region
         visibleMapRegion = region
         cameraUpdateToken += 1
@@ -152,6 +155,18 @@ extension MapModel {
             longitude: coordinate.longitude
         )
         moveCamera(to: MKCoordinateRegion(center: center, span: span))
+    }
+
+    /// Centres on the rider once per launch: immediately when a fix exists,
+    /// otherwise on the first fix. Does nothing without location permission.
+    func centerOnLaunch(location: CLLocation?, isAuthorized: Bool) {
+        guard !hasCenteredOnLaunch, isAuthorized else { return }
+        hasCenteredOnLaunch = true
+        if location != nil {
+            centerOnUserLocation(location)
+        } else {
+            centersOnNextLocation = true
+        }
     }
 
     func centerOnUserLocation(_ location: CLLocation?) {
